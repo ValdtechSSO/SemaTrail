@@ -1,0 +1,145 @@
+using NetWasm.UI;
+using NetWasm.UI.Reactive;
+using static NetWasm.UI.Html;
+
+namespace SemaTrail.Web;
+
+public sealed class Site(string page, string locale) : Component
+{
+    const string Repo = "https://github.com/ValdtechSSO/SemaTrail";
+    readonly Signal<int> selected = new(0);
+    readonly Signal<bool> menu = new(false);
+    bool Spanish => locale == "es";
+    string T(string en, string es) => Spanish ? es : en;
+    string Url(string path) => (Spanish ? "/es/" : "/") + path;
+    static Element Icon(string file) => Img(Src("/" + file + ".svg"), Alt(""), Class("icon"));
+    static Element Brand(string href) => A(Href(href), Class("brand"), Icon("trail"), "SemaTrail");
+
+    protected override Node Build() =>
+        Div(A(Href("#main"),Class("skip"),T("Skip to content","Saltar al contenido")),
+            Header(Div(Class("wrap bar"),
+                Brand(Url("")),
+                Nav(Id("navigation"), Class(() => menu.Value ? "opened" : "closed"),
+                    Attr("aria-label",T("Main","Principal")),
+                    NavItem("docs",T("Docs","Guías")),
+                    NavItem("spec",T("Specification","Especificación")),
+                    NavItem("examples",T("Examples","Ejemplos")),
+                    NavItem("community",T("Community","Comunidad"))),
+                Div(Class("utility"),
+                    A(Class("language"), Href((Spanish ? "/" : "/es/") + page),
+                        Attr("hreflang",T("es","en")), Attr("aria-label",T("Leer en español","Read in English")),
+                        Icon("globe"),T("ES","EN")),
+                    A(Href(Repo),Class("github"),Attr("aria-label","GitHub"), Icon("github"), Span("GitHub"), Span(Class("ext"),"↗")),
+                    Button(Type("button"),Class("toggle"),Attr("aria-controls","navigation"),
+                        Attr("aria-label", T("Navigation","Navegación")),
+                        Attr("aria-expanded",() => menu.Value ? "true" : "false"),
+                        OnClick(() => {menu.Value = !menu.Value;}),Text(() => menu.Value ? "×" : "☰"))))),
+            page == "" ? Home() : page == "examples" ? Examples() : PageHeading());
+
+    Element NavItem(string route, string label) =>
+        A(Href(Url(route)), Attr("aria-current",page == route ? "page" : "false"), label);
+
+    Element Home() => Main(Id("main"),
+        Section(Class("hero"),
+            Div(Class("wrap landscape"),
+                Div(Class("intro"),
+                    A(Class("eyebrow"),Href(Repo + "/tree/0.3.0"),Span(Class("dot")),
+                        T("Open protocol","Protocolo abierto"),Span(Class("slash"),"/"), "v0.3.0"),
+                    H1(T("AI guidance.","Guía con IA."),Br(),Span(T("Human control.","Control humano."))),
+                    P(T("SemaTrail is an open protocol for AI assistants to guide people through apps. The assistant points out the next step. The person takes it.",
+                        "SemaTrail es un protocolo abierto para guiar a las personas dentro de una aplicación. El asistente señala el siguiente paso y la persona decide cuándo darlo.")),
+                    Div(Class("actions"),
+                        A(Class("primary"),Href(Url("docs")),T("Get started","Empezar"),Span("→")),
+                        A(Class("secondary"),Href(Url("spec")),Icon("book"),T("Read the spec","Especificación")))),
+                Div(Class("map"),Attr("aria-hidden","true"),
+                    Img(Class("terrain"),Src("/terrain.svg"),Alt(""),Attr("width","660"),Attr("height","530")),
+                    Span(Class("pin one"),T("Observe","Observar")),
+                    Span(Class("pin two"),T("Guide","Guiar")),
+                    Span(Class("pin three"),T("Verify","Verificar"))))),
+        Walkthrough(),
+        Section(Class("wrap profiles"),
+            Div(Class("kicker"), T("Protocol profiles","Perfiles del protocolo")),
+            H2(T("Start with the access you need.","Elige los permisos necesarios.")),
+            Div(Class("profile-grid"),
+                Profile("01","Core",T("Negotiate access and end the session at any time.","Negocia el acceso y termina la sesión en cualquier momento."),"3-core"),
+                Profile("02","Observe",T("Read the state the application chooses to share.","Consulta el estado que la aplicación decide compartir."),"4-observe"),
+                Profile("03","Catalog",T("Find the available tasks and their approved steps.","Descubre las tareas y sus pasos autorizados."),"5-catalog"),
+                Profile("04","Guided",T("Highlight a control and wait for the person to act.","Señala un control y espera a que la persona actúe."),"6-guided"))));
+
+    Element Profile(string number,string name,string detail,string id) =>
+        A(Href(Url("spec")+"#"+id),Small(number),H3(name,Span("↗")),P(detail));
+
+    Element Examples() => Main(Id("main"), Walkthrough(),
+        Section(Class("wrap examples"),
+            H2(T("Explore the transcripts","Explora las conversaciones")),
+            P(T("Each line records the sender and one message. Only the message travels over the socket.",
+                "Cada línea guarda el emisor y un mensaje. Solo se transmite el mensaje por el canal.")),
+            Div(Class("rows"),
+                Sample("guided",T("Open the editor","Abrir el editor")),
+                Sample("catalog",T("Read the catalog","Consultar el catálogo")),
+                Sample("controls",T("Pause, resume and stop","Pausar, reanudar y detener")),
+                Sample("denied",T("Decline access","Denegar acceso")),
+                Sample("stale",T("Refresh stale state","Actualizar un estado obsoleto")),
+                Sample("timeout",T("Handle a timeout","Gestionar el tiempo de espera")))));
+
+    Element Sample(string name,string label) =>
+        A(Href(Repo + "/blob/0.3.0/examples/"+name+".jsonl"),Span(label),Code(name+".jsonl ↗"));
+
+    Element Walkthrough() => Section(Class("session"),
+        Div(Class("wrap session-grid"),
+            Div(Class("steps"),
+                Div(Class("kicker"),T("A guided session","Sesión guiada")),
+                page == "" ? H2(T("How it works","Cómo funciona")) : H1(T("How it works","Cómo funciona")),
+                P(T("Follow the messages behind a simple request.","Sigue los mensajes de una petición sencilla.")),
+                El("blockquote", T("“How do I add a customer?”","«¿Cómo añado un cliente?»")),
+                Step(0,T("Ask for permission","Pedir permiso"),T("The host asks the person to approve guidance for this tab.","La aplicación pide permiso para guiar en esta pestaña.")),
+                Step(1,T("Find the task","Buscar la tarea"),T("The assistant searches the authorized catalog for the task.","El asistente busca la tarea en el catálogo autorizado.")),
+                Step(2,T("Highlight the control","Señalar el control"),T("The app highlights Add customer and waits for a click.","La aplicación destaca Añadir cliente y espera el clic.")),
+                Step(3,T("Verify the result","Comprobar el resultado"),T("The app confirms the editor opened. Saving still requires a person.","La aplicación confirma que el editor se abrió. Guardar sigue en manos de la persona."))),
+            Div(Class("terminal"),
+                Div(Class("term-head"), Span(Class("file"),Span(Class("braces"),"{ }"),"guided.jsonl"),
+                    Button(Type("button"),Class("copy"),Attr("data-copy","packet"),Icon("copy"),Span(T("Copy","Copiar")))),
+                Div(Class("term-flow"),Span(Text(() => selected.Value == 3 ? "Host" : T("Consumer","Consumidor"))),
+                    Span(Class("flow-line"),"→"),Text(() => selected.Value == 3 ? T("Consumer","Consumidor") : "Host")),
+                Pre(Id("packet"), Attr("tabindex","0"), Attr("aria-label",T("Message","Mensaje")),
+                    Code(When(() => selected.Value == 0, () => Packet(0)),
+                        When(() => selected.Value == 1, () => Packet(1)),
+                        When(() => selected.Value == 2, () => Packet(2)),
+                        When(() => selected.Value == 3, () => Packet(3)))),
+                Div(Class("term-foot"),Span("WebSocket"), Span("sematrail.consumer.v1")))));
+
+    Element Step(int i,string title,string description) =>
+        Button(Type("button"),Class(() => selected.Value==i ? "step active" : "step"),
+            Attr("aria-pressed",() => selected.Value==i ? "true":"false"),Attr("aria-controls","packet"),
+            OnClick(() => {selected.Value=i;}),
+            Span(Class("num"),"0"+(i+1)), Span(Strong(title),Span(Class("detail"),description)), Span(Class("step-arrow"),"→"));
+
+    static Element Packet(int index)
+    {
+        var spans = new List<Content>();
+        var json = Messages.Get(index);
+        int start = 0;
+        while(start < json.Length)
+        {
+            var quote = json.IndexOf('"',start);
+            if (quote < 0) break;
+            var end = json.IndexOf('"',quote+1);
+            if (end < 0) break;
+            if(quote>start) spans.Add(Text(json.Substring(start,quote-start)));
+            spans.Add(Span(Class(end+1 < json.Length && json[end+1]==':' ? "key":"value"),json.Substring(quote,end-quote+1)));
+            start=end+1;
+        }
+        if(start<json.Length) spans.Add(Text(json.Substring(start)));
+        return Span(Spread(spans.ToArray()));
+    }
+
+    Element PageHeading() => Div(Class("wrap docbar"),
+        Nav(Attr("aria-label",T("Documentation","Documentación")),
+            NavItem("docs",T("Quickstart","Inicio rápido")),
+            NavItem("spec",T("Protocol","Protocolo")),
+            NavItem("websocket","WebSocket"),
+            NavItem("schemas",T("Schemas","Esquemas")),
+            NavItem("security",T("Security","Seguridad")),
+            NavItem("conformance",T("Conformance","Conformidad")),
+            NavItem("community",T("Community","Comunidad"))));
+}

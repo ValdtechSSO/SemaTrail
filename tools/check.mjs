@@ -1,0 +1,46 @@
+import assert from "node:assert/strict";
+
+const root = new URL(process.argv[2] ?? "http://127.0.0.1:8080");
+const get = async (path, status = 200) => {
+  const response = await fetch(new URL(path, root), {redirect:"manual", signal:AbortSignal.timeout(15000)});
+  assert.equal(response.status, status, path);
+  return response;
+};
+
+const sitemap = await (await get("/sitemap.xml")).text();
+const paths = new Set([...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m => new URL(m[1]).pathname));
+assert.equal(paths.size, 28);
+const pages = new Map(), schemas = new Set();
+for (const path of paths) {
+  const response = await get(path);
+  const html = await response.text();
+  assert.ok(html.includes('<html lang="' + (path.startsWith("/es/") ? "es" : "en") + '"'), path);
+  assert.match(html, /<h1[ >]/, path);
+  assert.match(html, /id="main"/, path);
+  assert.ok(html.includes('rel="canonical" href="https://sematrail.com' + path + '"'), path);
+  assert.match(html, /src="\/app.mjs"/, path);
+  assert.match(response.headers.get("content-security-policy") ?? "", /frame-ancestors 'none'/, path);
+  pages.set(path,html);
+}
+for (const [path,html] of pages) {
+  for (const [,href] of html.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)) {
+    const target = new URL(href, new URL(path, root));
+    if (target.origin !== root.origin) continue;
+    if (target.pathname.endsWith(".schema.json")) {
+      schemas.add(target.pathname);
+      continue;
+    }
+    const body = pages.get(target.pathname);
+    assert.ok(body, path + " -> " + href);
+    if (target.hash) assert.ok(body.includes('id="' + decodeURIComponent(target.hash.slice(1)) + '"'),path + " -> " + href);
+  }
+}
+assert.equal(schemas.size, 6);
+for (const schema of schemas) assert.ok((await (await get(schema)).json()).$id);
+for (const asset of ["/site.css","/app.mjs","/browser/SemaTrail.Web.mjs","/browser/SemaTrail.Web.wasm","/robots.txt","/healthz"]) {
+  const response = await get(asset);
+  assert.ok((await response.arrayBuffer()).byteLength > 0);
+}
+await get("/missing-page",404);
+await get("/.well-known/acme-challenge/not-a-real-token",404);
+console.log("Passed SSR, navigation, anchors, assets, 6 schemas and error paths on " + pages.size + " pages.");
