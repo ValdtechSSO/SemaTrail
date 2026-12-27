@@ -9,7 +9,14 @@ public abstract record MessageBody
 
 public sealed record Target(string Scope, string Id, string? Instance = null);
 public sealed record Condition(Target? Activated = null, Target? Visible = null, Target? Enabled = null,
-    string? ScopeActive = null, string? RouteActive = null, Target[]? AnyActivated = null);
+    string? ScopeActive = null, string? RouteActive = null, Target[]? AnyActivated = null) : Runtime.CommandPayload
+{
+    // Use the same init properties for all profiles, including trimmed clients.
+    [System.Text.Json.Serialization.JsonConstructor]
+    public Condition() : this(Activated: null) { }
+
+    public bool IsValid() => Runtime.MessageValidator.IsValidCondition(this);
+}
 public sealed record Limits(int MaxMessageBytes, int MaxPageSize, int MaxTimeoutMs, int MaxPendingEvents, int DedupeSeconds);
 public sealed record Feature(string FeatureId, string Title, string Evidence, string[]? Aliases = null,
     string? Description = null, string? ProcedureId = null);
@@ -18,7 +25,15 @@ public sealed record Element(Target Target, string Role, bool Visible, bool Enab
     string? Label = null, bool? Expanded = null, bool? Selected = null, bool? Required = null,
     bool? Invalid = null, Target? RevealedBy = null);
 public sealed record CommandPayload(int? DurationMs = null, Target? Activated = null, Target? Visible = null,
-    Target? Enabled = null, string? ScopeActive = null, string? RouteActive = null, Target[]? AnyActivated = null);
+    Target? Enabled = null, string? ScopeActive = null, string? RouteActive = null, Target[]? AnyActivated = null)
+{
+    // Proposals carry no authority. Compare all fields, including any unexpected duration.
+    public bool Matches(Condition expected) =>
+        DurationMs is null && Activated == expected.Activated && Visible == expected.Visible &&
+        Enabled == expected.Enabled && ScopeActive == expected.ScopeActive && RouteActive == expected.RouteActive &&
+        (AnyActivated is null ? expected.AnyActivated is null :
+            expected.AnyActivated is not null && AnyActivated.SequenceEqual(expected.AnyActivated));
+}
 public sealed record Result(bool? TargetVisible = null, bool? Explained = null, string? Event = null);
 
 // Consumer messages

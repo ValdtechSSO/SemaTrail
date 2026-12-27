@@ -1,6 +1,10 @@
 # Change history
 
-## Unreleased · Local distribution preview
+## Unreleased · Native Runtime candidate
+
+- Added the [Runtime 1.0 profile](runtime/README.md) in .NET preview.4. Targets and completion conditions are shared with the consumer binding. Existing consumer roles and schemas are unchanged.
+
+## Local distribution preview
 
 - Added a local Node.js SDK, generated TypeScript declarations and offline validation for individual frames and example-style sessions.
 - Added [isolated package installation checks](LOCAL_PACKAGES.en.md) for both ecosystems. The wire schemas and .NET 0.3.0-preview.2 contracts are unchanged.

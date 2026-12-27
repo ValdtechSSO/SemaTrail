@@ -33,7 +33,7 @@ Keep a frozen old client, test both tab orders and verify that the second tab ob
 
 Replace both peers from 0.1.0 or 0.2.0. The WebSocket token is unchanged from 0.2.0. Schema identifiers, the discovery envelope version and the negotiated selection now use 0.3.0. Before deployment review the [threat model](THREAT_MODEL.md) and [deployment checks](DEPLOYMENT.md).
 
-Keep the original snapshot and the matching producer and client together during the transition. Start a separate 0.3.0 deployment. For .NET, build the [local package](bindings/dotnet/README.md) and install `SemaTrail.Contracts` version `0.3.0-preview.2`, import `SemaTrail.Contracts` and use `SemaTrailJson`. Load [the 0.3.0 schemas](schemas/0.3.0) locally.
+Keep the original snapshot and the matching producer and client together during the transition. Start a separate 0.3.0 deployment. For .NET, build the [local package](bindings/dotnet/README.md) and install `SemaTrail.Contracts` version `0.3.0-preview.4`, import `SemaTrail.Contracts` and use `SemaTrailJson`. Load [the 0.3.0 schemas](schemas/0.3.0) locally.
 
 Offer only `sematrail.consumer.v1` and verify the exact echo. Send the first frame as follows.
 

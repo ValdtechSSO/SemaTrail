@@ -1,0 +1,85 @@
+using System.Text.Json;
+
+namespace SemaTrail.Contracts.Runtime;
+
+/// <summary>Comandos de V1. Un nombre fuera de esta lista se rechaza.</summary>
+public static class CommandNames
+{
+#pragma warning disable CS1591 // Los nombres se describen en runtime/README.md
+    public const string GetUiState = "getUiState";
+    public const string GetAvailableActions = "getAvailableActions";
+    public const string Navigate = "navigate";
+    public const string Highlight = "highlight";
+    public const string MoveCursor = "moveCursor";
+    public const string Explain = "explain";
+    public const string WaitForUser = "waitForUser";
+    public const string Activate = "activate";
+    public const string FillField = "fillField";
+    public const string InvokeAction = "invokeAction";
+    public const string Stop = "stop";
+#pragma warning restore CS1591
+
+    /// <summary>Todos los comandos de V1.</summary>
+    public static IReadOnlyList<string> All { get; } =
+        [GetUiState, GetAvailableActions, Navigate, Highlight, MoveCursor, Explain, WaitForUser, Activate, FillField, InvokeAction, Stop];
+}
+
+/// <summary>Propuesta de comando. Que sea válida no significa que esté autorizada.</summary>
+public sealed record AgentCommand : ProtocolMessage
+{
+    /// <summary>Identificador único en la sesión.</summary>
+    public required string CommandId { get; init; }
+    /// <summary>Secuencia creciente, desde 1.</summary>
+    public long Sequence { get; init; }
+    /// <summary>Revisión sobre la que se decidió el comando.</summary>
+    public long ExpectedRevision { get; init; }
+    /// <summary>Uno de <see cref="CommandNames"/>.</summary>
+    public required string Action { get; init; }
+    /// <summary>Objetivo, si el comando lo necesita.</summary>
+    public Target? Target { get; init; }
+    /// <summary>Datos propios del comando; se validan según <see cref="Action"/>.</summary>
+    public JsonElement? Payload { get; init; }
+    /// <summary>Plazo máximo en milisegundos.</summary>
+    public int TimeoutMs { get; init; }
+}
+
+/// <summary>Datos de un comando ya validados.</summary>
+public abstract record CommandPayload;
+
+/// <summary>Comando sin datos.</summary>
+public sealed record EmptyPayload : CommandPayload;
+
+/// <summary>Duración de un efecto visual.</summary>
+public sealed record VisualPayload : CommandPayload
+{
+    /// <summary>Duración en milisegundos. En un resaltado, 0 lo mantiene hasta que se complete la espera o se señale otra cosa.</summary>
+    public int DurationMs { get; init; }
+}
+
+/// <summary>Texto que se muestra al usuario, siempre como texto plano.</summary>
+public sealed record ExplainPayload : CommandPayload
+{
+    /// <summary>Texto.</summary>
+    public required string Text { get; init; }
+}
+
+/// <summary>Ruta lógica registrada.</summary>
+public sealed record NavigatePayload : CommandPayload
+{
+    /// <summary>Identificador de ruta; nunca una URL.</summary>
+    public required string RouteId { get; init; }
+}
+
+/// <summary>Valor sintético para una demostración.</summary>
+public sealed record FillFieldPayload : CommandPayload
+{
+    /// <summary>Clave de un dato de demostración que conoce la aplicación; no es un valor libre del agente.</summary>
+    public required string SampleKey { get; init; }
+}
+
+/// <summary>Acción registrada por la aplicación.</summary>
+public sealed record InvokeActionPayload : CommandPayload
+{
+    /// <summary>Identificador de la acción.</summary>
+    public required string ActionId { get; init; }
+}

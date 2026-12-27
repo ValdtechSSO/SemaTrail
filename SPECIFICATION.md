@@ -1,5 +1,7 @@
 # SemaTrail 0.3.0
 
+> The [Runtime 1.0 candidate](runtime/README.md) defines the UI role in this checkout. Its messages are forbidden on the consumer channel. It is not part of the published 0.3.0 release.
+
 First public draft · 2026-12-27 · Core, Observe, Catalog and Guided
 
 This document and the [versioned schemas](schemas/0.3.0/message.schema.json) define the draft. The [WebSocket binding](transport-bindings/websocket-reference.md) defines additional rules for that binding. The examples are informative. There is no claim of external adoption or approval. The words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY have their BCP 14 meanings only when capitalized here or in the binding.

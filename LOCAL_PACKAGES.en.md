@@ -32,7 +32,7 @@ Omit `--offline` if npm needs to fetch missing dependencies. Expect 27 messages 
 
 ```sh
 dotnet new console -f net10.0 -o artifacts/demo-dotnet --no-restore
-dotnet add artifacts/demo-dotnet package SemaTrail.Contracts --version 0.3.0-preview.2 --source "$PWD/artifacts/sui-12"
+dotnet add artifacts/demo-dotnet package SemaTrail.Contracts --version 0.3.0-preview.4 --source "$PWD/artifacts/sui-12"
 ```
 
 Replace `artifacts/demo-dotnet/Program.cs` with the following code and run `dotnet run --project artifacts/demo-dotnet --no-restore`.
