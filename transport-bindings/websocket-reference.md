@@ -1,4 +1,4 @@
-# WebSocket reference binding · SemaTrail 0.4.0
+# WebSocket reference binding · SemaTrail 0.5.0
 
 This binding specifies the consumer-facing connection for the [draft](../SPECIFICATION.md) and its relationship to an existing runtime channel. The external role has been exercised in an isolated application with the existing UI channel. It is disabled by default. Other bindings can carry the same semantics.
 
@@ -6,11 +6,11 @@ This binding specifies the consumer-facing connection for the [draft](../SPECIFI
 
 The product supplies a trusted endpoint and authenticates the principal. For the reference deployment, the endpoint path is `/assistance` on the existing listener. Use WSS except for isolated loopback fixtures. Do not follow redirects to arbitrary hosts. Validate authentication, audience, tenant and allowed role on upgrade. For a browser, check Origin against the product allowlist including scheme, host and port. Reject a missing or untrusted origin for cookie authentication. A non-browser consumer needs independently verified client authorization. Never forward a person's product cookie to an external consumer. Do not place credentials in URLs or protocol messages.
 
-A SemaTrail consumer MUST offer exactly the WebSocket subprotocol token `sematrail.consumer.v1`. Here v1 identifies the bootstrap convention. Protocol version 0.4.0 is selected inside that convention. A product enabling this role MUST select and echo the token only for an authorized principal. The token expresses a requested channel role and carries no authority. The application still requires user consent on the trusted UI before disclosing the bound session. Never select a role by inspecting the first JSON body.
+A SemaTrail consumer MUST offer exactly the WebSocket subprotocol token `sematrail.consumer.v1`. Here v1 identifies the bootstrap convention. Protocol version 0.5.0 is selected inside that convention. A product enabling this role MUST select and echo the token only for an authorized principal. The token expresses a requested channel role and carries no authority. The application still requires user consent on the trusted UI before disclosing the bound session. Never select a role by inspecting the first JSON body.
 
 | Offer and credential scope | Upgrade decision | First messages |
 |---|---|---|
-| No subprotocol, authorized existing UI | Bind surface and controller | sessionStart → sessionReady, both 0.4.0 |
+| No subprotocol, authorized existing UI | Bind surface and controller | sessionStart → sessionReady, both 0.5.0 |
 | sematrail.consumer.v1, authorized consumer, feature enabled | Echo exactly sematrail.consumer.v1 | describeCapabilities → capabilities, then negotiate → negotiated |
 | Missing consumer offer on consumer-only credentials, unsupported or mixed offers | Reject before upgrade | None |
 | Missing identity, unauthorized role, disallowed origin or disabled external access | Reject before upgrade | None |
@@ -27,7 +27,7 @@ Sec-WebSocket-Protocol: sematrail.consumer.v1
 The same header must appear in the successful response. After selection, send this text message:
 
 ```json
-{"type":"describeCapabilities","body":{"schemaVersion":"0.4.0","requestId":"r1"}}
+{"type":"describeCapabilities","body":{"schemaVersion":"0.5.0","requestId":"r1"}}
 ```
 
 The [guided exchange](../examples/guided.jsonl) continues with the exact descriptor, selection, pending approval, ready state, catalog, observations and commands. The wrapper keys `from` and `message` belong only to the fixture. The wire contains the object inside `message`. The peer direction comes from the authenticated connection.

@@ -10,6 +10,8 @@ public abstract record ProtocolMessage : MessageBody
 /// <summary>El cliente solicita una sesión. La identidad la aporta el canal autenticado, nunca este mensaje.</summary>
 public sealed record SessionStart : ProtocolMessage
 {
+    /// <summary>Opt-in for the fixed guided sequence. Absent means individual commands only.</summary>
+    public bool? Sequences { get; init; }
     /// <summary>Aplicación integrada.</summary>
     public required string AppId { get; init; }
     /// <summary>Build exacto del producto.</summary>
@@ -136,6 +138,8 @@ public sealed record CommandAcknowledged : ProtocolMessage
 /// <summary>Datos observados al completar un comando.</summary>
 public sealed record ResultData
 {
+    /// <summary>Only effects actually attempted, in execution order.</summary>
+    public SequenceStep[]? Steps { get; init; }
     /// <summary>El objetivo era visible.</summary>
     public bool? TargetVisible { get; init; }
     /// <summary>Ruta observada tras navegar.</summary>
@@ -197,3 +201,6 @@ public sealed record ProtocolError : ProtocolMessage
 
 /// <summary>El receptor necesita un snapshot nuevo.</summary>
 public sealed record ResyncRequired : ProtocolMessage;
+
+/// <summary>One attempted effect. The outer error belongs to the last failed effect.</summary>
+public sealed record SequenceStep(string Action, CommandStatus Status);

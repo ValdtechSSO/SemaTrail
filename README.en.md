@@ -1,4 +1,6 @@
-# SemaTrail · 0.4.0 local unified candidate
+# SemaTrail · 0.5.0 local unified candidate
+
+A guided surface can advertise `sequences` to execute one step in a single command. See [guided sequences and verification](SPECIFICATION.md#guided-sequences).
 
 [Español](README.md) · [Specification](SPECIFICATION.md) · [Integration and migration](INTEGRATION.md) · [Tested scope](CONFORMANCE.md) · [Local packages and SDK](LOCAL_PACKAGES.en.md)
 
@@ -27,6 +29,6 @@ npm test
 
 The [producer](examples/minimal-producer/server.mjs) listens on a temporary loopback port. The [TypeScript consumer](examples/minimal-consumer-ts/client.ts) uses the [WebSocket binding](transport-bindings/websocket-reference.md). Consent, state and interaction are synthetic. Expect `OBSERVED` and `stopped: true`. The client verifies that the editor opened, then stops. Try `npm run demo -- timeout` to see why successful highlighting alone is insufficient. That case intentionally exits with code 1.
 
-Read the [guided transcript](examples/guided.jsonl) in order. Only the value inside `message` goes on the wire. See also the [application exchange](conformance/surface.jsonl). Load all seven [schemas](schemas/0.4.0) locally. An implementer can use another language and validator. The optional [.NET contracts](bindings/dotnet/README.md) and [cross-process runner](conformance/README.md) exercise a second client.
+Read the [guided transcript](examples/guided.jsonl) in order. Only the value inside `message` goes on the wire. See also the [application exchange](conformance/surface.jsonl). Load all seven [schemas](schemas/0.5.0) locally. An implementer can use another language and validator. The optional [.NET contracts](bindings/dotnet/README.md) and [cross-process runner](conformance/README.md) exercise a second client.
 
 See the [local build procedure](release/README.md), [change history](CHANGELOG.md), [governance](GOVERNANCE.md), [contribution process](CONTRIBUTING.md) and [security reporting instructions](SECURITY.md).

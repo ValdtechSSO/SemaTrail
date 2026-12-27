@@ -11,9 +11,9 @@ import xml.etree.ElementTree as ET
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = '0.4.0'
+VERSION = '0.5.0'
 PACKAGE = 'SemaTrail.Contracts'
-PREVIEW = '0.4.0-preview.7'
+PREVIEW = '0.5.0-preview.1'
 NUPKG = f'{PACKAGE}.{PREVIEW}.nupkg'
 STEM = f'sematrail-{VERSION}'
 INDEX = 'release/review.json'
@@ -160,7 +160,7 @@ def verify_installed(work, root, dist):
     (probe/'Probe.csproj').write_text(project)
     program = (tests/'Program.cs').read_text()
     checks = """var library = typeof(SemaTrailJson).Assembly;
-var paths = Directory.GetFiles("schemas/0.4.0", "*.schema.json");
+var paths = Directory.GetFiles("schemas/0.5.0", "*.schema.json");
 if (paths.Length != 7 || library.GetManifestResourceNames().Length != 7) throw new Exception("Schema count");
 foreach (var path in paths)
 {

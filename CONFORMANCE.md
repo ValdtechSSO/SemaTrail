@@ -1,6 +1,6 @@
-# Evidence for the 0.4.0 draft
+# Evidence for the 0.5.0 draft
 
-Scope of the 0.4.0 local candidate. The reference binding uses WebSocket text messages and the bootstrap token `sematrail.consumer.v1`. Every selection below includes Core. A test result applies to the selected roles and cases only.
+Scope of the 0.5.0 local candidate. The reference binding uses WebSocket text messages and the bootstrap token `sematrail.consumer.v1`. Every selection below includes Core. A test result applies to the selected roles and cases only.
 
 | Host and consumer | Negotiated profiles | Observed behavior |
 |---|---|---|

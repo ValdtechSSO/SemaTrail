@@ -16,7 +16,7 @@ if (false) {
     // @ts-expect-error a request cannot be sent by the host
     encode('host', request);
     // @ts-expect-error a request requires requestId
-    encode('consumer', { type: 'describeCapabilities', body: { schemaVersion: '0.4.0' } });
-    // @ts-expect-error this package only implements 0.4.0
+    encode('consumer', { type: 'describeCapabilities', body: { schemaVersion: '0.5.0' } });
+    // @ts-expect-error this package only implements 0.5.0
     encode('consumer', { type: 'describeCapabilities', body: { schemaVersion: '0.2.0', requestId: 'r1' } });
 }

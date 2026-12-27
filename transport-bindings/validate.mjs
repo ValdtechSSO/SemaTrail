@@ -3,13 +3,13 @@ import { readFileSync, readdirSync } from 'node:fs';
 import Ajv from 'ajv/dist/2020.js';
 import { createScanner, SyntaxKind, parseTree } from 'jsonc-parser';
 
-const directory = new URL('../schemas/0.4.0/', import.meta.url);
+const directory = new URL('../schemas/0.5.0/', import.meta.url);
 const ajv = new Ajv({ strict: true, ownProperties: true });
 for (const name of readdirSync(directory)) {
     ajv.addSchema(JSON.parse(readFileSync(new URL(name, directory), 'utf8')));
 }
 const formats = new Map(['consumer', 'host', 'surface', 'controller'].map(role => [
-    role, ajv.getSchema('https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.4.0/schemas/0.4.0/message.schema.json#/$defs/' + role)
+    role, ajv.getSchema('https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.5.0/schemas/0.5.0/message.schema.json#/$defs/' + role)
 ]));
 
 export class FrameError extends Error {
@@ -35,6 +35,20 @@ export function decode(role, text, limit = 262144) {
             if (ids.has(id) || (element.visible && element.revealedBy)) throw new FrameError(1008);
             ids.add(id);
         }
+    }
+    if (role === 'surface' && message.type === 'commandResult' && message.body.result?.steps) {
+        const {status, result: {steps, event, actions, targetVisible, routeId}} = message.body;
+        const order = ['moveCursor', 'highlight', 'explain', 'waitForUser'];
+        if (actions !== undefined || targetVisible !== undefined) throw new FrameError(1008);
+        for (const [i, step] of steps.entries()) {
+            const last = i === steps.length - 1;
+            const early = last && i > 0 && step.action === 'waitForUser' && event === 'activated';
+            if ((!early && step.action !== order[i]) || step.status !== (last ? status : 'succeeded'))
+                throw new FrameError(1008);
+        }
+        if (status === 'succeeded'
+            ? steps.at(-1).action !== 'waitForUser' || !['activated','gone','enabled','visible','scopeActive','routeActive'].includes(event)
+            : event !== undefined || routeId !== undefined) throw new FrameError(1008);
     }
     return message;
 }

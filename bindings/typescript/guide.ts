@@ -35,7 +35,7 @@ function requireThat(condition: unknown, code = 'INVALID_RESPONSE'): asserts con
 }
 
 const profiles = ['core', 'observe', 'catalog', 'guided'];
-const version = '0.4.0', protocol = 'sematrail.consumer.v1';
+const version = '0.5.0', protocol = 'sematrail.consumer.v1';
 
 export interface GuideOptions {
     endpoint: string;
@@ -219,14 +219,14 @@ async function guide(ws: WebSocket, options: GuideOptions, trace: string[]) {
                 op => control.availableOperations.includes(op)), 'UNAVAILABLE');
             const timeoutMs = Math.min(15000, limits.maxTimeoutMs);
             const expectedRevision = revision;
-            async function command(action: 'highlight' | 'explain' | 'waitForUser', payload?: object) {
+            async function command(action: 'highlight' | 'explain' | 'waitForUser' | 'executeSequence', payload?: object) {
                 requireThat(!invalidated && revision === expectedRevision, 'STALE_STATE');
                 const id = send('proposeCommand', { mapVersion, procedureId, stepId, target, expectedRevision, timeoutMs, action, payload });
                 const ack = await receive('commandAcknowledged', id);
                 requireThat(ack.sequence === ++sequence && !commands.has(ack.commandId));
                 commands.add(ack.commandId);
-                if (action === 'waitForUser' && onWait === 'stop') throw new Halt('STOP_REQUESTED');
-                if (action === 'waitForUser' && onWait === 'cancel') {
+                if ((action === 'waitForUser' || action === 'executeSequence') && onWait === 'stop') throw new Halt('STOP_REQUESTED');
+                if ((action === 'waitForUser' || action === 'executeSequence') && onWait === 'cancel') {
                     const cancel = await receive('cancelAccepted', send('cancel', { commandId: ack.commandId }));
                     requireThat(cancel.commandId === ack.commandId);
                 }
@@ -238,9 +238,14 @@ async function guide(ws: WebSocket, options: GuideOptions, trace: string[]) {
                 requireThat(action === 'highlight' ? proof?.targetVisible : action === 'explain' ? proof?.explained :
                     proof?.event === (scope ? 'scopeActive' : 'activated'), 'WRONG_EVIDENCE');
             }
-            await command('highlight', { durationMs: 0 });
-            if (control.availableOperations.includes('explain')) await command('explain');
-            await command('waitForUser', completion);
+            // The grant selects the procedure. Never supply arbitrary text or code to execute.
+            if (control.availableOperations.includes('executeSequence')) {
+                await command('executeSequence');
+            } else {
+                await command('highlight', { durationMs: 0 });
+                if (control.availableOperations.includes('explain')) await command('explain');
+                await command('waitForUser', completion);
+            }
             // Activation attests a user event, never a successful business write.
             state = await observeAfterEvent();
             if (scope) requireThat(revision > expectedRevision && state.activeScopes.includes(scope), 'UNVERIFIED');

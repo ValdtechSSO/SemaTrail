@@ -41,8 +41,8 @@ foreach (var line in File.ReadLines("conformance/surface.jsonl"))
     ui.Add(message.Type);
     if (!JsonElement.DeepEquals(frame, JsonElement.Parse(SemaTrailJson.Write(message.Body, sender))))
         throw new Exception("UI round-trip failed: " + message.Type);
-    foreach (var old in new[] { "1.0", "0.3.0" })
-        Reject(() => SemaTrailJson.Read(text.Replace("0.4.0", old), sender));
+    foreach (var old in new[] { "1.0", "0.3.0", "0.4.0" })
+        Reject(() => SemaTrailJson.Read(text.Replace("0.5.0", old), sender));
     foreach (var other in Enum.GetValues<Sender>())
     {
         if (other == sender || (other is Sender.Surface or Sender.Controller && message.Type is "protocolError" or "sessionEnd")) continue;
@@ -57,8 +57,8 @@ foreach (var line in File.ReadLines("conformance/surface.jsonl"))
         Reject(() => SemaTrailJson.Read(invalid.ToJsonString(), sender));
     }
 }
-Reject(() => SemaTrailJson.Read("""{"type":"cancel","body":{"schemaVersion":"0.4.0","sessionId":"a","commandId":null}}""", Sender.Controller));
-SemaTrailJson.Read("""{"type":"userMessage","body":{"schemaVersion":"0.4.0","sessionId":"a","text":"null"}}""", Sender.Surface);
+Reject(() => SemaTrailJson.Read("""{"type":"cancel","body":{"schemaVersion":"0.5.0","sessionId":"a","commandId":null}}""", Sender.Controller));
+SemaTrailJson.Read("""{"type":"userMessage","body":{"schemaVersion":"0.5.0","sessionId":"a","text":"null"}}""", Sender.Surface);
 if (!ui.SetEquals(SemaTrailJson.MessageTypes)) throw new Exception("Missing UI messages.");
 Console.WriteLine($"UI: {ui.Count} types, directions and versions OK.");
 foreach (var file in new[] { "conformance/invalid.jsonl", "transport-bindings/legacy-1.0.jsonl" })
@@ -74,7 +74,7 @@ foreach (var file in new[] { "conformance/invalid.jsonl", "transport-bindings/le
         }
         rejected++;
     }
-Reject(() => SemaTrailJson.Read("""{"type":"stop","body":{"schemaVersion":"0.4.0","requestId":"r","sessionId":"a","sessionId":"b"}}""", Sender.Consumer));
+Reject(() => SemaTrailJson.Read("""{"type":"stop","body":{"schemaVersion":"0.5.0","requestId":"r","sessionId":"a","sessionId":"b"}}""", Sender.Consumer));
 Reject(() => SemaTrailJson.Write(new DescribeCapabilitiesBody(""), Sender.Consumer));
 Reject(() => SemaTrailJson.Write(new StopBody("r1", "s1"), Sender.Host));
 Reject(() => SemaTrailJson.Read(new string(' ', SemaTrailJson.MaxMessageBytes + 1), Sender.Host));

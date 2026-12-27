@@ -28,6 +28,7 @@ namespace SemaTrail.Contracts;
 [JsonSerializable(typeof(Cancel))]
 [JsonSerializable(typeof(ProtocolError))]
 [JsonSerializable(typeof(ResyncRequired))]
+[JsonSerializable(typeof(SequencePayload))]
 [JsonSerializable(typeof(VisualPayload))]
 [JsonSerializable(typeof(ExplainPayload))]
 [JsonSerializable(typeof(NavigatePayload))]
@@ -180,6 +181,7 @@ public static partial class SemaTrailJson
         {
             payload = command.Action switch
             {
+                CommandNames.ExecuteSequence => Read(command, ProtocolJson.Default.SequencePayload),
                 CommandNames.Highlight or CommandNames.MoveCursor => Read(command, ProtocolJson.Default.VisualPayload),
                 CommandNames.Explain => Read(command, ProtocolJson.Default.ExplainPayload),
                 CommandNames.Navigate => Read(command, ProtocolJson.Default.NavigatePayload),
@@ -203,6 +205,7 @@ public static partial class SemaTrailJson
     public static JsonElement? WritePayload(ExecutionPayload payload) => payload switch
     {
         EmptyPayload => null,
+        SequencePayload p => JsonSerializer.SerializeToElement(p, ProtocolJson.Default.SequencePayload),
         VisualPayload p => JsonSerializer.SerializeToElement(p, ProtocolJson.Default.VisualPayload),
         ExplainPayload p => JsonSerializer.SerializeToElement(p, ProtocolJson.Default.ExplainPayload),
         NavigatePayload p => JsonSerializer.SerializeToElement(p, ProtocolJson.Default.NavigatePayload),

@@ -11,8 +11,8 @@ test('all UI messages share one version, with endpoint-bound authority', () => {
     assert.equal(new Set(rows.map(r => r.message.type)).size, 15);
     for (const {from, message} of rows) {
         const wire = JSON.stringify(message);
-        for (const old of ['1.0', '0.3.0'])
-            assert.throws(() => decode(from, wire.replace('0.4.0', old)), FrameError);
+        for (const old of ['1.0', '0.3.0', '0.4.0'])
+            assert.throws(() => decode(from, wire.replace('0.5.0', old)), FrameError);
         for (const role of ['consumer', 'host']) assert.throws(() => decode(role, wire), FrameError);
         if (!['sessionEnd', 'protocolError'].includes(message.type))
             assert.throws(() => decode(from === 'controller' ? 'surface' : 'controller', wire), FrameError);
@@ -32,4 +32,29 @@ test('reject missing flags, invalid targets, excessive counters and mismatched r
         update(copy);
         assert.throws(() => checkTranscript(copy));
     }
+});
+
+test('one bounded guided sequence, one receipt and a correlated result', () => {
+    const [, , result] = rows.slice(-4);
+    const command = rows.at(-4).message;
+    assert.equal(command.body.action, 'executeSequence');
+    for (const extra of [{ actions: ['activate'] }, { effectTimeoutMs: 0 }, { condition: { invokeAction: 'save' } }]) {
+        const bad = structuredClone(command);
+        Object.assign(bad.body.payload, extra);
+        assert.throws(() => decode('controller', JSON.stringify(bad)), FrameError);
+    }
+    const missing = structuredClone(rows);
+    delete missing[0].message.body.sequences;
+    assert.throws(() => checkTranscript(missing));
+    const wrong = structuredClone(result.message);
+    wrong.body.result.steps.reverse();
+    assert.throws(() => decode('surface', JSON.stringify(wrong)), FrameError);
+    const partial = structuredClone(result.message);
+    Object.assign(partial.body, {status: 'cancelled', error: 'USER_INTERRUPTED'});
+    delete partial.body.result.event;
+    partial.body.result.steps.length = 2;
+    partial.body.result.steps[1].status = 'cancelled';
+    assert.deepEqual(decode('surface', JSON.stringify(partial)), partial);
+    partial.body.result.steps[0].status = 'failed';
+    assert.throws(() => decode('surface', JSON.stringify(partial)), FrameError);
 });

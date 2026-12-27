@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.4.0/schemas/0.4.0/message.schema.json",
+  "$id": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.5.0/schemas/0.5.0/message.schema.json",
   "$defs": {
     "consumer": {
       "oneOf": [
@@ -16,7 +16,7 @@
               "const": "describeCapabilities"
             },
             "body": {
-              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.4.0/schemas/0.4.0/core.schema.json#/$defs/describeCapabilities"
+              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.5.0/schemas/0.5.0/core.schema.json#/$defs/describeCapabilities"
             }
           }
         },
@@ -32,7 +32,7 @@
               "const": "negotiate"
             },
             "body": {
-              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.4.0/schemas/0.4.0/core.schema.json#/$defs/negotiate"
+              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.5.0/schemas/0.5.0/core.schema.json#/$defs/negotiate"
             }
           }
         },
@@ -48,7 +48,7 @@
               "const": "requestSession"
             },
             "body": {
-              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.4.0/schemas/0.4.0/core.schema.json#/$defs/requestSession"
+              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.5.0/schemas/0.5.0/core.schema.json#/$defs/requestSession"
             }
           }
         },
@@ -64,7 +64,7 @@
               "const": "pause"
             },
             "body": {
-              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.4.0/schemas/0.4.0/core.schema.json#/$defs/pause"
+              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.5.0/schemas/0.5.0/core.schema.json#/$defs/pause"
             }
           }
         },
@@ -80,7 +80,7 @@
               "const": "resume"
             },
             "body": {
-              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.4.0/schemas/0.4.0/core.schema.json#/$defs/resume"
+              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.5.0/schemas/0.5.0/core.schema.json#/$defs/resume"
             }
           }
         },
@@ -96,7 +96,7 @@
               "const": "stop"
             },
             "body": {
-              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.4.0/schemas/0.4.0/core.schema.json#/$defs/stop"
+              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.5.0/schemas/0.5.0/core.schema.json#/$defs/stop"
             }
           }
         },
@@ -112,7 +112,7 @@
               "const": "cancel"
             },
             "body": {
-              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.4.0/schemas/0.4.0/core.schema.json#/$defs/cancel"
+              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.5.0/schemas/0.5.0/core.schema.json#/$defs/cancel"
             }
           }
         },
@@ -128,7 +128,7 @@
               "const": "getUiState"
             },
             "body": {
-              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.4.0/schemas/0.4.0/observe.schema.json#/$defs/getUiState"
+              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.5.0/schemas/0.5.0/observe.schema.json#/$defs/getUiState"
             }
           }
         },
@@ -144,7 +144,7 @@
               "const": "findFeatures"
             },
             "body": {
-              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.4.0/schemas/0.4.0/catalog.schema.json#/$defs/findFeatures"
+              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.5.0/schemas/0.5.0/catalog.schema.json#/$defs/findFeatures"
             }
           }
         },
@@ -160,7 +160,7 @@
               "const": "getProcedure"
             },
             "body": {
-              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.4.0/schemas/0.4.0/catalog.schema.json#/$defs/getProcedure"
+              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.5.0/schemas/0.5.0/catalog.schema.json#/$defs/getProcedure"
             }
           }
         },
@@ -176,7 +176,7 @@
               "const": "proposeCommand"
             },
             "body": {
-              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.4.0/schemas/0.4.0/guided.schema.json#/$defs/proposeCommand"
+              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.5.0/schemas/0.5.0/guided.schema.json#/$defs/proposeCommand"
             }
           }
         },
@@ -192,7 +192,7 @@
               "const": "getCommandResult"
             },
             "body": {
-              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.4.0/schemas/0.4.0/guided.schema.json#/$defs/getCommandResult"
+              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.5.0/schemas/0.5.0/guided.schema.json#/$defs/getCommandResult"
             }
           }
         }
@@ -212,7 +212,7 @@
               "const": "capabilities"
             },
             "body": {
-              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.4.0/schemas/0.4.0/core.schema.json#/$defs/capabilities"
+              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.5.0/schemas/0.5.0/core.schema.json#/$defs/capabilities"
             }
           }
         },
@@ -228,7 +228,7 @@
               "const": "negotiated"
             },
             "body": {
-              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.4.0/schemas/0.4.0/core.schema.json#/$defs/negotiated"
+              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.5.0/schemas/0.5.0/core.schema.json#/$defs/negotiated"
             }
           }
         },
@@ -244,7 +244,7 @@
               "const": "sessionPending"
             },
             "body": {
-              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.4.0/schemas/0.4.0/core.schema.json#/$defs/sessionPending"
+              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.5.0/schemas/0.5.0/core.schema.json#/$defs/sessionPending"
             }
           }
         },
@@ -260,7 +260,7 @@
               "const": "sessionReady"
             },
             "body": {
-              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.4.0/schemas/0.4.0/core.schema.json#/$defs/sessionReady"
+              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.5.0/schemas/0.5.0/core.schema.json#/$defs/sessionReady"
             }
           }
         },
@@ -276,7 +276,7 @@
               "const": "cancelAccepted"
             },
             "body": {
-              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.4.0/schemas/0.4.0/core.schema.json#/$defs/cancelAccepted"
+              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.5.0/schemas/0.5.0/core.schema.json#/$defs/cancelAccepted"
             }
           }
         },
@@ -292,7 +292,7 @@
               "const": "sessionPaused"
             },
             "body": {
-              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.4.0/schemas/0.4.0/core.schema.json#/$defs/sessionPaused"
+              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.5.0/schemas/0.5.0/core.schema.json#/$defs/sessionPaused"
             }
           }
         },
@@ -308,7 +308,7 @@
               "const": "sessionResumed"
             },
             "body": {
-              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.4.0/schemas/0.4.0/core.schema.json#/$defs/sessionResumed"
+              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.5.0/schemas/0.5.0/core.schema.json#/$defs/sessionResumed"
             }
           }
         },
@@ -324,7 +324,7 @@
               "const": "sessionEnd"
             },
             "body": {
-              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.4.0/schemas/0.4.0/core.schema.json#/$defs/sessionEnd"
+              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.5.0/schemas/0.5.0/core.schema.json#/$defs/sessionEnd"
             }
           }
         },
@@ -340,7 +340,7 @@
               "const": "protocolError"
             },
             "body": {
-              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.4.0/schemas/0.4.0/core.schema.json#/$defs/protocolError"
+              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.5.0/schemas/0.5.0/core.schema.json#/$defs/protocolError"
             }
           }
         },
@@ -356,7 +356,7 @@
               "const": "uiSnapshot"
             },
             "body": {
-              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.4.0/schemas/0.4.0/observe.schema.json#/$defs/uiSnapshot"
+              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.5.0/schemas/0.5.0/observe.schema.json#/$defs/uiSnapshot"
             }
           }
         },
@@ -372,7 +372,7 @@
               "const": "stateChanged"
             },
             "body": {
-              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.4.0/schemas/0.4.0/observe.schema.json#/$defs/stateChanged"
+              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.5.0/schemas/0.5.0/observe.schema.json#/$defs/stateChanged"
             }
           }
         },
@@ -388,7 +388,7 @@
               "const": "userIntervention"
             },
             "body": {
-              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.4.0/schemas/0.4.0/observe.schema.json#/$defs/userIntervention"
+              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.5.0/schemas/0.5.0/observe.schema.json#/$defs/userIntervention"
             }
           }
         },
@@ -404,7 +404,7 @@
               "const": "resyncRequired"
             },
             "body": {
-              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.4.0/schemas/0.4.0/observe.schema.json#/$defs/resyncRequired"
+              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.5.0/schemas/0.5.0/observe.schema.json#/$defs/resyncRequired"
             }
           }
         },
@@ -420,7 +420,7 @@
               "const": "features"
             },
             "body": {
-              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.4.0/schemas/0.4.0/catalog.schema.json#/$defs/features"
+              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.5.0/schemas/0.5.0/catalog.schema.json#/$defs/features"
             }
           }
         },
@@ -436,7 +436,7 @@
               "const": "procedure"
             },
             "body": {
-              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.4.0/schemas/0.4.0/catalog.schema.json#/$defs/procedure"
+              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.5.0/schemas/0.5.0/catalog.schema.json#/$defs/procedure"
             }
           }
         },
@@ -452,7 +452,7 @@
               "const": "commandAcknowledged"
             },
             "body": {
-              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.4.0/schemas/0.4.0/guided.schema.json#/$defs/commandAcknowledged"
+              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.5.0/schemas/0.5.0/guided.schema.json#/$defs/commandAcknowledged"
             }
           }
         },
@@ -468,7 +468,7 @@
               "const": "commandResult"
             },
             "body": {
-              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.4.0/schemas/0.4.0/guided.schema.json#/$defs/commandResult"
+              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.5.0/schemas/0.5.0/guided.schema.json#/$defs/commandResult"
             }
           }
         }
@@ -484,7 +484,7 @@
               "const": "sessionStart"
             },
             "body": {
-              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.4.0/schemas/0.4.0/surface.schema.json#/$defs/surfaceSessionStart"
+              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.5.0/schemas/0.5.0/surface.schema.json#/$defs/surfaceSessionStart"
             }
           },
           "required": [
@@ -500,7 +500,7 @@
               "const": "sessionEnd"
             },
             "body": {
-              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.4.0/schemas/0.4.0/surface.schema.json#/$defs/surfaceSessionEnd"
+              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.5.0/schemas/0.5.0/surface.schema.json#/$defs/surfaceSessionEnd"
             }
           },
           "required": [
@@ -516,7 +516,7 @@
               "const": "userMessage"
             },
             "body": {
-              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.4.0/schemas/0.4.0/surface.schema.json#/$defs/surfaceUserMessage"
+              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.5.0/schemas/0.5.0/surface.schema.json#/$defs/surfaceUserMessage"
             }
           },
           "required": [
@@ -532,7 +532,7 @@
               "const": "uiSnapshot"
             },
             "body": {
-              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.4.0/schemas/0.4.0/surface.schema.json#/$defs/surfaceUiSnapshot"
+              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.5.0/schemas/0.5.0/surface.schema.json#/$defs/surfaceUiSnapshot"
             }
           },
           "required": [
@@ -548,7 +548,7 @@
               "const": "stateChanged"
             },
             "body": {
-              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.4.0/schemas/0.4.0/surface.schema.json#/$defs/surfaceStateChanged"
+              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.5.0/schemas/0.5.0/surface.schema.json#/$defs/surfaceStateChanged"
             }
           },
           "required": [
@@ -564,7 +564,7 @@
               "const": "commandAcknowledged"
             },
             "body": {
-              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.4.0/schemas/0.4.0/surface.schema.json#/$defs/surfaceCommandAcknowledged"
+              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.5.0/schemas/0.5.0/surface.schema.json#/$defs/surfaceCommandAcknowledged"
             }
           },
           "required": [
@@ -580,7 +580,7 @@
               "const": "commandResult"
             },
             "body": {
-              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.4.0/schemas/0.4.0/surface.schema.json#/$defs/surfaceCommandResult"
+              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.5.0/schemas/0.5.0/surface.schema.json#/$defs/surfaceCommandResult"
             }
           },
           "required": [
@@ -596,7 +596,7 @@
               "const": "userIntervention"
             },
             "body": {
-              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.4.0/schemas/0.4.0/surface.schema.json#/$defs/surfaceUserIntervention"
+              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.5.0/schemas/0.5.0/surface.schema.json#/$defs/surfaceUserIntervention"
             }
           },
           "required": [
@@ -612,7 +612,7 @@
               "const": "pause"
             },
             "body": {
-              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.4.0/schemas/0.4.0/surface.schema.json#/$defs/surfacePause"
+              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.5.0/schemas/0.5.0/surface.schema.json#/$defs/surfacePause"
             }
           },
           "required": [
@@ -628,7 +628,7 @@
               "const": "resume"
             },
             "body": {
-              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.4.0/schemas/0.4.0/surface.schema.json#/$defs/surfaceResume"
+              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.5.0/schemas/0.5.0/surface.schema.json#/$defs/surfaceResume"
             }
           },
           "required": [
@@ -644,7 +644,7 @@
               "const": "protocolError"
             },
             "body": {
-              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.4.0/schemas/0.4.0/surface.schema.json#/$defs/surfaceProtocolError"
+              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.5.0/schemas/0.5.0/surface.schema.json#/$defs/surfaceProtocolError"
             }
           },
           "required": [
@@ -664,7 +664,7 @@
               "const": "sessionReady"
             },
             "body": {
-              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.4.0/schemas/0.4.0/surface.schema.json#/$defs/surfaceSessionReady"
+              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.5.0/schemas/0.5.0/surface.schema.json#/$defs/surfaceSessionReady"
             }
           },
           "required": [
@@ -680,7 +680,7 @@
               "const": "sessionEnd"
             },
             "body": {
-              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.4.0/schemas/0.4.0/surface.schema.json#/$defs/surfaceSessionEnd"
+              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.5.0/schemas/0.5.0/surface.schema.json#/$defs/surfaceSessionEnd"
             }
           },
           "required": [
@@ -696,7 +696,7 @@
               "const": "agentCommand"
             },
             "body": {
-              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.4.0/schemas/0.4.0/surface.schema.json#/$defs/surfaceAgentCommand"
+              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.5.0/schemas/0.5.0/surface.schema.json#/$defs/surfaceAgentCommand"
             }
           },
           "required": [
@@ -712,7 +712,7 @@
               "const": "cancel"
             },
             "body": {
-              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.4.0/schemas/0.4.0/surface.schema.json#/$defs/surfaceCancel"
+              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.5.0/schemas/0.5.0/surface.schema.json#/$defs/surfaceCancel"
             }
           },
           "required": [
@@ -728,7 +728,7 @@
               "const": "protocolError"
             },
             "body": {
-              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.4.0/schemas/0.4.0/surface.schema.json#/$defs/surfaceProtocolError"
+              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.5.0/schemas/0.5.0/surface.schema.json#/$defs/surfaceProtocolError"
             }
           },
           "required": [
@@ -744,7 +744,7 @@
               "const": "resyncRequired"
             },
             "body": {
-              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.4.0/schemas/0.4.0/surface.schema.json#/$defs/surfaceResyncRequired"
+              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.5.0/schemas/0.5.0/surface.schema.json#/$defs/surfaceResyncRequired"
             }
           },
           "required": [

@@ -1,4 +1,4 @@
-# SemaTrail 0.4.0
+# SemaTrail 0.5.0
 
 Local candidate. All four directions use one version, one envelope and one schema entry point. The [application channel](runtime/README.md) is part of this contract. Its execution rules are normative.
 
@@ -15,7 +15,7 @@ The following profile, grant, discovery and request rules apply to the consumer 
 
 Unified draft · Core, Observe, Catalog and Guided
 
-This document and the [versioned schemas](schemas/0.4.0/message.schema.json) define the draft. The [WebSocket binding](transport-bindings/websocket-reference.md) defines additional rules for that binding. The examples are informative. There is no claim of external adoption or approval. The words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY have their BCP 14 meanings only when capitalized here or in the binding.
+This document and the [versioned schemas](schemas/0.5.0/message.schema.json) define the draft. The [WebSocket binding](transport-bindings/websocket-reference.md) defines additional rules for that binding. The examples are informative. There is no claim of external adoption or approval. The words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY have their BCP 14 meanings only when capitalized here or in the binding.
 
 The [integration guide](INTEGRATION.md), [tested combinations](CONFORMANCE.md) and [versioning policy](GOVERNANCE.md) are informative companions.
 
@@ -36,7 +36,7 @@ A participant declares its role, exact version, supported profiles and bindings 
 
 ## 2. Data model
 
-A message has exactly `type` and `body`. Each body contains `schemaVersion: "0.4.0"`. Message names, identifiers and enum values are case-sensitive. Validate the whole object against [message.schema.json](schemas/0.4.0/message.schema.json) **and the authenticated direction** at `#/$defs/consumer`, `#/$defs/host`, `#/$defs/surface` or `#/$defs/controller`. Load all seven local Draft 2020-12 documents keyed by their exact `$id`. Versioned identifiers under `https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.4.0/schemas/0.4.0/` identify bundled documents. Validators MUST NOT retrieve remote references. The individual profile files are definition libraries, not entry points.
+A message has exactly `type` and `body`. Each body contains `schemaVersion: "0.5.0"`. Message names, identifiers and enum values are case-sensitive. Validate the whole object against [message.schema.json](schemas/0.5.0/message.schema.json) **and the authenticated direction** at `#/$defs/consumer`, `#/$defs/host`, `#/$defs/surface` or `#/$defs/controller`. Load all seven local Draft 2020-12 documents keyed by their exact `$id`. Versioned identifiers under `https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.5.0/schemas/0.5.0/` identify bundled documents. Validators MUST NOT retrieve remote references. The individual profile files are definition libraries, not entry points.
 
 Receivers MUST reject unknown properties, nulls, duplicate object keys (before conversion to a map), malformed Unicode, invalid types, out-of-range numbers and unsupported operations. No extension container is defined. Additional fields or meanings require a version both peers negotiate. Do not silently drop fields. JSON Schema validates individual values. Participants MUST also enforce the rules below across messages, including permissions, ordering, identity, equality of references and limits.
 
@@ -69,7 +69,7 @@ The host obtains the authenticated principal and permitted role independently of
 | Paused | resume | sessionResumed returns to Ready on renewed authorization. A fresh observation is mandatory before the next proposal. |
 | Ready or Paused | stop | sessionEnd with reason stopped. The session is terminal. |
 
-The initial discovery envelope uses this draft's bootstrap format. Each host using it MUST advertise 0.4.0. In this draft the only accepted selection is 0.4.0. The proposed profiles must be a supported subset containing core and all dependencies. The mode MUST be guided exactly when guided is selected, otherwise readOnly. Offer only public capabilities before consent. Version, profile or locale mismatch MUST fail explicitly. Use VERSION_MISMATCH, UNSUPPORTED_PROFILE or INVALID_MESSAGE respectively. No fallback to a more privileged role is permitted.
+The initial discovery envelope uses this draft's bootstrap format. Each host using it MUST advertise 0.5.0. In this draft the only accepted selection is 0.5.0. The proposed profiles must be a supported subset containing core and all dependencies. The mode MUST be guided exactly when guided is selected, otherwise readOnly. Offer only public capabilities before consent. Version, profile or locale mismatch MUST fail explicitly. Use VERSION_MISMATCH, UNSUPPORTED_PROFILE or INVALID_MESSAGE respectively. No fallback to a more privileged role is permitted.
 
 `sessionPending.expiresInMs` runs from issuance on the host's monotonic clock. The host binds the request to a short-lived, single-use, audience-bound approval in a trusted UI using the authenticated product context. The person sees the agent, scope, mode and duration and chooses one surface. Never enumerate tabs to the consumer or select the latest tab. The authenticated principal, tenant, authorized application, build, map, UI context, agent, profiles, mode and grant lifetime MUST be checked together. Delegation requires an explicit product policy. Missing or ambiguous context fails closed. Closing the channel while pending cancels the request and invalidates outstanding approval.
 
@@ -135,10 +135,21 @@ Evidence is one of inferred, declared, verified or unresolved. Verified means ob
 | highlight | durationMs in 0–30000 | targetVisible true after applying the highlight |
 | explain | Omit payload. The host resolves the approved step text. | explained true after presentation |
 | waitForUser | Exact completion predicate of the step | event names the satisfied predicate |
+| executeSequence | Omit payload. The host resolves the whole step from the approved catalog. | event confirmed by fresh evidence after the terminal wait |
 
 A zero-duration highlight lasts until the wait completes, it is replaced or assistance stops. A zero-duration move is immediate. Effects must leave the product usable and preserve keyboard focus. A successful presentation cannot certify user action, business success or narration completion.
 
 Wait predicates are `activated` (the specified target), `anyActivated` (one member), `visible`, `enabled`, `scopeActive` or `routeActive`. Each uses the reference in the approved step. A wait MUST be backed by an observation from the bound surface. An activation must belong to this step attempt. A state predicate needs the specified observed state. Claim a user click only with activation evidence. A condition becoming true in the absence of a click proves only the state change. A timeout without observation cannot succeed.
+
+#### Guided sequences
+
+The surface MAY opt in with `sessionStart.sequences: true`. The controller MUST require that opt-in and Guided mode before advertising `executeSequence` in `sessionReady.commands`. Otherwise use individual commands. All participants use 0.5.0, including peers that omit this capability.
+
+On the surface channel this is an `agentCommand` with one target, one expectedRevision, one commandId and one sequence number. Its closed payload supplies `durationMs`, `text`, `condition` and `effectTimeoutMs`. Execute moveCursor with that duration, highlight with duration zero, explain with the supplied plain text, then waitForUser with that condition. Only the wait may lack a target. Nested sequences, operations, data entry and arbitrary command arrays are forbidden. The outer timeout limits the entire command. Each visual effect is additionally bounded by effectTimeoutMs. An implementation MUST preserve cancellation, pause, human intervention, target checks and idempotence across the whole sequence.
+
+Authorize each constituent before dispatch. A consumer MAY select the sequence only if the projection lists it in availableOperations. All four actions must be allowed for the current step. The consumer supplies the step reference and target, never the text or predicate. Recheck the grant and use fresh evidence for completion. The consumer sees the approved completion event. Do not expose private observations or the surface receipt.
+
+Send one commandAcknowledged and one commandResult. The surface result contains `result.steps`, an ordered array of attempted actions with action and status. A failure ends the array, with its status and error on the outer result. Rejection before dispatch can omit steps. No suffix runs after failure. Success requires a successful terminal wait and matching event. If the expected activation occurred during movement or highlighting, the wait may follow the executed prefix immediately and report activated. Never synthesize successes for omitted effects. Stop stale visuals and reobserve before deciding again. A new question can interrupt any part. Cancellation does not roll back prior effects. [Example session](conformance/surface.jsonl).
 
 ### 6.2 Command lifecycle
 

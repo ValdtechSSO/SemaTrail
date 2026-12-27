@@ -130,7 +130,10 @@ export function checkTranscript(records, at = () => {}) {
                 assert.equal(active.commandId, b.commandId, 'wrong command');
                 assert.equal(commands.get(b.commandId), b.sequence);
                 if (b.status === 'succeeded') {
-                    if (active.action === 'waitForUser') assert.equal(b.result.event, Object.keys(active.payload)[0]);
+                    if (active.action === 'waitForUser' || active.action === 'executeSequence') {
+                        const predicate = active.payload ?? procedure.steps.find(s => s.stepId === active.stepId).completion;
+                        assert.equal(b.result.event, predicate.anyActivated ? 'activated' : Object.keys(predicate)[0]);
+                    }
                     else if (active.action === 'explain') assert.ok(b.result.explained);
                     else assert.ok(b.result.targetVisible);
                 }
@@ -162,13 +165,26 @@ function checkSurface(records, at) {
             assert.ok(!seen.has(body.commandId) && body.sequence > sequence);
             sequence = body.sequence;
             seen.add(body.commandId);
-            pending.set(body.commandId, {sequence, acknowledged: false});
+            if (body.action === 'executeSequence') {
+                assert.equal(start.message.body.sequences, true);
+                assert.equal(ready.message.body.mode, 'guided');
+            }
+            pending.set(body.commandId, {sequence, acknowledged: false, body});
         }
         if (type === 'commandAcknowledged' || type === 'commandResult') {
             const command = pending.get(body.commandId);
             assert.equal(command?.sequence, body.sequence);
             assert.equal(command.acknowledged, type === 'commandResult');
-            if (type === 'commandResult') pending.delete(body.commandId);
+            if (type === 'commandResult') {
+                if (command.body.action !== 'executeSequence') assert.equal(body.result?.steps, undefined);
+                else if (body.status === 'succeeded') {
+                    assert.ok(body.result?.steps && body.observedRevision >= command.body.expectedRevision);
+                    const condition = command.body.payload.condition;
+                    if (condition.anyActivated) assert.ok(['activated','gone'].includes(body.result.event));
+                    else assert.equal(body.result.event, Object.keys(condition)[0]);
+                }
+                pending.delete(body.commandId);
+            }
             else command.acknowledged = true;
         }
         if (type === 'cancel' && body.commandId) assert.ok(seen.has(body.commandId));

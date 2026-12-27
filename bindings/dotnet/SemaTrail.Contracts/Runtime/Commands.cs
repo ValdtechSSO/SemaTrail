@@ -12,6 +12,7 @@ public static class CommandNames
     public const string Highlight = "highlight";
     public const string MoveCursor = "moveCursor";
     public const string Explain = "explain";
+    public const string ExecuteSequence = "executeSequence";
     public const string WaitForUser = "waitForUser";
     public const string Activate = "activate";
     public const string FillField = "fillField";
@@ -21,7 +22,7 @@ public static class CommandNames
 
     /// <summary>Todos los comandos de SemaTrail.</summary>
     public static IReadOnlyList<string> All { get; } =
-        [GetUiState, GetAvailableActions, Navigate, Highlight, MoveCursor, Explain, WaitForUser, Activate, FillField, InvokeAction, Stop];
+        [GetUiState, GetAvailableActions, Navigate, Highlight, MoveCursor, Explain, WaitForUser, ExecuteSequence, Activate, FillField, InvokeAction, Stop];
 }
 
 /// <summary>Propuesta de comando. Que sea válida no significa que esté autorizada.</summary>
@@ -86,4 +87,31 @@ public sealed record InvokeActionPayload : CommandPayload
 {
     /// <summary>Identificador de la acción.</summary>
     public required string ActionId { get; init; }
+}
+
+/// <summary>One guided step. Its fixed order cannot encode arbitrary commands or nested sequences.</summary>
+public sealed record SequencePayload(int DurationMs, string Text, Condition Condition, int EffectTimeoutMs) : CommandPayload
+{
+    public const int Count = 4;
+    public static string ActionAt(int index) => index switch
+    {
+        0 => CommandNames.MoveCursor, 1 => CommandNames.Highlight,
+        2 => CommandNames.Explain, 3 => CommandNames.WaitForUser,
+        _ => throw new ArgumentOutOfRangeException(nameof(index))
+    };
+
+    // The host authorizes the same commands the surface will execute. Only the envelope is sent.
+    public AgentCommand Part(AgentCommand envelope, int index) => envelope with
+    {
+        Action = ActionAt(index),
+        Target = index == Count - 1 ? null : envelope.Target,
+        TimeoutMs = index == Count - 1 ? envelope.TimeoutMs : Math.Min(EffectTimeoutMs, envelope.TimeoutMs),
+        Payload = SemaTrailJson.WritePayload(index switch
+        {
+            0 => new VisualPayload { DurationMs = DurationMs },
+            1 => new VisualPayload { DurationMs = 0 },
+            2 => new ExplainPayload { Text = Text },
+            _ => Condition
+        })
+    };
 }

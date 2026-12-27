@@ -25,11 +25,13 @@ internal static class MessageValidator
 
     public static bool IsValid(AgentCommand command, CommandPayload payload)
     {
-        var needsTarget = command.Action is CommandNames.Highlight or CommandNames.MoveCursor or CommandNames.Activate or CommandNames.FillField;
+        var needsTarget = command.Action is CommandNames.ExecuteSequence or CommandNames.Highlight or CommandNames.MoveCursor or CommandNames.Activate or CommandNames.FillField;
         var allowsTarget = needsTarget || command.Action is CommandNames.Explain;
         if (command.Target is null ? needsTarget : !allowsTarget) return false;
         return payload switch
         {
+            SequencePayload p => p.DurationMs is >= 0 and <= ProtocolLimits.MaxDurationMs &&
+                p.EffectTimeoutMs is >= 1 and <= ProtocolLimits.MaxTimeoutMs && Text(p.Text) && p.Condition is not null && p.Condition.IsValid(),
             VisualPayload p => p.DurationMs is >= 0 and <= ProtocolLimits.MaxDurationMs,
             ExplainPayload p => Text(p.Text),
             NavigatePayload p => Id(p.RouteId),
@@ -72,6 +74,24 @@ internal static class MessageValidator
         // Un éxito con error, o un fallo sin código, impediría al agente saber qué ocurrió.
         if (m.Status == CommandStatus.Succeeded == m.Error.HasValue) return "error";
         if (m.Result is not { } r) return null;
+        if (r.Steps is { } steps)
+        {
+            if (steps.Length is < 1 or > SequencePayload.Count || r.Actions is not null || r.TargetVisible is not null) return "steps";
+            for (int i = 0; i < steps.Length; i++)
+            {
+                bool last = i == steps.Length - 1;
+                // An early activation can complete the wait before all visual effects are needed.
+                bool early = last && i > 0 && steps[i]?.Action == CommandNames.WaitForUser && r.Event == "activated";
+                if (steps[i] is not { } step || !early && step.Action != SequencePayload.ActionAt(i) ||
+                    step.Status != (last ? m.Status : CommandStatus.Succeeded)) return "steps";
+            }
+            if (m.Status == CommandStatus.Succeeded)
+            {
+                if (steps[^1].Action != CommandNames.WaitForUser ||
+                    r.Event is not ("activated" or "gone" or "enabled" or "visible" or "scopeActive" or "routeActive")) return "steps";
+            }
+            else if (r.Event is not null || r.RouteId is not null) return "steps";
+        }
         return (r.RouteId is null || Id(r.RouteId)) && (r.Event is null || Id(r.Event)) && (r.Actions is null || Ids(r.Actions)) ? null : "result";
     }
 

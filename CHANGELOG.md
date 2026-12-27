@@ -1,6 +1,12 @@
 # Change history
 
-## Unreleased · 0.4.0 local candidate
+## Unreleased · 0.5.0 local candidate
+
+- Guided surfaces may opt in to a fixed `executeSequence` command with one receipt and a terminal outcome listing attempted effects. Existing individual actions remain available.
+- Upgrade all peers together. Consumer proposals reference the authorized procedure. The controller supplies text and the completion condition.
+- Local candidate only. No package or source publication approval.
+
+## Superseded · 0.4.0 local candidate
 
 - Unified application, controller, consumer and host messages under one schema entry point and one version. Added a shared UI transcript and role-specific tests in both packages.
 - Breaking change. Upgrade widget, host and consumers together. All roles reject historical messages.
