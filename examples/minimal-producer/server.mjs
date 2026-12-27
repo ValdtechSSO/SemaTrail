@@ -21,7 +21,7 @@ server.on('connection', simulate);
 let controller;
 
 function simulate(ws, request) {
-    const version = '0.3.0', profiles = ['core', 'observe', 'catalog', 'guided'], locale = 'es-ES';
+    const version = '0.4.0', profiles = ['core', 'observe', 'catalog', 'guided'], locale = 'es-ES';
     let selected, mode, observed = false;
     const limits = { maxMessageBytes: 262144, maxPageSize: 10, maxTimeoutMs: scenario === 'timeout' ? 100 : 3000,
         dedupeSeconds: 60, maxPendingEvents: 8 };

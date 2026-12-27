@@ -11,7 +11,7 @@ from build import (ROOT, VERSION, PACKAGE, NUPKG, PREVIEW, reviewed, materialize
                    run, package, verify_installed, dependencies, digest, encode, require, write_zip)
 
 JS = 'bindings/typescript'
-OUT = ROOT / 'artifacts' / 'sui-12'
+OUT = ROOT / 'artifacts' / 'sui-14'
 
 
 def pack_node(work, root, dist):
@@ -43,7 +43,7 @@ def pack_node(work, root, dist):
     expected = {'package/' + f.relative_to(stage).as_posix(): f.read_bytes()
                 for f in stage.rglob('*') if f.is_file()}
     with tarfile.open(tarball) as archive:
-        require(len(expected) == len(archive.getmembers()) == 16, 'Unexpected npm inventory')
+        require(len(expected) == len(archive.getmembers()) == 17, 'Unexpected npm inventory')
         for member in archive:
             require(member.isfile() and member.name in expected and
                     archive.extractfile(member).read() == expected.pop(member.name), 'Unexpected npm file')
@@ -58,6 +58,7 @@ def test_node(work, root, tarball):
     for file in (root / 'examples').glob('*.jsonl'):
         shutil.copy(file, probe / 'examples')
     shutil.copy(root / 'conformance/invalid.jsonl', probe)
+    shutil.copy(root / 'conformance/surface.jsonl', probe)
     for name in ('consumer.ts', 'probe.ts', 'installed.test.mjs'):
         shutil.copy(root / JS / name, probe)
     # Reuse the exact transitive resolutions from the reviewed lock. An empty

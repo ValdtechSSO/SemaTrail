@@ -1,4 +1,4 @@
-# Conformidad cruzada de SemaTrail 0.3.0
+# Conformidad cruzada de SemaTrail 0.4.0
 
 El banco local usa el [binding WebSocket](../transport-bindings/websocket-reference.md) y la aplicación sintética `fictional-saas`, build `demo-2`, en español. Requiere Node 24, un SDK capaz de compilar .NET 10 y su runtime. Las comprobaciones de formato pueden ejecutarse sin abrir puertos. Los procesos de referencia usan loopback y datos sintéticos.
 

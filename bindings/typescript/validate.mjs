@@ -2,7 +2,7 @@
 import { createReadStream } from 'node:fs';
 import { decode, validateTranscript, protocolVersion, FrameError, TranscriptError } from './index.mjs';
 
-const usage = 'sematrail validate (--from consumer|host | --transcript) <file|->';
+const usage = 'sematrail validate (--from consumer|host|surface|controller | --transcript) <file|->';
 const [command, mode, value, file, ...extra] = process.argv.slice(2);
 const transcript = mode === '--transcript';
 const source = transcript ? value : file;
@@ -21,7 +21,7 @@ async function readInput(stream, limit) {
 
 if (command === '--help') console.log(usage);
 else if (command !== 'validate' || !source || extra.length ||
-    (transcript ? file !== undefined : mode !== '--from' || !['consumer', 'host'].includes(value))) {
+    (transcript ? file !== undefined : mode !== '--from' || !['consumer', 'host', 'surface', 'controller'].includes(value))) {
     console.error(usage);
     process.exitCode = 2;
 } else {

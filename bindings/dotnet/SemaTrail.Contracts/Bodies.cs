@@ -1,9 +1,10 @@
 namespace SemaTrail.Contracts;
 
-public enum Sender { Consumer, Host }
+public enum Sender { Consumer, Host, Surface, Controller }
 
 public abstract record MessageBody
 {
+    [System.Text.Json.Serialization.JsonRequired]
     public string SchemaVersion { get; init; } = SemaTrailJson.Version;
 }
 

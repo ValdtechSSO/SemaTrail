@@ -35,7 +35,7 @@ function requireThat(condition: unknown, code = 'INVALID_RESPONSE'): asserts con
 }
 
 const profiles = ['core', 'observe', 'catalog', 'guided'];
-const version = '0.3.0', protocol = 'sematrail.consumer.v1';
+const version = '0.4.0', protocol = 'sematrail.consumer.v1';
 
 export interface GuideOptions {
     endpoint: string;

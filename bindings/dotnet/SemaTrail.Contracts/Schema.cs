@@ -25,6 +25,8 @@ internal static class Schema
             using var stream = assembly.GetManifestResourceStream(file)!;
             using var reader = new StreamReader(stream);
             var schema = JsonElement.Parse(reader.ReadToEnd());
+            // Surface messages use generated metadata and the bounded typed validator, including on WASM.
+            if (file == "surface.schema.json") continue;
             foreach (var def in schema.GetProperty("$defs").EnumerateObject())
             {
                 CheckKeywords(def.Value);
@@ -33,6 +35,7 @@ internal static class Schema
             if (file != "message.schema.json") continue;
             foreach (var role in schema.GetProperty("$defs").EnumerateObject())
             {
+                if (role.Name is "surface" or "controller") continue;
                 var sender = role.Name switch { "consumer" => Sender.Consumer, "host" => Sender.Host, _ => throw new JsonException() };
                 foreach (var entry in role.Value.GetProperty("oneOf").EnumerateArray())
                 {

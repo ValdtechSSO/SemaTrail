@@ -3,7 +3,7 @@ import { checkTranscript } from './transport-bindings/transcript.mjs';
 export { decode, FrameError };
 export { runGuide } from './bindings/typescript/guide.js';
 
-export const protocolVersion = '0.3.0';
+export const protocolVersion = '0.4.0';
 
 export function encode(role, message, limit) {
     let text;

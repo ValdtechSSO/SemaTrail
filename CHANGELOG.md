@@ -1,8 +1,13 @@
 # Change history
 
-## Unreleased · Native Runtime candidate
+## Unreleased · 0.4.0 local candidate
 
-- Added the [Runtime 1.0 profile](runtime/README.md) in .NET preview.5. Targets and completion conditions are shared with the consumer binding. Existing consumer roles and schemas are unchanged.
+- Unified application, controller, consumer and host messages under one schema entry point and one version. Added a shared UI transcript and role-specific tests in both packages.
+- Breaking change. Upgrade widget, host and consumers together. All roles reject historical messages.
+
+## Superseded · Native Runtime candidate
+
+- Added the Runtime 1.0 profile in .NET preview.5. Targets and completion conditions are shared with the consumer binding. Existing consumer roles and schemas are unchanged.
 
 ## Local distribution preview
 

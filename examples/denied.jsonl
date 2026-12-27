@@ -1,7 +1,7 @@
-{"from":"consumer","message":{"type":"describeCapabilities","body":{"schemaVersion":"0.3.0","requestId":"r1"}}}
-{"from":"host","message":{"type":"capabilities","body":{"schemaVersion":"0.3.0","requestId":"r1","supportedProtocolVersions":["0.3.0"],"profiles":["core","observe","catalog","guided"],"locales":["es-ES"],"limits":{"maxMessageBytes":262144,"maxPageSize":100,"maxTimeoutMs":300000,"dedupeSeconds":120,"maxPendingEvents":64},"modes":["readOnly","guided"]}}}
-{"from":"consumer","message":{"type":"negotiate","body":{"schemaVersion":"0.3.0","requestId":"r2","version":"0.3.0","profiles":["core","observe","catalog","guided"],"locale":"es-ES"}}}
-{"from":"host","message":{"type":"negotiated","body":{"schemaVersion":"0.3.0","requestId":"r2","version":"0.3.0","profiles":["core","observe","catalog","guided"],"locale":"es-ES"}}}
-{"from":"consumer","message":{"type":"requestSession","body":{"schemaVersion":"0.3.0","requestId":"r3","mode":"guided"}}}
-{"from":"host","message":{"type":"sessionPending","body":{"schemaVersion":"0.3.0","requestId":"r3","expiresInMs":60000}}}
-{"from":"host","message":{"type":"protocolError","body":{"schemaVersion":"0.3.0","requestId":"r3","error":"NOT_AUTHORIZED","retryable":false,"outcomeKnown":true}}}
+{"from":"consumer","message":{"type":"describeCapabilities","body":{"schemaVersion":"0.4.0","requestId":"r1"}}}
+{"from":"host","message":{"type":"capabilities","body":{"schemaVersion":"0.4.0","requestId":"r1","supportedProtocolVersions":["0.4.0"],"profiles":["core","observe","catalog","guided"],"locales":["es-ES"],"limits":{"maxMessageBytes":262144,"maxPageSize":100,"maxTimeoutMs":300000,"dedupeSeconds":120,"maxPendingEvents":64},"modes":["readOnly","guided"]}}}
+{"from":"consumer","message":{"type":"negotiate","body":{"schemaVersion":"0.4.0","requestId":"r2","version":"0.4.0","profiles":["core","observe","catalog","guided"],"locale":"es-ES"}}}
+{"from":"host","message":{"type":"negotiated","body":{"schemaVersion":"0.4.0","requestId":"r2","version":"0.4.0","profiles":["core","observe","catalog","guided"],"locale":"es-ES"}}}
+{"from":"consumer","message":{"type":"requestSession","body":{"schemaVersion":"0.4.0","requestId":"r3","mode":"guided"}}}
+{"from":"host","message":{"type":"sessionPending","body":{"schemaVersion":"0.4.0","requestId":"r3","expiresInMs":60000}}}
+{"from":"host","message":{"type":"protocolError","body":{"schemaVersion":"0.4.0","requestId":"r3","error":"NOT_AUTHORIZED","retryable":false,"outcomeKnown":true}}}

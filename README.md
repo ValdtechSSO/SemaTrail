@@ -1,4 +1,4 @@
-# SemaTrail 0.3.0 · Primer borrador público
+# SemaTrail 0.4.0 · Candidato local unificado
 
 [English](README.en.md) · [Integración y migración](INTEGRATION.md) · [Conformidad](CONFORMANCE.md) · [Versión local](release/README.md) · [Paquetes locales y SDK](LOCAL_PACKAGES.md)
 
@@ -14,7 +14,7 @@ Esta carpeta contiene el contrato entre un consumidor autorizado y el host de as
 
 1. Lee la [especificación](SPECIFICATION.md) para conocer roles, estados, permisos, errores y reglas de los cuatro perfiles.
 2. Consulta la [referencia WebSocket](transport-bindings/websocket-reference.md) para distinguir la conexión del consumidor de la conexión de la interfaz.
-3. Carga los seis documentos de [schemas/0.3.0](schemas/0.3.0) en un validador JSON Schema Draft 2020-12. Usa los identificadores de los archivos como claves locales. La entrada es [message.schema.json](schemas/0.3.0/message.schema.json). Valida además la dirección con `#/$defs/consumer` o `#/$defs/host`.
+3. Carga los siete documentos de [schemas/0.4.0](schemas/0.4.0) en un validador JSON Schema Draft 2020-12. Usa los identificadores de los archivos como claves locales. La entrada es [message.schema.json](schemas/0.4.0/message.schema.json). Valida además la dirección con `#/$defs/consumer`, `#/$defs/host`, `#/$defs/surface` o `#/$defs/controller`. Ver la [sesión de interfaz](conformance/surface.jsonl).
 4. Recorre [guided.jsonl](examples/guided.jsonl). Cada línea contiene el emisor y un mensaje. Sólo se transmite el contenido de `message`. La conexión autenticada determina el emisor.
 
 ## Primer recorrido
@@ -31,11 +31,11 @@ La persona autoriza una pestaña de Clientes. El consumidor obtiene una tarea de
 | [catalog](examples/catalog.jsonl) | Catálogo paginado en modo de sólo lectura sin acceso a la interfaz |
 | [Mensajes rechazados](conformance/invalid.jsonl) | Ejemplos con nombre, dirección pretendida y motivo de rechazo indicado por el nombre |
 
-Los identificadores de los ejemplos son ilustrativos. No reutilizar los valores de sesión en un despliegue. El [extracto 1.0](transport-bindings/legacy-1.0.jsonl) conserva mensajes seleccionados de la interfaz anterior para comprobar la separación de formatos. Incluye saltos en la secuencia.
+Los identificadores de los ejemplos son ilustrativos. No reutilizar los valores de sesión en un despliegue. El [extracto 1.0](transport-bindings/legacy-1.0.jsonl) conserva mensajes seleccionados de la interfaz anterior para verificar el rechazo en las cuatro direcciones. Incluye saltos en la secuencia.
 
 ## Ejecutar la demostración
 
-Con Node.js 24 desde esta carpeta, instala las dependencias de desarrollo y ejecuta la demostración. Si la caché de npm está preparada puedes añadir `--offline` a `npm ci`. Las conexiones de la prueba usan exclusivamente la interfaz local. Los identificadores versionados de los esquemas se resuelven desde los seis archivos incluidos.
+Con Node.js 24 desde esta carpeta, instala las dependencias de desarrollo y ejecuta la demostración. Si la caché de npm está preparada puedes añadir `--offline` a `npm ci`. Las conexiones de la prueba usan exclusivamente la interfaz local. Los identificadores versionados de los esquemas se resuelven desde los siete archivos incluidos.
 
 ```sh
 npm ci --ignore-scripts --no-audit --no-fund

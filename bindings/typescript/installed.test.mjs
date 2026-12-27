@@ -86,3 +86,15 @@ test('SDK refuses remote cleartext and never sends tokens over ws', async () => 
     const local = { ...options, token: 'SecretMarker', endpoint: 'ws://127.0.0.1/' };
     assert.deepEqual(await runGuide(local), { outcome: 'TLS_REQUIRED', trace: [], stopped: false });
 });
+
+test('installed surface and controller schemas', () => {
+    const text = read('surface.jsonl');
+    const lines = text.trim().split('\n');
+    assert.equal(validateTranscript(text).messages, lines.length);
+    for (const line of lines) {
+        const {from, message} = JSON.parse(line);
+        const wire = encode(from, message);
+        assert.deepEqual(decode(from, wire), message);
+        assert.throws(() => encode('consumer', message), FrameError);
+    }
+});

@@ -1,10 +1,21 @@
-# SemaTrail 0.3.0
+# SemaTrail 0.4.0
 
-> The [Runtime 1.0 candidate](runtime/README.md) defines the UI role in this checkout. Its messages are forbidden on the consumer channel. It is not part of the published 0.3.0 release.
+Local candidate. All four directions use one version, one envelope and one schema entry point. The [application channel](runtime/README.md) is part of this contract. Its execution rules are normative.
 
-First public draft · 2026-12-27 · Core, Observe, Catalog and Guided
+| Authenticated sender | Recipient | Purpose |
+| --- | --- | --- |
+| surface | controller | Human requests, observations and actual outcomes |
+| controller | surface | Session decisions and authorized execution |
+| consumer | host | Discovery, reads and proposals |
+| host | consumer | Decisions and permitted views of evidence |
 
-This document and the [versioned schemas](schemas/0.3.0/message.schema.json) define the draft. The [WebSocket binding](transport-bindings/websocket-reference.md) defines additional rules for that binding. The examples are informative. There is no claim of external adoption or approval. The words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY have their BCP 14 meanings only when capitalized here or in the binding.
+The endpoint MUST determine the sender before decoding and MUST NOT try another direction after an error. A message name can occur in more than one direction. For example, a consumer-facing snapshot has a grant-scoped identifier and filtered controls. Only the bound surface can originate execution evidence. A proposal grants no authority. The controller checks permissions and the expected revision before issuing an agentCommand. A built-in assistant MAY use these types directly in memory. An independent implementation can implement any of these roles subject to the same rules.
+
+The following profile, grant, discovery and request rules apply to the consumer and host. See the [complete surface session](conformance/surface.jsonl) for the UI exchange. The UI starts with sessionStart and needs no discovery round trip.
+
+Unified draft · Core, Observe, Catalog and Guided
+
+This document and the [versioned schemas](schemas/0.4.0/message.schema.json) define the draft. The [WebSocket binding](transport-bindings/websocket-reference.md) defines additional rules for that binding. The examples are informative. There is no claim of external adoption or approval. The words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY have their BCP 14 meanings only when capitalized here or in the binding.
 
 The [integration guide](INTEGRATION.md), [tested combinations](CONFORMANCE.md) and [versioning policy](GOVERNANCE.md) are informative companions.
 
@@ -25,7 +36,7 @@ A participant declares its role, exact version, supported profiles and bindings 
 
 ## 2. Data model
 
-A message has exactly `type` and `body`. Each body contains `schemaVersion: "0.3.0"`. Message names, identifiers and enum values are case-sensitive. Validate the whole object against [message.schema.json](schemas/0.3.0/message.schema.json) **and the authenticated direction** at `#/$defs/consumer` or `#/$defs/host`. Load all six local Draft 2020-12 documents keyed by their exact `$id`. Versioned identifiers under `https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.3.0/schemas/0.3.0/` identify bundled documents. Validators MUST NOT retrieve remote references. The individual profile files are definition libraries, not entry points.
+A message has exactly `type` and `body`. Each body contains `schemaVersion: "0.4.0"`. Message names, identifiers and enum values are case-sensitive. Validate the whole object against [message.schema.json](schemas/0.4.0/message.schema.json) **and the authenticated direction** at `#/$defs/consumer`, `#/$defs/host`, `#/$defs/surface` or `#/$defs/controller`. Load all seven local Draft 2020-12 documents keyed by their exact `$id`. Versioned identifiers under `https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.4.0/schemas/0.4.0/` identify bundled documents. Validators MUST NOT retrieve remote references. The individual profile files are definition libraries, not entry points.
 
 Receivers MUST reject unknown properties, nulls, duplicate object keys (before conversion to a map), malformed Unicode, invalid types, out-of-range numbers and unsupported operations. No extension container is defined. Additional fields or meanings require a version both peers negotiate. Do not silently drop fields. JSON Schema validates individual values. Participants MUST also enforce the rules below across messages, including permissions, ordering, identity, equality of references and limits.
 
@@ -58,7 +69,7 @@ The host obtains the authenticated principal and permitted role independently of
 | Paused | resume | sessionResumed returns to Ready on renewed authorization. A fresh observation is mandatory before the next proposal. |
 | Ready or Paused | stop | sessionEnd with reason stopped. The session is terminal. |
 
-The initial discovery envelope uses this draft's bootstrap format. Each host using it MUST advertise 0.3.0. In this draft the only accepted selection is 0.3.0. The proposed profiles must be a supported subset containing core and all dependencies. The mode MUST be guided exactly when guided is selected, otherwise readOnly. Offer only public capabilities before consent. Version, profile or locale mismatch MUST fail explicitly. Use VERSION_MISMATCH, UNSUPPORTED_PROFILE or INVALID_MESSAGE respectively. No fallback to a more privileged role is permitted.
+The initial discovery envelope uses this draft's bootstrap format. Each host using it MUST advertise 0.4.0. In this draft the only accepted selection is 0.4.0. The proposed profiles must be a supported subset containing core and all dependencies. The mode MUST be guided exactly when guided is selected, otherwise readOnly. Offer only public capabilities before consent. Version, profile or locale mismatch MUST fail explicitly. Use VERSION_MISMATCH, UNSUPPORTED_PROFILE or INVALID_MESSAGE respectively. No fallback to a more privileged role is permitted.
 
 `sessionPending.expiresInMs` runs from issuance on the host's monotonic clock. The host binds the request to a short-lived, single-use, audience-bound approval in a trusted UI using the authenticated product context. The person sees the agent, scope, mode and duration and chooses one surface. Never enumerate tabs to the consumer or select the latest tab. The authenticated principal, tenant, authorized application, build, map, UI context, agent, profiles, mode and grant lifetime MUST be checked together. Delegation requires an explicit product policy. Missing or ambiguous context fails closed. Closing the channel while pending cancels the request and invalidates outstanding approval.
 

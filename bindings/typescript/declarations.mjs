@@ -1,8 +1,8 @@
-// Static shapes for the six versioned schemas. Runtime decode additionally checks
+// Static shapes for the seven versioned schemas. Runtime decode additionally checks
 // constraints such as lengths, ranges, uniqueness, conditions and closed objects.
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 
-const dir = new URL('../../schemas/0.3.0/', import.meta.url);
+const dir = new URL('../../schemas/0.4.0/', import.meta.url);
 const docs = readdirSync(dir).sort().map(f => JSON.parse(readFileSync(new URL(f, dir))));
 const names = new Map();
 for (const doc of docs) {
@@ -33,7 +33,7 @@ function render(node, id) {
     throw new Error('Unsupported schema shape in ' + id);
 }
 
-const lines = ['// Generated from SemaTrail 0.3.0. Validate all incoming messages with decode().'];
+const lines = ['// Generated from SemaTrail 0.4.0. Validate all incoming messages with decode().'];
 for (const doc of docs) {
     for (const [key, definition] of Object.entries(doc.$defs)) {
         const name = names.get(doc.$id + '#/$defs/' + key);
@@ -42,9 +42,9 @@ for (const doc of docs) {
 }
 lines.push(
     "export { runGuide, type GuideOptions, type GuideResult } from './bindings/typescript/guide.js';",
-    "export const protocolVersion: '0.3.0';",
-    "export type Role = 'host' | 'consumer';",
-    "export type Message<R extends Role = Role> = R extends 'host' ? Host : Consumer;",
+    "export const protocolVersion: '0.4.0';",
+    "export type Role = 'host' | 'consumer' | 'surface' | 'controller';",
+    "export type Message<R extends Role = Role> = R extends 'host' ? Host : R extends 'surface' ? Surface : R extends 'controller' ? Controller : Consumer;",
     "export class FrameError extends globalThis.Error { constructor(code: number); code: number }",
     "export class TranscriptError extends globalThis.Error { constructor(code: string | number, line?: number); code: string | number; line?: number }",
     "export function decode<R extends Role>(role: R, text: string, limit?: number): Message<R>;",

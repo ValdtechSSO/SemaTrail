@@ -1,12 +1,12 @@
 namespace SemaTrail.Contracts.Runtime;
 
-/// <summary>Versión y límites del protocolo V1. Un mensaje que los supera se rechaza entero.</summary>
+/// <summary>Versión y límites del protocolo SemaTrail. Un mensaje que los supera se rechaza entero.</summary>
 public static class ProtocolLimits
 {
     /// <summary>Versión de esquema que este ensamblado escribe y acepta.</summary>
-    public const string SchemaVersion = "1.0";
+    public const string SchemaVersion = SemaTrailJson.Version;
     /// <summary>Tamaño máximo de un mensaje en bytes UTF-8.</summary>
-    public const int MaxMessageBytes = 256 * 1024;
+    public const int MaxMessageBytes = SemaTrailJson.MaxMessageBytes;
     /// <summary>Profundidad JSON máxima.</summary>
     public const int MaxDepth = 12;
     /// <summary>Longitud máxima de un identificador.</summary>

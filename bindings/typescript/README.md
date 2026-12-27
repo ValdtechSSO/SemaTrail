@@ -1,6 +1,6 @@
 # @sematrail/core
 
-Local preview for Node.js 24 and TypeScript 5.4+. SemaTrail wire version 0.3.0.
+Local preview for Node.js 24 and TypeScript 5.4+. SemaTrail wire version 0.4.0.
 Copyright 2026 Valdtech. Distributed under Apache-2.0. See LICENSE.txt.
 
 ```js
@@ -28,4 +28,4 @@ Choose the trusted endpoint in your application. Use WSS in production. The opti
 
 Use `sematrail validate --from host frame.json` or `sematrail validate --transcript session.jsonl`. A dash reads stdin. The transcript check expects one complete example-style session with one object per line containing only `from` and `message`. It checks correlation and ordering for the reference flow. It cannot verify authentication, user intent or the physical UI. Exit codes are 0 for a pass, 1 for invalid input and 2 for usage or I/O errors.
 
-[Protocol and reference examples](https://github.com/ValdtechSSO/SemaTrail/tree/0.3.0)
+Use surface for UI reports and controller for authorized commands. Use consumer for proposals and host for filtered replies. Each uses the same protocolVersion. The CLI accepts all four directions.

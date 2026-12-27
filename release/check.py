@@ -19,7 +19,7 @@ def check():
     require(project.findtext('.//Version') == PREVIEW and
             project.findtext('.//PackageLicenseExpression') == 'Apache-2.0', 'Unexpected package metadata')
     schemas = {n: b for n, b in files.items() if n.startswith(f'schemas/{VERSION}/')}
-    require(len(schemas) == 6, 'Expected six schemas')
+    require(len(schemas) == 7, 'Expected seven schemas')
     for path, data in schemas.items():
         expected = f'https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/{VERSION}/{path}'
         require(json.loads(data)['$id'] == expected, f'Unexpected schema identifier: {path}')

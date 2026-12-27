@@ -37,9 +37,9 @@ namespace SemaTrail.Contracts;
 [JsonSerializable(typeof(CommandResultBody))]
 public sealed partial class ContractsJsonContext : JsonSerializerContext;
 
-public static partial class SemaTrailJson
+internal static class ConsumerMetadata
 {
-    private static readonly Dictionary<string, JsonTypeInfo> Bodies = new(StringComparer.Ordinal)
+    internal static readonly Dictionary<string, JsonTypeInfo> Bodies = new(StringComparer.Ordinal)
     {
         ["describeCapabilities"] = ContractsJsonContext.Default.DescribeCapabilitiesBody,
         ["negotiate"] = ContractsJsonContext.Default.NegotiateBody,

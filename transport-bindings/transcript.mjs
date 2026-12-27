@@ -11,6 +11,8 @@ const replies = {
 };
 
 export function checkTranscript(records, at = () => {}) {
+    if (records[0]?.from === 'surface') return checkSurface(records, at);
+    assert.ok(records.every(r => r.from === 'consumer' || r.from === 'host'));
     const messages = records.map(r => r.message);
     assert.deepEqual(messages.slice(0, 6).map(m => m.type), [
         'describeCapabilities', 'capabilities', 'negotiate', 'negotiated', 'requestSession', 'sessionPending'
@@ -137,4 +139,40 @@ export function checkTranscript(records, at = () => {}) {
         }
     }
     assert.ok(ended && !active, 'incomplete example');
+}
+
+// Complete UI examples, including cancellation races. A receipt is never an outcome.
+function checkSurface(records, at) {
+    const [start, ready] = records;
+    assert.equal(start.message.type, 'sessionStart');
+    assert.equal(ready.message.type, 'sessionReady');
+    const pending = new Map(), seen = new Set();
+    let sequence = 0, paused = false;
+    for (const [i, {from, message: {type, body}}] of records.entries()) {
+        at(i + 1);
+        assert.ok(from === 'controller' || from === 'surface');
+        assert.equal(body.sessionId, start.message.body.sessionId);
+        if (i > 1) assert.ok(type !== 'sessionStart' && type !== 'sessionReady');
+        if (type === 'pause' || type === 'resume') {
+            assert.equal(paused, type === 'resume');
+            paused = !paused;
+        }
+        if (type === 'agentCommand') {
+            assert.ok(!paused && ready.message.body.commands.includes(body.action));
+            assert.ok(!seen.has(body.commandId) && body.sequence > sequence);
+            sequence = body.sequence;
+            seen.add(body.commandId);
+            pending.set(body.commandId, {sequence, acknowledged: false});
+        }
+        if (type === 'commandAcknowledged' || type === 'commandResult') {
+            const command = pending.get(body.commandId);
+            assert.equal(command?.sequence, body.sequence);
+            assert.equal(command.acknowledged, type === 'commandResult');
+            if (type === 'commandResult') pending.delete(body.commandId);
+            else command.acknowledged = true;
+        }
+        if (type === 'cancel' && body.commandId) assert.ok(seen.has(body.commandId));
+        if (type === 'sessionEnd') assert.equal(i, records.length - 1);
+    }
+    assert.equal(records.at(-1).message.type, 'sessionEnd');
 }

@@ -2,7 +2,7 @@ using System.Text.Json;
 
 namespace SemaTrail.Contracts.Runtime;
 
-/// <summary>Comandos de V1. Un nombre fuera de esta lista se rechaza.</summary>
+/// <summary>Comandos de SemaTrail. Un nombre fuera de esta lista se rechaza.</summary>
 public static class CommandNames
 {
 #pragma warning disable CS1591 // Los nombres se describen en runtime/README.md
@@ -19,7 +19,7 @@ public static class CommandNames
     public const string Stop = "stop";
 #pragma warning restore CS1591
 
-    /// <summary>Todos los comandos de V1.</summary>
+    /// <summary>Todos los comandos de SemaTrail.</summary>
     public static IReadOnlyList<string> All { get; } =
         [GetUiState, GetAvailableActions, Navigate, Highlight, MoveCursor, Explain, WaitForUser, Activate, FillField, InvokeAction, Stop];
 }
@@ -30,8 +30,10 @@ public sealed record AgentCommand : ProtocolMessage
     /// <summary>Identificador único en la sesión.</summary>
     public required string CommandId { get; init; }
     /// <summary>Secuencia creciente, desde 1.</summary>
+    [System.Text.Json.Serialization.JsonRequired]
     public long Sequence { get; init; }
     /// <summary>Revisión sobre la que se decidió el comando.</summary>
+    [System.Text.Json.Serialization.JsonRequired]
     public long ExpectedRevision { get; init; }
     /// <summary>Uno de <see cref="CommandNames"/>.</summary>
     public required string Action { get; init; }
@@ -40,6 +42,7 @@ public sealed record AgentCommand : ProtocolMessage
     /// <summary>Datos propios del comando; se validan según <see cref="Action"/>.</summary>
     public JsonElement? Payload { get; init; }
     /// <summary>Plazo máximo en milisegundos.</summary>
+    [System.Text.Json.Serialization.JsonRequired]
     public int TimeoutMs { get; init; }
 }
 
@@ -53,6 +56,7 @@ public sealed record EmptyPayload : CommandPayload;
 public sealed record VisualPayload : CommandPayload
 {
     /// <summary>Duración en milisegundos. En un resaltado, 0 lo mantiene hasta que se complete la espera o se señale otra cosa.</summary>
+    [System.Text.Json.Serialization.JsonRequired]
     public int DurationMs { get; init; }
 }
 

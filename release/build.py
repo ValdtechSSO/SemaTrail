@@ -11,9 +11,9 @@ import xml.etree.ElementTree as ET
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = '0.3.0'
+VERSION = '0.4.0'
 PACKAGE = 'SemaTrail.Contracts'
-PREVIEW = '0.3.0-preview.5'
+PREVIEW = '0.4.0-preview.7'
 NUPKG = f'{PACKAGE}.{PREVIEW}.nupkg'
 STEM = f'sematrail-{VERSION}'
 INDEX = 'release/review.json'
@@ -160,8 +160,8 @@ def verify_installed(work, root, dist):
     (probe/'Probe.csproj').write_text(project)
     program = (tests/'Program.cs').read_text()
     checks = """var library = typeof(SemaTrailJson).Assembly;
-var paths = Directory.GetFiles("schemas/0.3.0", "*.schema.json");
-if (paths.Length != 6 || library.GetManifestResourceNames().Length != 6) throw new Exception("Schema count");
+var paths = Directory.GetFiles("schemas/0.4.0", "*.schema.json");
+if (paths.Length != 7 || library.GetManifestResourceNames().Length != 7) throw new Exception("Schema count");
 foreach (var path in paths)
 {
     using var resource = library.GetManifestResourceStream(Path.GetFileName(path))!;
@@ -207,12 +207,12 @@ def build(work, dist, files):
     verify_installed(work, root, dist)
     snapshot = bundle(work, dist, files)
     schemas = {name: data for name, data in files.items() if name.startswith(f'schemas/{VERSION}/')}
-    require(len(schemas) == 6, 'Wrong schema set')
+    require(len(schemas) == 7, 'Wrong schema set')
     write_zip(dist / (STEM + '-schemas.zip'), {**schemas, 'LICENSE.txt': files['LICENSE.txt']})
     write_zip(dist / (STEM + '-source.zip'), files)
     (dist / 'manifest.json').write_bytes(encode(dict(protocol=VERSION, tag=VERSION, snapshot=snapshot,
         binding='sematrail.consumer.v1', package=PACKAGE, packageVersion=PREVIEW, sourcePublicationApproved=False,
-        runtimeCandidate="1.0", runtimeReviewPending=True, packagePublicationApproved=False, licenseApproved=True, sourceCount=len(files), reviewedIndexSha256=digest(files[INDEX]),
+        unifiedCandidate=VERSION, runtimeReviewPending=True, packagePublicationApproved=False, licenseApproved=True, sourceCount=len(files), reviewedIndexSha256=digest(files[INDEX]),
         schemas={name: digest(data) for name, data in schemas.items()})))
     sums = ''.join(f'{digest(path.read_bytes())}  {path.name}\n' for path in sorted(dist.iterdir()))
     (dist / 'SHA256SUMS').write_text(sums)

@@ -7,11 +7,11 @@ import Ajv from 'ajv/dist/2020.js';
 const root = new URL('../', import.meta.url);
 const read = path => readFileSync(new URL(path, root), 'utf8');
 const lines = path => read(path).trimEnd().split('\n').map(line => JSON.parse(line));
-const schemaDir = 'schemas/0.3.0/';
+const schemaDir = 'schemas/0.4.0/';
 const ajv = new Ajv({ strict: true, ownProperties: true });
 const schemas = readdirSync(new URL(schemaDir, root)).map(name => JSON.parse(read(schemaDir + name)));
 for (const schema of schemas) ajv.addSchema(schema);
-const entry = 'https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.3.0/schemas/0.3.0/message.schema.json';
+const entry = 'https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.4.0/schemas/0.4.0/message.schema.json';
 const anyMessage = ajv.getSchema(entry);
 const roles = ['consumer', 'host'];
 const accepts = Object.fromEntries(roles.map(role => [role, ajv.getSchema(entry + '#/$defs/' + role)]));
@@ -79,7 +79,7 @@ for (const { name, from, message } of lines('conformance/invalid.jsonl')) {
 }
 
 test('size, precision, enum and cardinality boundaries', () => {
-    const check = (def, value) => ajv.getSchema('https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.3.0/schemas/0.3.0/common.schema.json#/$defs/' + def)(value);
+    const check = (def, value) => ajv.getSchema('https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.4.0/schemas/0.4.0/common.schema.json#/$defs/' + def)(value);
     for (const [def, last, over] of [
         ['id', 'a'.repeat(128), 'a'.repeat(129)],
         ['text', 'ñ'.repeat(2000), 'ñ'.repeat(2001)],

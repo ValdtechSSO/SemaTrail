@@ -3,13 +3,13 @@ import { readFileSync, readdirSync } from 'node:fs';
 import Ajv from 'ajv/dist/2020.js';
 import { createScanner, SyntaxKind, parseTree } from 'jsonc-parser';
 
-const directory = new URL('../schemas/0.3.0/', import.meta.url);
+const directory = new URL('../schemas/0.4.0/', import.meta.url);
 const ajv = new Ajv({ strict: true, ownProperties: true });
 for (const name of readdirSync(directory)) {
     ajv.addSchema(JSON.parse(readFileSync(new URL(name, directory), 'utf8')));
 }
-const formats = new Map(['consumer', 'host'].map(role => [
-    role, ajv.getSchema('https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.3.0/schemas/0.3.0/message.schema.json#/$defs/' + role)
+const formats = new Map(['consumer', 'host', 'surface', 'controller'].map(role => [
+    role, ajv.getSchema('https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.4.0/schemas/0.4.0/message.schema.json#/$defs/' + role)
 ]));
 
 export class FrameError extends Error {
@@ -28,6 +28,14 @@ export function decode(role, text, limit = 262144) {
         throw new FrameError(1009);
     const message = parse(text, 12);
     if (!formats.get(role)(message)) throw new FrameError(1008);
+    if (role === 'surface' && message.type === 'uiSnapshot') {
+        const ids = new Set();
+        for (const element of message.body.elements) {
+            const id = JSON.stringify([element.scope, element.id, element.instance]);
+            if (ids.has(id) || (element.visible && element.revealedBy)) throw new FrameError(1008);
+            ids.add(id);
+        }
+    }
     return message;
 }
 

@@ -13,10 +13,10 @@ internal static class MessageValidator
             SessionReady m => m.Commands.Count > ProtocolLimits.MaxListItems || m.Commands.Any(c => !CommandNames.All.Contains(c)) ? "commands" : null,
             UserMessage m => Text(m.Text) ? null : "text",
             UiSnapshot m => Snapshot(m),
-            StateChanged m => m.Revision < 0 ? "revision" : null,
-            UserIntervention m => m.Revision < 0 ? "revision" : null,
+            StateChanged m => m.Revision is < 0 or > SemaTrailJson.MaxCounter ? "revision" : null,
+            UserIntervention m => m.Revision is < 0 or > SemaTrailJson.MaxCounter ? "revision" : null,
             AgentCommand m => Command(m),
-            CommandAcknowledged m => !Id(m.CommandId) ? "commandId" : m.Sequence < 1 ? "sequence" : null,
+            CommandAcknowledged m => !Id(m.CommandId) ? "commandId" : m.Sequence is < 1 or > SemaTrailJson.MaxCounter ? "sequence" : null,
             CommandResult m => Result(m),
             Cancel m => m.CommandId is null || Id(m.CommandId) ? null : "commandId",
             _ => null,
@@ -43,24 +43,32 @@ internal static class MessageValidator
     internal static bool IsValidCondition(Condition p) =>
         (p.Activated is null ? 0 : 1) + (p.Visible is null ? 0 : 1) + (p.ScopeActive is null ? 0 : 1) + (p.RouteActive is null ? 0 : 1) + (p.AnyActivated is null ? 0 : 1) + (p.Enabled is null ? 0 : 1) == 1
         && (p.Activated is null || Target(p.Activated)) && (p.Visible is null || Target(p.Visible)) && (p.ScopeActive is null || Id(p.ScopeActive)) && (p.RouteActive is null || Id(p.RouteActive))
-        && (p.Enabled is null || Target(p.Enabled)) && (p.AnyActivated is null || (p.AnyActivated.Length is > 0 and <= ProtocolLimits.MaxListItems && p.AnyActivated.All(t => t is not null && Target(t))));
+        && (p.Enabled is null || Target(p.Enabled)) && (p.AnyActivated is null || (p.AnyActivated.Length is > 0 and <= ProtocolLimits.MaxListItems && p.AnyActivated.All(t => t is not null && Target(t)) && Unique(p.AnyActivated)));
+
+    private static bool Unique(Target[] alternatives)
+    {
+        for (int i = 1; i < alternatives.Length; i++)
+            for (int j = 0; j < i; j++)
+                if (alternatives[i] == alternatives[j]) return false;
+        return true;
+    }
 
     private static string? Command(AgentCommand m)
     {
         if (!Id(m.CommandId)) return "commandId";
-        if (m.Sequence < 1) return "sequence";
-        if (m.ExpectedRevision < 0) return "expectedRevision";
+        if (m.Sequence is < 1 or > SemaTrailJson.MaxCounter) return "sequence";
+        if (m.ExpectedRevision is < 0 or > SemaTrailJson.MaxCounter) return "expectedRevision";
         if (m.TimeoutMs is < 1 or > ProtocolLimits.MaxTimeoutMs) return "timeoutMs";
         if (!CommandNames.All.Contains(m.Action)) return "action";
         if (m.Target is not null && !Target(m.Target)) return "target";
-        return ProtocolSerializer.TryGetPayload(m, out _) ? null : "payload";
+        return SemaTrailJson.TryGetPayload(m, out _) ? null : "payload";
     }
 
     private static string? Result(CommandResult m)
     {
         if (!Id(m.CommandId)) return "commandId";
-        if (m.Sequence < 1) return "sequence";
-        if (m.ObservedRevision < 0) return "observedRevision";
+        if (m.Sequence is < 1 or > SemaTrailJson.MaxCounter) return "sequence";
+        if (m.ObservedRevision is < 0 or > SemaTrailJson.MaxCounter) return "observedRevision";
         // Un éxito con error, o un fallo sin código, impediría al agente saber qué ocurrió.
         if (m.Status == CommandStatus.Succeeded == m.Error.HasValue) return "error";
         if (m.Result is not { } r) return null;
@@ -70,13 +78,13 @@ internal static class MessageValidator
     private static string? Snapshot(UiSnapshot m)
     {
         if (!Id(m.AppVersion)) return "appVersion";
-        if (m.Revision < 0) return "revision";
+        if (m.Revision is < 0 or > SemaTrailJson.MaxCounter) return "revision";
         if (m.RouteId is not null && !Id(m.RouteId)) return "routeId";
         if (!Id(m.Locale)) return "locale";
         if (!Ids(m.ActiveScopes)) return "activeScopes";
         if (!Ids(m.Capabilities)) return "capabilities";
         if (m.Elements.Count > ProtocolLimits.MaxElements) return "elements";
-        if (m.Activations is { } a && (a.Count > ProtocolLimits.MaxListItems || a.Any(x => x is null || x.Sequence < 1 || x.Target is null || !Target(x.Target)))) return "activations";
+        if (m.Activations is { } a && (a.Count > ProtocolLimits.MaxListItems || a.Any(x => x is null || x.Sequence is < 1 or > SemaTrailJson.MaxCounter || x.Target is null || !Target(x.Target)))) return "activations";
         var seen = new HashSet<(string, string, string?)>();
         foreach (var e in m.Elements)
         {
@@ -92,6 +100,14 @@ internal static class MessageValidator
 
     private static bool Id(string? value) => ProtocolLimits.IsValidId(value);
     private static bool Ids(IReadOnlyList<string> values) => values.Count <= ProtocolLimits.MaxListItems && values.All(Id);
-    private static bool Text(string? value) => !string.IsNullOrWhiteSpace(value) && value.Length <= ProtocolLimits.MaxTextLength;
+    private static bool Text(string? value)
+    {
+        if (string.IsNullOrWhiteSpace(value)) return false;
+        if (value.Length <= ProtocolLimits.MaxTextLength) return true;
+        int length = 0;
+        foreach (var ch in value)
+            if (!char.IsLowSurrogate(ch) && ++length > ProtocolLimits.MaxTextLength) return false;
+        return true;
+    }
     private static bool Target(Target t) => Id(t.Scope) && Id(t.Id) && (t.Instance is null || Id(t.Instance));
 }

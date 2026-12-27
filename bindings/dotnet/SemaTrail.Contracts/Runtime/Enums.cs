@@ -3,7 +3,7 @@ using System.Text.Json.Serialization;
 
 namespace SemaTrail.Contracts.Runtime;
 
-/// <summary>Modo de asistencia. La ejecución real no existe en V1 y no tiene valor reservado.</summary>
+/// <summary>Modo de asistencia. La ejecución real no existe en esta versión y no tiene valor reservado.</summary>
 [JsonConverter(typeof(AssistanceModeConverter))]
 public enum AssistanceMode
 {
@@ -27,7 +27,7 @@ public enum ActionImpact
     LocalEdit,
     /// <summary>Persiste datos de negocio.</summary>
     BusinessWrite,
-    /// <summary>Envía, exporta, borra o cambia permisos. Bloqueado en V1.</summary>
+    /// <summary>Envía, exporta, borra o cambia permisos. Bloqueado en esta versión.</summary>
     Sensitive,
 }
 
@@ -83,7 +83,7 @@ public enum CommandStatus
     OutcomeUnknown,
 }
 
-/// <summary>Códigos de error de V1. Los de confirmación llegarán con la ejecución real.</summary>
+/// <summary>Códigos de error de SemaTrail. Los de confirmación llegarán con la ejecución real.</summary>
 [JsonConverter(typeof(ErrorCodeConverter))]
 public enum ErrorCode
 {

@@ -1,10 +1,8 @@
 namespace SemaTrail.Contracts.Runtime;
 
-/// <summary>Mensaje de una sesión. <see cref="ProtocolSerializer"/> lo envuelve como <c>{ "type", "body" }</c>.</summary>
-public abstract record ProtocolMessage
+/// <summary>Mensaje de una sesión. <see cref="SemaTrailJson"/> lo envuelve como <c>{ "type", "body" }</c>.</summary>
+public abstract record ProtocolMessage : MessageBody
 {
-    /// <summary>Versión de esquema.</summary>
-    public string SchemaVersion { get; init; } = ProtocolLimits.SchemaVersion;
     /// <summary>Sesión a la que pertenece el mensaje.</summary>
     public required string SessionId { get; init; }
 }
@@ -17,6 +15,7 @@ public sealed record SessionStart : ProtocolMessage
     /// <summary>Build exacto del producto.</summary>
     public required string AppVersion { get; init; }
     /// <summary>Modo solicitado; decide el host.</summary>
+    [System.Text.Json.Serialization.JsonRequired]
     public AssistanceMode RequestedMode { get; init; }
     /// <summary>Idioma de la interfaz.</summary>
     public required string Locale { get; init; }
@@ -26,10 +25,12 @@ public sealed record SessionStart : ProtocolMessage
 public sealed record SessionReady : ProtocolMessage
 {
     /// <summary>Modo concedido.</summary>
+    [System.Text.Json.Serialization.JsonRequired]
     public AssistanceMode Mode { get; init; }
     /// <summary>Comandos que el host puede enviar.</summary>
     public required IReadOnlyList<string> Commands { get; init; }
     /// <summary>Indica si existe catálogo para este build.</summary>
+    [System.Text.Json.Serialization.JsonRequired]
     public bool KnowledgeAvailable { get; init; }
 }
 
@@ -59,10 +60,13 @@ public sealed record UiElement
     /// <summary>Etiqueta procedente de metadatos seguros.</summary>
     public string? Label { get; init; }
     /// <summary>Papel accesible.</summary>
+    [System.Text.Json.Serialization.JsonRequired]
     public ElementRole Role { get; init; }
     /// <summary>Es visible.</summary>
+    [System.Text.Json.Serialization.JsonRequired]
     public bool Visible { get; init; }
     /// <summary>Está habilitado.</summary>
+    [System.Text.Json.Serialization.JsonRequired]
     public bool Enabled { get; init; }
     /// <summary>Está desplegado, si procede.</summary>
     public bool? Expanded { get; init; }
@@ -86,6 +90,7 @@ public sealed record UiSnapshot : ProtocolMessage
     /// <summary>Build exacto del producto.</summary>
     public required string AppVersion { get; init; }
     /// <summary>Revisión monotónica.</summary>
+    [System.Text.Json.Serialization.JsonRequired]
     public long Revision { get; init; }
     /// <summary>Ruta lógica actual.</summary>
     public string? RouteId { get; init; }
@@ -98,6 +103,7 @@ public sealed record UiSnapshot : ProtocolMessage
     /// <summary>Acciones registradas; informativas, no autorizan.</summary>
     public required IReadOnlyList<string> Capabilities { get; init; }
     /// <summary>Se omitieron elementos por superar el límite.</summary>
+    [System.Text.Json.Serialization.JsonRequired]
     public bool Partial { get; init; }
     /// <summary>Lo último que ha activado el usuario, en orden. Dice qué control, nunca qué escribió o eligió.</summary>
     public IReadOnlyList<UiActivation>? Activations { get; init; }
@@ -113,6 +119,7 @@ public sealed record UiActivation(long Sequence, Target Target, bool Skipped = f
 public sealed record StateChanged : ProtocolMessage
 {
     /// <summary>Nueva revisión.</summary>
+    [System.Text.Json.Serialization.JsonRequired]
     public long Revision { get; init; }
 }
 
@@ -122,6 +129,7 @@ public sealed record CommandAcknowledged : ProtocolMessage
     /// <summary>Comando aceptado.</summary>
     public required string CommandId { get; init; }
     /// <summary>Secuencia del comando.</summary>
+    [System.Text.Json.Serialization.JsonRequired]
     public long Sequence { get; init; }
 }
 
@@ -144,10 +152,13 @@ public sealed record CommandResult : ProtocolMessage
     /// <summary>Comando.</summary>
     public required string CommandId { get; init; }
     /// <summary>Secuencia del comando.</summary>
+    [System.Text.Json.Serialization.JsonRequired]
     public long Sequence { get; init; }
     /// <summary>Estado final.</summary>
+    [System.Text.Json.Serialization.JsonRequired]
     public CommandStatus Status { get; init; }
     /// <summary>Revisión observada al terminar.</summary>
+    [System.Text.Json.Serialization.JsonRequired]
     public long ObservedRevision { get; init; }
     /// <summary>Error, si no tuvo éxito.</summary>
     public ErrorCode? Error { get; init; }
@@ -159,6 +170,7 @@ public sealed record CommandResult : ProtocolMessage
 public sealed record UserIntervention : ProtocolMessage
 {
     /// <summary>Revisión tras la intervención.</summary>
+    [System.Text.Json.Serialization.JsonRequired]
     public long Revision { get; init; }
 }
 
@@ -179,6 +191,7 @@ public sealed record Cancel : ProtocolMessage
 public sealed record ProtocolError : ProtocolMessage
 {
     /// <summary>Código.</summary>
+    [System.Text.Json.Serialization.JsonRequired]
     public ErrorCode Error { get; init; }
 }
 
