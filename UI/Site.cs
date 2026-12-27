@@ -34,7 +34,7 @@ public sealed class Site(string page, string locale) : Component
                         Attr("aria-label", T("Navigation","Navegación")),
                         Attr("aria-expanded",() => menu.Value ? "true" : "false"),
                         OnClick(() => {menu.Value = !menu.Value;}),Text(() => menu.Value ? "×" : "☰"))))),
-            page == "" ? Home() : page == "examples" ? Examples() : PageHeading());
+            page == "" ? Home() : page == "examples" ? Examples() : page == "flow" ? Div() : PageHeading());
 
     Element NavItem(string route, string label) =>
         A(Href(Url(route)), Attr("aria-current",page == route ? "page" : "false"), label);
@@ -50,7 +50,10 @@ public sealed class Site(string page, string locale) : Component
                         "SemaTrail es un protocolo abierto para guiar a las personas dentro de una aplicación. El asistente señala el siguiente paso y la persona decide cuándo darlo.")),
                     Div(Class("actions"),
                         A(Class("primary"),Href(Url("docs")),T("Get started","Empezar"),Span("→")),
-                        A(Class("secondary"),Href(Url("spec")),Icon("book"),T("Read the spec","Especificación")))),
+                        A(Class("secondary"),Href(Url("spec")),Icon("book"),T("Read the spec","Especificación"))),
+                    A(Class("demo-link"), Href(Url("flow")), Icon("play"),
+                        T("Try the interactive demo","Ver demo interactiva"),
+                        Span(T("0.7.0 preview","Vista previa 0.7.0")))),
                 Div(Class("map"),Attr("aria-hidden","true"),
                     Img(Class("terrain"),Src("/terrain.svg"),Alt(""),Attr("width","660"),Attr("height","530")),
                     Span(Class("pin one"),T("Observe","Observar")),

@@ -21,7 +21,13 @@ Open [the English site](http://127.0.0.1:8080/) or [the Spanish site](http://127
 node tools/check.mjs http://127.0.0.1:8080
 ```
 
-This checks all 28 pages without running client JavaScript, including local anchors, six schemas, static assets and missing routes. To verify hydration in a browser, open the mobile menu and step through the four messages on the home page. The example uses a local transcript and sends no application commands.
+This checks all 30 pages without running client JavaScript, including local anchors, six schemas, static assets and missing routes. To verify hydration in a browser, open the mobile menu and step through the four messages on the home page. The example uses a local transcript and sends no application commands.
+
+## Interactive preview
+
+The home pages link to `/flow` and `/es/flow`. The demo simulates a guided session with fictional contacts using the 0.7.0 preview. The published specification and schema pages still cover 0.3.0. Only the demo loads the files in `www/flow/`.
+
+With a local 0.7.0 protocol checkout and its conformance dependencies installed, run `node tools/check-flow.mjs /path/to/sematrail-0.7.0` to validate both message sequences in both languages.
 
 ## Container
 

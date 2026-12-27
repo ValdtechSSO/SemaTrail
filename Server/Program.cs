@@ -46,6 +46,7 @@ app.MapGet("/healthz", () => Results.Text("ok"));
 var articles = new Dictionary<string, (string En,string Es,string? Doc)>
 {
     [""]=("AI guidance. Human control.","Guía con IA. Control humano.",null),
+    ["flow"]=("SemaTrail in motion","SemaTrail en acción",null),
     ["examples"]=("Message examples","Ejemplos de mensajes",null),
     ["docs"]=("Quickstart","Inicio rápido","Start"),
     ["spec"]=("Protocol specification","Especificación del protocolo","SPECIFICATION"),
@@ -94,7 +95,12 @@ foreach(var (key,meta) in articles)
     var path=(es?"/es/":"/")+key;
     var description=es?"Protocolo abierto para guiar a las personas dentro de una aplicación con su permiso.":"An open protocol for AI assistants to guide people through applications with their permission.";
     var title = (es ? meta.Es : meta.En)+" · SemaTrail";
-    var article=meta.Doc==null?"":RenderArticle(meta.Doc,lang);
+    var isFlow=key=="flow";
+    if (isFlow) description=es
+        ? "Prueba una guía interactiva para crear un contacto y explora los mensajes de la vista previa de SemaTrail 0.7.0."
+        : "Try an interactive guide to adding a contact and inspect the messages in the SemaTrail 0.7.0 preview.";
+    var extra=isFlow ? """<link rel="stylesheet" href="/flow/flow.css"><script type="module" src="/flow/flow.mjs"></script>""" : "";
+    var article=isFlow?Flow.Render(es):meta.Doc==null?"":RenderArticle(meta.Doc,lang);
     var shell=$"""
         <!doctype html>
         <html lang="{lang}"><head>
@@ -108,8 +114,8 @@ foreach(var (key,meta) in articles)
         <meta name="theme-color" content="#fcfbf7"><link rel="icon" href="/trail.svg">
         <link rel="preload" href="/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
         <link rel="stylesheet" href="/site.css"><link rel="modulepreload" href="/app.mjs">
-        </head><body data-page="{key}"><div id="app"></div>{article}
-        <footer><div class="wrap foot"><span>© Valdtech · SemaTrail 0.3.0</span>
+        {extra}</head><body data-page="{key}"><div id="app"></div>{article}
+        <footer><div class="wrap foot"><span>© Valdtech · SemaTrail {(isFlow ? (es ? "0.7.0 (vista previa)" : "0.7.0 (preview)") : "0.3.0")}</span>
         <a href="{repo}/blob/0.3.0/LICENSING.md">Apache 2.0 / CC BY 4.0</a><a href="{repo}/tree/website">NetWasm.UI ↗</a></div></footer>
         <script type="module" src="/app.mjs"></script>
         </body></html>

@@ -9,7 +9,7 @@ const get = async (path, status = 200) => {
 
 const sitemap = await (await get("/sitemap.xml")).text();
 const paths = new Set([...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m => new URL(m[1]).pathname));
-assert.equal(paths.size, 28);
+assert.equal(paths.size, 30);
 const pages = new Map(), schemas = new Set();
 for (const path of paths) {
   const response = await get(path);
@@ -21,6 +21,13 @@ for (const path of paths) {
   assert.match(html, /src="\/app.mjs"/, path);
   assert.match(response.headers.get("content-security-policy") ?? "", /frame-ancestors 'none'/, path);
   pages.set(path,html);
+}
+for (const prefix of ["/", "/es/"]) {
+  const page = pages.get(prefix + "flow");
+  assert.ok(pages.get(prefix).includes('href="' + prefix + 'flow"'));
+  assert.ok(page.includes('src="/flow/flow.mjs"'));
+  assert.ok(page.includes("0.7.0") && !page.includes("noindex"));
+  assert.ok(!pages.get(prefix).includes('/flow/flow.mjs'));
 }
 for (const [path,html] of pages) {
   for (const [,href] of html.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)) {
@@ -37,7 +44,7 @@ for (const [path,html] of pages) {
 }
 assert.equal(schemas.size, 6);
 for (const schema of schemas) assert.ok((await (await get(schema)).json()).$id);
-for (const asset of ["/site.css","/app.mjs","/browser/SemaTrail.Web.mjs","/browser/SemaTrail.Web.wasm","/robots.txt","/healthz"]) {
+for (const asset of ["/site.css","/play.svg","/flow/flow.css","/flow/flow.mjs","/flow/messages.mjs","/app.mjs","/browser/SemaTrail.Web.mjs","/browser/SemaTrail.Web.wasm","/robots.txt","/healthz"]) {
   const response = await get(asset);
   assert.ok((await response.arrayBuffer()).byteLength > 0);
 }
