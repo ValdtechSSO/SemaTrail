@@ -29,9 +29,21 @@ Keep a bounded command history. A repeated request with the same typed arguments
 
 Keep a frozen matching set of components for rollback, test both tab orders and verify that the second tab observes no commands. Negotiate the exact version again on every new connection. Follow the [compatibility policy](GOVERNANCE.md) when changing a deployed binding or migrating schema identifiers.
 
+## Upgrade to 0.7.0
+
+Upgrade the application channel and external clients together. The same seven schemas cover all four senders. Use the role established by the authenticated connection and preserve the boundary between the UI and the external consumer.
+
+| Capability | When available | Fallback |
+|---|---|---|
+| `sequences` | The UI offers sequences and the controller grants `executeSequence` in guided mode. One command groups cursor movement, highlighting, explanation and a wait. | Send the authorized effects individually. |
+| `stateOnQuestion` | The controller accepts a complete, current snapshot on the first guided question. | Keep the question and request `getUiState` when needed. |
+| `stateAfterWait` | Both endpoints agree. After a successful wait the UI can return fresh state with the observed event. | Read the missing state without repeating the completed action. |
+
+Test the [application channel](runtime/README.md) with each capability enabled and disabled. A consumer always receives a separately authorized view. The optional snapshots remain on the application channel.
+
 ## Transition from private drafts
 
-Update widget, host and consumers together from UI 1.0 and consumer drafts through 0.3.0. Close active sessions and refresh cached assets. The WebSocket token is unchanged from 0.2.0. Schema identifiers, the discovery envelope version and the negotiated selection now use 0.7.0. Before deployment review the [threat model](THREAT_MODEL.md) and [deployment checks](DEPLOYMENT.md).
+Update widget, host and consumers together when migrating from UI 1.0 or any earlier consumer draft. Close active sessions and refresh cached assets. The WebSocket token is unchanged from 0.2.0. Schema identifiers, the discovery envelope version and the negotiated selection now use 0.7.0. Before deployment review the [threat model](THREAT_MODEL.md) and [deployment checks](DEPLOYMENT.md).
 
 Keep the original snapshot and the matching producer and client together during the transition. Start a separate 0.7.0 deployment. For .NET, build the [local package](bindings/dotnet/README.md) and install `SemaTrail.Contracts` version `0.7.0-preview.1`, import `SemaTrail.Contracts` and use `SemaTrailJson`. Load [the 0.7.0 schemas](schemas/0.7.0) locally.
 

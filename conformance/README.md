@@ -11,7 +11,7 @@ node conformance/cross.mjs node examples/minimal-consumer-ts/client.ts
 bindings/dotnet/verify.sh
 ```
 
-Para preparar una caché vacía se puede omitir `--offline` la primera vez. El último comando necesita la cadena de herramientas nativa. Los seis esquemas se leen localmente. Los ejecutores Node y .NET usan validadores diferentes.
+Para preparar una caché vacía se puede omitir `--offline` la primera vez. El último comando necesita la cadena de herramientas nativa. Los siete esquemas se leen localmente. Los ejecutores Node y .NET usan validadores diferentes.
 
 ## Matriz de los procesos de referencia
 

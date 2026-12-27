@@ -6,4 +6,4 @@
 - [DM Sans](https://github.com/google/fonts/tree/main/ofl/dmsans), SIL Open Font License 1.1. See www/fonts/OFL.txt.
 - The GitHub mark identifies the upstream repository. GitHub retains rights to its trademarks.
 
-These components retain their own licenses. For the protocol snapshot see the [0.3.0 inventory](https://github.com/ValdtechSSO/SemaTrail/blob/0.3.0/THIRD_PARTY.md).
+These components retain their own licenses. For the protocol draft see the [0.7.0 inventory](https://github.com/ValdtechSSO/SemaTrail/blob/main/THIRD_PARTY.md).

@@ -12,4 +12,4 @@ For documentation, credit **SemaTrail contributors and Valdtech**, link to [the 
 
 Patent terms for Apache-licensed contributions follow section 3 of the Apache license. This project makes no separate patent pledge or assurance of patent clearance for independent implementations. The licenses grant no permission to imply endorsement or use Valdtech or SemaTrail branding as a certification mark. Refer to the project by name and describe precisely which profiles and versions you tested.
 
-[Contributions](https://github.com/ValdtechSSO/SemaTrail/blob/0.3.0/CONTRIBUTING.md) use the same license as the material they change. Identify any exceptions before submitting. These licenses cover this repository only.
+[Contributions](https://github.com/ValdtechSSO/SemaTrail/blob/main/CONTRIBUTING.md) use the same license as the material they change. Identify any exceptions before submitting. These licenses cover this repository only.

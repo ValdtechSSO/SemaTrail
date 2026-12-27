@@ -2,10 +2,12 @@
 
 Necesitas Git y Node.js 24. La demostración ejecuta un consumidor y una aplicación simulada en tu equipo. Pregunta cómo añadir un cliente y comprueba que se abra el editor. No necesitas cuenta ni clave de API.
 
+[Prueba la guía en el navegador](/es/flow) para ver cómo se abre un formulario de contacto. Si prefieres ejecutar el ejemplo de un asistente externo en tu equipo, sigue estos pasos. Ambos usan SemaTrail 0.7.0.
+
 ## 1. Descarga el borrador público
 
 ```sh
-git clone --branch 0.3.0 --depth 1 https://github.com/ValdtechSSO/SemaTrail.git
+git clone --branch main --depth 1 https://github.com/ValdtechSSO/SemaTrail.git
 cd SemaTrail
 npm ci --ignore-scripts --no-audit --no-fund
 ```
@@ -34,4 +36,16 @@ El resaltado funciona pero el editor sigue cerrado. El resultado esperado es un 
 
 ## 4. Conecta una aplicación
 
-Empieza con [Core y una superficie de lectura](/es/integration). Sigue la [negociación WebSocket](/es/websocket), valida los mensajes con los [seis esquemas locales](/es/schemas) y ejecuta las [pruebas de conformidad](/es/conformance). Revisa la [guía de seguridad](/es/security) antes de usar datos personales.
+Empieza con [Core y una superficie de lectura](/es/integration). Sigue la [negociación WebSocket](/es/websocket), valida los mensajes con los [siete esquemas locales](/es/schemas) y ejecuta las [pruebas de conformidad](/es/conformance). Revisa la [guía de seguridad](/es/security) antes de usar datos personales.
+
+El consumidor externo ofrece `sematrail.consumer.v1` al abrir el WebSocket. Ese identificador describe cómo iniciar la conexión. Los cuatro emisores usan `schemaVersion: "0.7.0"` y el consumidor negocia la versión `0.7.0`.
+
+## 5. Guía desde la aplicación
+
+En el [canal de aplicación](/es/runtime), la interfaz y el controlador acuerdan las capacidades de la sesión. La [demo interactiva](/es/flow) permite comparar la primera pregunta con estado y sin él.
+
+1. Si el controlador anuncia `stateOnQuestion`, la interfaz puede enviar un estado completo y vigente en el primer `userMessage`. Si falta o caduca y el controlador necesita observar la pantalla, solicita `getUiState`.
+2. Si la interfaz ofrece `sequences` y el controlador admite `executeSequence` en modo guiado, una sola orden reúne `moveCursor`, `highlight`, `explain` y `waitForUser`. El texto puede aparecer mientras se mueve el cursor. La persona decide si pulsa el botón.
+3. Si ambos acuerdan `stateAfterWait`, la interfaz puede adjuntar el nuevo estado al resultado de una espera correcta. El controlador comprueba la acción observada, la revisión y los permisos antes de continuar.
+
+El [SDK y los contratos .NET](/es/packages) se compilan desde el repositorio. Los paquetes de esta versión aún no se han publicado en npm ni NuGet.

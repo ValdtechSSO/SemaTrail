@@ -1,4 +1,4 @@
-# SUI-12 · Probar SemaTrail sin publicar paquetes
+# Paquetes locales de SemaTrail 0.7.0
 
 [English](LOCAL_PACKAGES.en.md) · [Ejemplo TypeScript](bindings/typescript/consumer.ts) · [Contratos .NET](bindings/dotnet/README.md)
 
@@ -66,6 +66,6 @@ El paquete .NET incluye los contratos y la serialización validada. El cliente W
 
 ## Alcance del validador
 
-El validador comprueba dirección, versión, tipos de mensaje, claves duplicadas y límites con los seis esquemas locales. El modo de transcripción espera una sesión completa como las de [examples](examples), un objeto JSON por línea con `from` y `message`. Comprueba la negociación, la secuencia de autorización, las correlaciones, las revisiones de las propuestas, las acciones disponibles y el cierre. Admite hasta 8 MiB y 10 000 registros. El límite de un mensaje es 262 144 bytes.
+El validador comprueba dirección, versión, tipos de mensaje, claves duplicadas y límites con los siete esquemas locales. El modo de transcripción espera una sesión completa como las de [examples](examples), un objeto JSON por línea con `from` y `message`. Comprueba la negociación, la secuencia de autorización, las correlaciones, las revisiones de las propuestas, las acciones disponibles y el cierre. Admite hasta 8 MiB y 10 000 registros. El límite de un mensaje es 262 144 bytes.
 
 Un resultado válido acredita solo los controles aplicados a esa entrada. Para evaluar una implementación real, revisa [la matriz de conformidad](CONFORMANCE.md). La herramienta no verifica la identidad, el consentimiento humano efectivo, los plazos del servidor ni los efectos reales en la aplicación. Usa ejemplos sintéticos o registros depurados.

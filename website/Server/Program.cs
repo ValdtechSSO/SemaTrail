@@ -50,6 +50,8 @@ var articles = new Dictionary<string, (string En,string Es,string? Doc)>
     ["examples"]=("Message examples","Ejemplos de mensajes",null),
     ["docs"]=("Quickstart","Inicio rápido","Start"),
     ["spec"]=("Protocol specification","Especificación del protocolo","SPECIFICATION"),
+    ["runtime"]=("Application channel","Canal de aplicación","runtime/README"),
+    ["packages"]=("Local packages","Paquetes locales","LOCAL_PACKAGES"),
     ["websocket"]=("WebSocket binding","Transporte WebSocket","transport-bindings/websocket-reference"),
     ["schemas"]=("JSON Schemas","Esquemas JSON","Schemas"),
     ["security"]=("Security","Seguridad","Security"),
@@ -70,6 +72,11 @@ string RenderArticle(string doc,string lang)
     bool localized=doc is "Start" or "Schemas" or "Community" or "Security" or "Conformance";
     string prefix=lang=="es"?"/es/":"/";
     var source=localized ? $"Guides/{doc}.{lang}.md" : $"Reference/{doc}.md";
+    if (doc=="LOCAL_PACKAGES")
+    {
+        localized=true;
+        source=lang=="es" ? "Reference/LOCAL_PACKAGES.md" : "Reference/LOCAL_PACKAGES.en.md";
+    }
     var body=Markdown.ToHtml(File.ReadAllText(source),md);
     body=Regex.Replace(body,"href=\"([^\"]+)\"",m =>
     {
@@ -78,7 +85,19 @@ string RenderArticle(string doc,string lang)
         var parts=relative.Split('#',2);
         var path=new Uri(new Uri("https://example.invalid/"+doc+".md"),parts[0]).AbsolutePath.TrimStart('/');
         var route=articles.FirstOrDefault(e=>e.Value.Doc+".md"==path).Key;
-        string target=route!=null?prefix+route:path.StartsWith("schemas/")&&path.EndsWith(".json")?"/"+path:repo+"/blob/0.3.0/"+path;
+        string target=path switch
+        {
+            "LOCAL_PACKAGES.md" => "/es/packages",
+            "LOCAL_PACKAGES.en.md" => "/packages",
+            "SECURITY.md" => prefix+"security",
+            "CONFORMANCE.md" => prefix+"conformance",
+            "examples" => prefix+"examples",
+            "schemas/0.7.0" => prefix+"schemas",
+            "proposals" => repo+"/tree/main/proposals",
+            _ when route!=null => prefix+route,
+            _ when path.StartsWith("schemas/") && path.EndsWith(".json") => "/"+path,
+            _ => repo+"/blob/main/"+path
+        };
         return "href=\""+target+(parts.Length>1?"#"+parts[1]:"")+"\"";
     });
     var toc=Regex.Matches(body,"<h2 id=\"([^\"]+)\">(.+?)</h2>").Select(m=>$"<a href=\"#{m.Groups[1].Value}\">{m.Groups[2].Value}</a>").ToArray();
@@ -86,7 +105,7 @@ string RenderArticle(string doc,string lang)
     var aside=toc.Length>0?$"""<aside><strong>{onPage}</strong>{string.Concat(toc)}</aside>""":"";
     var label=!localized&&lang=="es"?"Documento de referencia en inglés":lang=="es"?"Documentación":"Documentation";
     var language=localized?lang:"en";
-    return $"""<main class="wrap document" id="main"><article lang="{language}"><div lang="{lang}" class="kicker">{label} / 0.3.0</div>{body}</article>{aside}</main>""";
+    return $"""<main class="wrap document" id="main"><article lang="{language}"><div lang="{lang}" class="kicker">{label} / 0.7.0</div>{body}</article>{aside}</main>""";
 }
 foreach(var lang in new[]{"en","es"})
 foreach(var (key,meta) in articles)
@@ -97,8 +116,8 @@ foreach(var (key,meta) in articles)
     var title = (es ? meta.Es : meta.En)+" · SemaTrail";
     var isFlow=key=="flow";
     if (isFlow) description=es
-        ? "Prueba una guía interactiva para crear un contacto y explora los mensajes de la vista previa de SemaTrail 0.7.0."
-        : "Try an interactive guide to adding a contact and inspect the messages in the SemaTrail 0.7.0 preview.";
+        ? "Prueba una guía interactiva para crear un contacto y explora los mensajes del borrador SemaTrail 0.7.0."
+        : "Try an interactive guide to adding a contact and inspect the messages in the SemaTrail 0.7.0 draft.";
     var extra=isFlow ? """<link rel="stylesheet" href="/flow/flow.css"><script type="module" src="/flow/flow.mjs"></script>""" : "";
     var article=isFlow?Flow.Render(es):meta.Doc==null?"":RenderArticle(meta.Doc,lang);
     var shell=$"""
@@ -115,8 +134,8 @@ foreach(var (key,meta) in articles)
         <link rel="preload" href="/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
         <link rel="stylesheet" href="/site.css"><link rel="modulepreload" href="/app.mjs">
         {extra}</head><body data-page="{key}"><div id="app"></div>{article}
-        <footer><div class="wrap foot"><span>© Valdtech · SemaTrail {(isFlow ? (es ? "0.7.0 (vista previa)" : "0.7.0 (preview)") : "0.3.0")}</span>
-        <a href="{repo}/blob/0.3.0/LICENSING.md">Apache 2.0 / CC BY 4.0</a><a href="{repo}/tree/website">NetWasm.UI ↗</a></div></footer>
+        <footer><div class="wrap foot"><span>© Valdtech · SemaTrail 0.7.0 · {(es ? "Borrador" : "Draft")}</span>
+        <a href="{repo}/blob/main/LICENSING.md">Apache 2.0 / CC BY 4.0</a><a href="{repo}/tree/main/website">NetWasm.UI ↗</a></div></footer>
         <script type="module" src="/app.mjs"></script>
         </body></html>
         """;

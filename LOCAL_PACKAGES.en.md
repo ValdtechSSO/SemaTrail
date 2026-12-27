@@ -1,4 +1,4 @@
-# SUI-12 · Local preview packages
+# Local packages for SemaTrail 0.7.0
 
 [Español](LOCAL_PACKAGES.md) · [SDK API](bindings/typescript/README.md) · [.NET contracts](bindings/dotnet/README.md)
 

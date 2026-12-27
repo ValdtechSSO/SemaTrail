@@ -2,7 +2,7 @@
 
 [sematrail.com](https://sematrail.com) · [Español](https://sematrail.com/es/) · [Protocol repository](https://github.com/ValdtechSSO/SemaTrail/tree/main)
 
-This directory contains the public website for the SemaTrail 0.3.0 draft and the interactive 0.7.0 preview. The repository root contains the protocol and conformance suite. The website builds independently.
+This directory contains the public website for the SemaTrail 0.7.0 draft and its interactive demo. The repository root contains the protocol and conformance suite. Build from a complete checkout of main so the site uses the matching protocol sources.
 
 ## Run locally
 
@@ -21,11 +21,11 @@ Open [the English site](http://127.0.0.1:8080/) or [the Spanish site](http://127
 node tools/check.mjs http://127.0.0.1:8080
 ```
 
-This checks all 30 pages without running client JavaScript, including local anchors, six schemas, static assets and missing routes. To verify hydration in a browser, open the mobile menu and step through the four messages on the home page. The example uses a local transcript and sends no application commands.
+This checks all 34 pages without running client JavaScript, including local anchors, seven current schemas and six archived schemas, static assets and missing routes. To verify hydration in a browser, open the mobile menu and step through the four messages on the home page. The example uses a local transcript and sends no application commands.
 
-## Interactive preview
+## Interactive demo
 
-The home pages link to `/flow` and `/es/flow`. The demo simulates a guided session with fictional contacts using the 0.7.0 preview. The published specification and schema pages still cover 0.3.0. Only the demo loads the files in `www/flow/`.
+The home pages link to `/flow` and `/es/flow`. The demo simulates a guided session with fictional contacts using the same 0.7.0 draft as the specification and schemas. Only the demo loads the files in `www/flow/`.
 
 With a local 0.7.0 protocol checkout and its conformance dependencies installed, run `node tools/check-flow.mjs ..` to validate both message sequences in both languages.
 
@@ -44,7 +44,7 @@ Use a TLS reverse proxy that preserves the original Host header. The canonical h
 
 - `UI/` contains shared C# components. NetWasm.UI 0.23.0 renders the initial HTML on the server and hydrates the interactive controls in WebAssembly.
 - `Guides/` contains introductory material in English and Spanish. The normative reference remains in English.
-- `Reference/` is a selected snapshot from [tag 0.3.0](https://github.com/ValdtechSSO/SemaTrail/tree/0.3.0). For a new draft, verify each file against the release inventory, update versioned links and message samples, then run the checks in both languages.
+- `build.sh` copies the selected reference pages and seven versioned schemas from the protocol checkout. `Reference/` preserves older schema URLs. Check the release inventories and both languages after updating the draft.
 - `tools/terrain.mjs` generates the contour illustration.
 
 See [licensing](LICENSING.md) and [third-party notices](THIRD_PARTY.md).

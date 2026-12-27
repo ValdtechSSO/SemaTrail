@@ -2,7 +2,7 @@
 
 [Interactive demo](https://sematrail.com/flow) · [Website source](https://github.com/ValdtechSSO/SemaTrail/tree/main/website)
 
-The `main` branch contains the 0.7.0 draft. The website documents 0.3.0 and previews 0.7.0 in the demo. Preview packages are built locally.
+The `main` branch contains the 0.7.0 draft. The [documentation](https://sematrail.com/docs) and demo cover the same draft. Preview packages are built locally.
 
 Guided controllers may accept a complete initial observation via `stateOnQuestion`. Guidance may appear while the cursor travels. See [immediate presentation](SPECIFICATION.md#immediate-presentation-and-first-question).
 

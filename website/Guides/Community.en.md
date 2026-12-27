@@ -1,6 +1,6 @@
 # Join the project
 
-SemaTrail is a public draft maintained by Valdtech. Share a reproducible example of what you are building or propose a change to the protocol.
+SemaTrail 0.7.0 is a public draft maintained by Valdtech. Share a reproducible example of what you are building or propose a change to the protocol.
 
 ## Contribute
 
@@ -11,4 +11,4 @@ SemaTrail is a public draft maintained by Valdtech. Share a reproducible example
 
 ## Licensing
 
-Code, schemas and examples use Apache 2.0. Original documentation uses CC BY 4.0. [Read the terms](https://github.com/ValdtechSSO/SemaTrail/blob/0.3.0/LICENSING.md)
+Code, schemas and examples use Apache 2.0. Original documentation uses CC BY 4.0. [Read the terms](https://github.com/ValdtechSSO/SemaTrail/blob/main/LICENSING.md)

@@ -1,6 +1,6 @@
 # SemaTrail 0.7.0
 
-Local candidate. All four directions use one version, one envelope and one schema entry point. The [application channel](runtime/README.md) is part of this contract. Its execution rules are normative.
+Public draft. All four directions use one version, one envelope and one schema entry point. The [application channel](runtime/README.md) is part of this contract. Its execution rules are normative.
 
 | Authenticated sender | Recipient | Purpose |
 | --- | --- | --- |

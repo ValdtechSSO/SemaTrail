@@ -1,4 +1,7 @@
 import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+
+const source = path => readFileSync(new URL("../../" + path, import.meta.url), "utf8");
 
 const root = new URL(process.argv[2] ?? "http://127.0.0.1:8080");
 const get = async (path, status = 200) => {
@@ -9,7 +12,7 @@ const get = async (path, status = 200) => {
 
 const sitemap = await (await get("/sitemap.xml")).text();
 const paths = new Set([...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m => new URL(m[1]).pathname));
-assert.equal(paths.size, 30);
+assert.equal(paths.size, 34);
 const pages = new Map(), schemas = new Set();
 for (const path of paths) {
   const response = await get(path);
@@ -20,9 +23,21 @@ for (const path of paths) {
   assert.ok(html.includes('rel="canonical" href="https://sematrail.com' + path + '"'), path);
   assert.match(html, /src="\/app.mjs"/, path);
   assert.match(response.headers.get("content-security-policy") ?? "", /frame-ancestors 'none'/, path);
+  assert.ok(html.includes('© Valdtech · SemaTrail 0.7.0'), path);
+  assert.doesNotMatch(html, /0\.3\.0|\/(?:tree|blob)\/0\.7\.0\//, path);
   pages.set(path,html);
 }
 for (const prefix of ["/", "/es/"]) {
+  for (const route of ["docs", "spec", "integration"]) {
+    const article = pages.get(prefix + route);
+    for (const capability of ["stateOnQuestion", "stateAfterWait", "executeSequence"]) {
+      assert.ok(article.includes(capability), prefix + route + " " + capability);
+    }
+  }
+  assert.ok(pages.get(prefix + "runtime").includes("commandAcknowledged"));
+  assert.ok(pages.get(prefix + "packages").includes("npm run pack:local"));
+  assert.ok(pages.get(prefix + "websocket").includes("sematrail.consumer.v1"));
+  assert.ok(pages.get(prefix + "schemas").includes("surface.schema.json"));
   const page = pages.get(prefix + "flow");
   assert.ok(pages.get(prefix).includes('href="' + prefix + 'flow"'));
   assert.ok(page.includes('src="/flow/flow.mjs"'));
@@ -42,12 +57,19 @@ for (const [path,html] of pages) {
     if (target.hash) assert.ok(body.includes('id="' + decodeURIComponent(target.hash.slice(1)) + '"'),path + " -> " + href);
   }
 }
-assert.equal(schemas.size, 6);
-for (const schema of schemas) assert.ok((await (await get(schema)).json()).$id);
+assert.equal(schemas.size, 7);
+for (const schema of schemas) {
+  assert.ok(schema.startsWith("/schemas/0.7.0/"), schema);
+  assert.equal(await (await get(schema)).text(), source(schema.slice(1)), schema);
+  if (!schema.endsWith("/surface.schema.json")) {
+    const archived = schema.replace("/0.7.0/", "/0.3.0/");
+    assert.equal(await (await get(archived)).text(), source("website/Reference" + archived), archived);
+  }
+}
 for (const asset of ["/site.css","/play.svg","/flow/flow.css","/flow/flow.mjs","/flow/messages.mjs","/app.mjs","/browser/SemaTrail.Web.mjs","/browser/SemaTrail.Web.wasm","/robots.txt","/healthz"]) {
   const response = await get(asset);
   assert.ok((await response.arrayBuffer()).byteLength > 0);
 }
 await get("/missing-page",404);
 await get("/.well-known/acme-challenge/not-a-real-token",404);
-console.log("Passed SSR, navigation, anchors, assets, 6 schemas and error paths on " + pages.size + " pages.");
+console.log("Passed SSR, navigation, anchors, assets, 7 current schemas, 6 archived schemas and error paths on " + pages.size + " pages.");

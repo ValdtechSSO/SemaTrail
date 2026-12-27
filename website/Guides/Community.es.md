@@ -1,6 +1,6 @@
 # Participa en el proyecto
 
-SemaTrail es un borrador público mantenido por Valdtech. Comparte un ejemplo reproducible de tu integración o propón un cambio en el protocolo.
+SemaTrail 0.7.0 es un borrador público mantenido por Valdtech. Comparte un ejemplo reproducible de tu integración o propón un cambio en el protocolo.
 
 ## Colaborar
 
@@ -11,4 +11,4 @@ SemaTrail es un borrador público mantenido por Valdtech. Comparte un ejemplo re
 
 ## Licencias
 
-El código, los esquemas y los ejemplos usan Apache 2.0. La documentación original usa CC BY 4.0. [Consultar los términos](https://github.com/ValdtechSSO/SemaTrail/blob/0.3.0/LICENSING.md)
+El código, los esquemas y los ejemplos usan Apache 2.0. La documentación original usa CC BY 4.0. [Consultar los términos](https://github.com/ValdtechSSO/SemaTrail/blob/main/LICENSING.md)

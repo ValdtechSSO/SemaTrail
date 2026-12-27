@@ -9,7 +9,7 @@ internal static class Messages
 {
   "type": "requestSession",
   "body": {
-    "schemaVersion": "0.3.0",
+    "schemaVersion": "0.7.0",
     "requestId": "r3",
     "mode": "guided"
   }
@@ -19,7 +19,7 @@ internal static class Messages
 {
   "type": "findFeatures",
   "body": {
-    "schemaVersion": "0.3.0",
+    "schemaVersion": "0.7.0",
     "requestId": "r5",
     "sessionId": "s_demo",
     "query": "Añadir cliente"
@@ -30,7 +30,7 @@ internal static class Messages
 {
   "type": "proposeCommand",
   "body": {
-    "schemaVersion": "0.3.0",
+    "schemaVersion": "0.7.0",
     "requestId": "r7",
     "sessionId": "s_demo",
     "mapVersion": "map-007",
@@ -53,7 +53,7 @@ internal static class Messages
 {
   "type": "commandResult",
   "body": {
-    "schemaVersion": "0.3.0",
+    "schemaVersion": "0.7.0",
     "requestId": "r9",
     "sessionId": "s_demo",
     "commandId": "cmd3",
