@@ -1,0 +1,12 @@
+{"from":"client","message":{"type":"sessionStart","body":{"appId":"fictional-saas","appVersion":"demo-2","requestedMode":"guided","locale":"es-ES","schemaVersion":"1.0","sessionId":"s_fixture"}}}
+{"from":"host","message":{"type":"sessionReady","body":{"mode":"guided","commands":["getUiState","getAvailableActions","highlight","moveCursor","explain","waitForUser","stop"],"knowledgeAvailable":true,"schemaVersion":"1.0","sessionId":"s_fixture"}}}
+{"from":"host","message":{"type":"agentCommand","body":{"commandId":"c_22","sequence":22,"expectedRevision":67,"action":"highlight","target":{"scope":"customers.list","id":"customers.create.open"},"payload":{"durationMs":0},"timeoutMs":15000,"schemaVersion":"1.0","sessionId":"s_fixture"}}}
+{"from":"client","message":{"type":"commandAcknowledged","body":{"commandId":"c_22","sequence":22,"schemaVersion":"1.0","sessionId":"s_fixture"}}}
+{"from":"client","message":{"type":"commandResult","body":{"commandId":"c_22","sequence":22,"status":"succeeded","observedRevision":67,"result":{"targetVisible":true},"schemaVersion":"1.0","sessionId":"s_fixture"}}}
+{"from":"host","message":{"type":"agentCommand","body":{"commandId":"c_24","sequence":24,"expectedRevision":67,"action":"explain","target":{"scope":"customers.list","id":"customers.create.open"},"payload":{"text":"Pulsa \u00ABNuevo cliente\u00BB."},"timeoutMs":15000,"schemaVersion":"1.0","sessionId":"s_fixture"}}}
+{"from":"client","message":{"type":"commandAcknowledged","body":{"commandId":"c_24","sequence":24,"schemaVersion":"1.0","sessionId":"s_fixture"}}}
+{"from":"client","message":{"type":"commandResult","body":{"commandId":"c_24","sequence":24,"status":"succeeded","observedRevision":67,"schemaVersion":"1.0","sessionId":"s_fixture"}}}
+{"from":"host","message":{"type":"agentCommand","body":{"commandId":"c_26","sequence":26,"expectedRevision":67,"action":"waitForUser","payload":{"scopeActive":"customers.create.dialog"},"timeoutMs":300000,"schemaVersion":"1.0","sessionId":"s_fixture"}}}
+{"from":"client","message":{"type":"commandAcknowledged","body":{"commandId":"c_26","sequence":26,"schemaVersion":"1.0","sessionId":"s_fixture"}}}
+{"from":"client","message":{"type":"commandResult","body":{"commandId":"c_26","sequence":26,"status":"succeeded","observedRevision":71,"result":{"routeId":"customers.list","event":"scopeActive"},"schemaVersion":"1.0","sessionId":"s_fixture"}}}
+{"from":"client","message":{"type":"sessionEnd","body":{"schemaVersion":"1.0","sessionId":"s_fixture"}}}

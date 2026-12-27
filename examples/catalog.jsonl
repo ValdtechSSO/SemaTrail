@@ -1,0 +1,13 @@
+{"from":"consumer","message":{"type":"describeCapabilities","body":{"schemaVersion":"0.3.0","requestId":"r1"}}}
+{"from":"host","message":{"type":"capabilities","body":{"schemaVersion":"0.3.0","requestId":"r1","supportedProtocolVersions":["0.3.0"],"profiles":["core","observe","catalog","guided"],"locales":["es-ES"],"limits":{"maxMessageBytes":262144,"maxPageSize":100,"maxTimeoutMs":300000,"dedupeSeconds":120,"maxPendingEvents":64},"modes":["readOnly","guided"]}}}
+{"from":"consumer","message":{"type":"negotiate","body":{"schemaVersion":"0.3.0","requestId":"r2","version":"0.3.0","profiles":["core","catalog"],"locale":"es-ES"}}}
+{"from":"host","message":{"type":"negotiated","body":{"schemaVersion":"0.3.0","requestId":"r2","version":"0.3.0","profiles":["core","catalog"],"locale":"es-ES"}}}
+{"from":"consumer","message":{"type":"requestSession","body":{"schemaVersion":"0.3.0","requestId":"r3","mode":"readOnly"}}}
+{"from":"host","message":{"type":"sessionPending","body":{"schemaVersion":"0.3.0","requestId":"r3","expiresInMs":60000}}}
+{"from":"host","message":{"type":"sessionReady","body":{"schemaVersion":"0.3.0","requestId":"r3","sessionId":"s_demo","appId":"fictional-saas","buildId":"demo-2","mapVersion":"map-007","mode":"readOnly","profiles":["core","catalog"],"locale":"es-ES","leaseMs":900000,"eventSeq":0}}}
+{"from":"consumer","message":{"type":"findFeatures","body":{"schemaVersion":"0.3.0","requestId":"r5","sessionId":"s_demo","query":"cliente"}}}
+{"from":"host","message":{"type":"features","body":{"schemaVersion":"0.3.0","requestId":"r5","sessionId":"s_demo","mapVersion":"map-007","features":[{"featureId":"customers.create","title":"Crear cliente","aliases":["Nuevo cliente","Añadir cliente"],"procedureId":"customers.create.guided","evidence":"declared"}],"partial":true,"nextCursor":"p_2"}}}
+{"from":"consumer","message":{"type":"findFeatures","body":{"schemaVersion":"0.3.0","requestId":"r6","sessionId":"s_demo","query":"cliente","cursor":"p_2"}}}
+{"from":"host","message":{"type":"features","body":{"schemaVersion":"0.3.0","requestId":"r6","sessionId":"s_demo","mapVersion":"map-007","features":[{"featureId":"customers.detail","title":"Ver ficha","evidence":"inferred"}],"partial":false}}}
+{"from":"consumer","message":{"type":"stop","body":{"schemaVersion":"0.3.0","requestId":"r11","sessionId":"s_demo"}}}
+{"from":"host","message":{"type":"sessionEnd","body":{"schemaVersion":"0.3.0","requestId":"r11","sessionId":"s_demo","eventSeq":1,"observedRevision":0,"reason":"stopped"}}}

@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Version>0.3.0-preview.2</Version>
+    <Authors>Valdtech</Authors>
+    <Copyright>Copyright 2026 Valdtech</Copyright>
+    <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
+    <PackageProjectUrl>https://github.com/ValdtechSSO/SemaTrail</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/ValdtechSSO/SemaTrail.git</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <EnableSourceControlManagerQueries>false</EnableSourceControlManagerQueries>
+    <IsPackable>true</IsPackable>
+    <IsAotCompatible>true</IsAotCompatible>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <Description>SemaTrail 0.3.0 message contracts and source-generated JSON for Core, Observe, Catalog and Guided.</Description>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <DebugType>none</DebugType>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="../../../LICENSE.txt" Pack="true" PackagePath="/" />
+    <EmbeddedResource Include="../../../schemas/0.3.0/*.schema.json" LogicalName="%(Filename)%(Extension)" />
+    <None Include="../README.md" Pack="true" PackagePath="/" />
+  </ItemGroup>
+</Project>

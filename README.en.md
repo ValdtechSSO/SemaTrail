@@ -1,0 +1,32 @@
+# SemaTrail · 0.3.0 first public draft
+
+[Español](README.md) · [Specification](SPECIFICATION.md) · [Integration and migration](INTEGRATION.md) · [Tested scope](CONFORMANCE.md)
+
+SemaTrail is an open protocol for guiding a person through an application. In the demo an assistant helps someone find the control for adding a customer. The user opens the editor and the application verifies the result. No API keys or external services are needed.
+
+This draft may change incompatibly. See [licensing](LICENSING.md), the [threat model](THREAT_MODEL.md) and [deployment checklist](DEPLOYMENT.md) before integrating.
+
+A person grants access to one live interface. An authorized consumer can ask what is available, discover an approved procedure, highlight a control and wait for the person. The host checks identity, policy, control of the surface and the current revision. Only the application can establish the business outcome.
+
+| Profile | Purpose | Dependencies |
+|---|---|---|
+| Core | Discover versions, negotiate and manage a grant | Required |
+| Observe | Read minimized state and receive changes | Core |
+| Catalog | Find approved features and their steps | Core |
+| Guided | Propose presentation and wait for a person | All three above |
+
+## Run the two-process example
+
+Use Node.js 24 from the repository root. Add `--offline` to the install command if the cache is ready.
+
+```sh
+npm ci --ignore-scripts --no-audit --no-fund
+npm run demo
+npm test
+```
+
+The [producer](examples/minimal-producer/server.mjs) listens on a temporary loopback port. The [TypeScript consumer](examples/minimal-consumer-ts/client.ts) uses the [WebSocket binding](transport-bindings/websocket-reference.md). Consent, state and interaction are synthetic. Expect `OBSERVED` and `stopped: true`. The client verifies that the editor opened, then stops. Try `npm run demo -- timeout` to see why successful highlighting alone is insufficient. That case intentionally exits with code 1.
+
+Read the [guided transcript](examples/guided.jsonl) in order. Only the value inside `message` goes on the wire. Load all six [schemas](schemas/0.3.0) locally. An implementer can use another language and validator. The optional [.NET contracts](bindings/dotnet/README.md) and [cross-process runner](conformance/README.md) exercise a second client.
+
+See the [local build procedure](release/README.md), [change history](CHANGELOG.md), [governance](GOVERNANCE.md), [contribution process](CONTRIBUTING.md) and [security reporting instructions](SECURITY.md).

@@ -1,0 +1,23 @@
+# Change history
+
+## 0.3.0 · First public draft · 2026-12-27
+
+- Published the specification, six schemas, synthetic examples and cross-process checks under the [project licenses](LICENSING.md).
+- Moved schema identifiers to the versioned public source. Upgrade both peers following the [transition guide](INTEGRATION.md#transition-from-private-drafts).
+- Adopted public governance, private vulnerability reporting, deployment guidance and a threat model.
+- Added continuous integration and a reproducible local preview package. This draft does not publish to package registries.
+
+## 0.2.0 · SemaTrail private working draft
+
+The external protocol now uses `sematrail.consumer.v1`, schema version `0.2.0` and local schema identifiers under `https://sematrail.example/0.2.0/`. The .NET package and namespace are `SemaTrail.Contracts`. Upgrade both peers together using the [migration example](INTEGRATION.md#transition-from-private-drafts). The 1.0 runtime channel is unchanged.
+
+## 0.1.0 · Private working draft · 2026-12-27
+
+First local review snapshot. The normative text was drafted on 2026-12-26.
+
+- Defined Core, Observe, Catalog and Guided, with scoped grants, human interruption, correlated outcomes and recovery.
+- Added six offline JSON Schemas, a WebSocket reference binding, six synthetic conversations and rejection cases.
+- Added a synthetic JavaScript host, TypeScript consumer, independent C# runner and optional .NET 10 contracts package 0.1.0-preview.1.
+- Documented [integration and migration](INTEGRATION.md), [tested combinations](CONFORMANCE.md), governance and reproducible local packaging.
+
+The legacy runtime remains on its original 1.0 wire format. This snapshot adds no business action capability. The local tag identifies a review artifact. That initial draft remained private and had no third-party certification.

@@ -1,0 +1,23 @@
+{
+  "name": "sematrail-draft-checks",
+  "private": true,
+  "version": "0.3.0",
+  "license": "Apache-2.0",
+  "scripts": {
+    "test": "npm run check && node --test conformance/*.test.mjs",
+    "check": "tsc --noEmit",
+    "demo": "node conformance/run.mjs",
+    "producer": "node examples/minimal-producer/server.mjs",
+    "consumer": "node examples/minimal-consumer-ts/client.ts",
+    "cross": "dotnet build conformance/Runner -c Release -v quiet && node conformance/cross.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "24.10.1",
+    "@types/ws": "8.18.1",
+    "ajv": "8.20.0",
+    "jsonc-parser": "3.3.1",
+    "typescript": "5.9.3",
+    "ws": "8.21.3"
+  },
+  "type": "module"
+}
