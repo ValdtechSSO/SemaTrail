@@ -154,12 +154,21 @@ function checkSurface(records, at) {
         assert.equal(ready.message.body.mode, 'guided');
     }
     const pending = new Map(), seen = new Set();
-    let sequence = 0, paused = false;
+    let sequence = 0, paused = false, asked = false;
     for (const [i, {from, message: {type, body}}] of records.entries()) {
         at(i + 1);
         assert.ok(from === 'controller' || from === 'surface');
         assert.equal(body.sessionId, start.message.body.sessionId);
         if (i > 1) assert.ok(type !== 'sessionStart' && type !== 'sessionReady');
+        if (type === 'userMessage') {
+            if (body.state) {
+                assert.ok(!asked && !paused && !sequence && ready.message.body.stateOnQuestion === true);
+                assert.equal(ready.message.body.mode, 'guided');
+                assert.equal(body.state.locale, start.message.body.locale);
+                assert.equal(body.state.appVersion, start.message.body.appVersion);
+            }
+            asked = true;
+        }
         if (type === 'pause' || type === 'resume') {
             assert.equal(paused, type === 'resume');
             paused = !paused;

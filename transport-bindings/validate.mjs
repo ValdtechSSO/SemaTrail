@@ -3,13 +3,13 @@ import { readFileSync, readdirSync } from 'node:fs';
 import Ajv from 'ajv/dist/2020.js';
 import { createScanner, SyntaxKind, parseTree } from 'jsonc-parser';
 
-const directory = new URL('../schemas/0.6.0/', import.meta.url);
+const directory = new URL('../schemas/0.7.0/', import.meta.url);
 const ajv = new Ajv({ strict: true, ownProperties: true });
 for (const name of readdirSync(directory)) {
     ajv.addSchema(JSON.parse(readFileSync(new URL(name, directory), 'utf8')));
 }
 const formats = new Map(['consumer', 'host', 'surface', 'controller'].map(role => [
-    role, ajv.getSchema('https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.6.0/schemas/0.6.0/message.schema.json#/$defs/' + role)
+    role, ajv.getSchema('https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.7.0/schemas/0.7.0/message.schema.json#/$defs/' + role)
 ]));
 
 export class FrameError extends Error {
@@ -28,10 +28,12 @@ export function decode(role, text, limit = 262144) {
         throw new FrameError(1009);
     const message = parse(text, 12);
     if (!formats.get(role)(message)) throw new FrameError(1008);
-    if (role === 'controller' && message.type === 'sessionReady' && message.body.stateAfterWait && message.body.mode !== 'guided')
+    if (role === 'controller' && message.type === 'sessionReady' && (message.body.stateOnQuestion || message.body.stateAfterWait) && message.body.mode !== 'guided')
         throw new FrameError(1008);
-    const snapshot = message.type === 'uiSnapshot' ? message.body : message.type === 'commandResult' ? message.body.state : undefined;
+    const snapshot = message.type === 'uiSnapshot' ? message.body : ['commandResult','userMessage'].includes(message.type) ? message.body.state : undefined;
     if (role === 'surface' && snapshot) {
+        if (message.type === 'userMessage' && (snapshot.partial || snapshot.sessionId !== message.body.sessionId))
+            throw new FrameError(1008);
         if (message.type === 'commandResult') {
             const { sessionId, observedRevision, status, result } = message.body;
             if (status !== 'succeeded' || snapshot.sessionId !== sessionId || snapshot.partial ||

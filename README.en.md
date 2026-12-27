@@ -1,6 +1,8 @@
-# SemaTrail · 0.6.0 local unified candidate
+# SemaTrail · 0.7.0 local unified candidate
 
-Guided surfaces can negotiate `stateAfterWait` to include a fresh observation in a wait result. Explicit reads remain available. [0.6.0](SPECIFICATION.md#observation-on-wait-completion)
+Guided controllers may accept a complete initial observation via `stateOnQuestion`. Guidance may appear while the cursor travels. See [immediate presentation](SPECIFICATION.md#immediate-presentation-and-first-question).
+
+Guided surfaces can negotiate `stateAfterWait` to include a fresh observation in a wait result. Explicit reads remain available. [0.7.0](SPECIFICATION.md#observation-on-wait-completion)
 
 A guided surface can advertise `sequences` to execute one step in a single command. See [guided sequences and verification](SPECIFICATION.md#guided-sequences).
 
@@ -31,6 +33,6 @@ npm test
 
 The [producer](examples/minimal-producer/server.mjs) listens on a temporary loopback port. The [TypeScript consumer](examples/minimal-consumer-ts/client.ts) uses the [WebSocket binding](transport-bindings/websocket-reference.md). Consent, state and interaction are synthetic. Expect `OBSERVED` and `stopped: true`. The client verifies that the editor opened, then stops. Try `npm run demo -- timeout` to see why successful highlighting alone is insufficient. That case intentionally exits with code 1.
 
-Read the [guided transcript](examples/guided.jsonl) in order. Only the value inside `message` goes on the wire. See also the [application exchange](conformance/surface.jsonl). Load all seven [schemas](schemas/0.6.0) locally. An implementer can use another language and validator. The optional [.NET contracts](bindings/dotnet/README.md) and [cross-process runner](conformance/README.md) exercise a second client.
+Read the [guided transcript](examples/guided.jsonl) in order. Only the value inside `message` goes on the wire. See also the [application exchange](conformance/surface.jsonl). Load all seven [schemas](schemas/0.7.0) locally. An implementer can use another language and validator. The optional [.NET contracts](bindings/dotnet/README.md) and [cross-process runner](conformance/README.md) exercise a second client.
 
 See the [local build procedure](release/README.md), [change history](CHANGELOG.md), [governance](GOVERNANCE.md), [contribution process](CONTRIBUTING.md) and [security reporting instructions](SECURITY.md).

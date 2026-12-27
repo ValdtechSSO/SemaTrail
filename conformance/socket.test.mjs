@@ -74,11 +74,11 @@ test('producer rejects absent and mixed offers before upgrade', () => withProduc
     }
 }));
 
-const first = '{"type":"describeCapabilities","body":{"schemaVersion":"0.6.0","requestId":"r1"}}';
+const first = '{"type":"describeCapabilities","body":{"schemaVersion":"0.7.0","requestId":"r1"}}';
 const duplicate = first.replace('"type":', '"ty\\u0070e":"other","type":');
 test('wire rejects duplicate keys, binary, wrong direction and oversized messages', () => withProducer('guided', async url => {
     for (const [frame, code] of [[duplicate, 1002], [Buffer.from(first), 1003],
-        [JSON.stringify({ type: 'stateChanged', body: { schemaVersion: '0.6.0', sessionId: 's1',
+        [JSON.stringify({ type: 'stateChanged', body: { schemaVersion: '0.7.0', sessionId: 's1',
             eventSeq: 1, observedRevision: 7 } }), 1008], ['x'.repeat(262145), 1009]]) {
         const socket = new WebSocket(url, token);
         await once(socket, 'open');
@@ -89,7 +89,7 @@ test('wire rejects duplicate keys, binary, wrong direction and oversized message
 }));
 
 test('lexical constraints apply even when JSON.parse would accept the value', () => {
-    const event = '{"type":"stateChanged","body":{"schemaVersion":"0.6.0","sessionId":"s1","eventSeq":1,"observedRevision":7}}';
+    const event = '{"type":"stateChanged","body":{"schemaVersion":"0.7.0","sessionId":"s1","eventSeq":1,"observedRevision":7}}';
     for (const bad of [event.replace(':7', ':7.0'), event.replace(':7', ':7e0'), duplicate,
         first.replace('r1', '\\ud800'), '['.repeat(13) + ']'.repeat(13)]) {
         assert.throws(() => decode('host', bad), FrameError);
@@ -126,13 +126,13 @@ async function probe(url) {
     }
     function send(type, fields = {}) {
         const requestId = 'probe' + ++count;
-        ws.send(JSON.stringify({ type, body: { schemaVersion: '0.6.0', requestId, ...fields } }));
+        ws.send(JSON.stringify({ type, body: { schemaVersion: '0.7.0', requestId, ...fields } }));
     }
     async function establish(busy = false) {
         send('describeCapabilities');
         const { profiles } = await read('capabilities');
         profiles.reverse();
-        send('negotiate', { version: '0.6.0', profiles, locale: 'es-ES' });
+        send('negotiate', { version: '0.7.0', profiles, locale: 'es-ES' });
         assert.deepEqual((await read('negotiated')).profiles, profiles);
         send('requestSession', { mode: 'guided' });
         await read('sessionPending');

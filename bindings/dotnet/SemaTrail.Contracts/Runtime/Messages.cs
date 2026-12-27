@@ -36,6 +36,8 @@ public sealed record SessionReady : ProtocolMessage
     /// <summary>Indica si existe catálogo para este build.</summary>
     [System.Text.Json.Serialization.JsonRequired]
     public bool KnowledgeAvailable { get; init; }
+    /// <summary>Allows a snapshot with the first question in guided mode.</summary>
+    public bool? StateOnQuestion { get; init; }
     /// <summary>Accepts the offered observation on the surface channel.</summary>
     public bool? StateAfterWait { get; init; }
 }
@@ -50,6 +52,8 @@ public sealed record SessionEnd : ProtocolMessage
 /// <summary>Pregunta que el usuario escribe en el panel.</summary>
 public sealed record UserMessage : ProtocolMessage
 {
+    /// <summary>Complete initial observation, when accepted by the controller.</summary>
+    public UiSnapshot? State { get; init; }
     /// <summary>Texto no confiable.</summary>
     public required string Text { get; init; }
 }

@@ -1,6 +1,8 @@
-# SemaTrail 0.6.0 · Candidato local unificado
+# SemaTrail 0.7.0 · Candidato local unificado
 
-La capacidad opcional `stateAfterWait` permite devolver el estado confirmado con el resultado de una espera guiada. El controlador lo comprueba antes de reutilizarlo. Si falta o ha caducado conserva la lectura explícita. [0.6.0](SPECIFICATION.md#observation-on-wait-completion)
+El controlador puede admitir una observación completa en la primera pregunta guiada mediante `stateOnQuestion`. La guía puede aparecer mientras se desplaza el cursor. Ver [presentación y estado inicial](SPECIFICATION.md#immediate-presentation-and-first-question).
+
+La capacidad opcional `stateAfterWait` permite devolver el estado confirmado con el resultado de una espera guiada. El controlador lo comprueba antes de reutilizarlo. Si falta o ha caducado conserva la lectura explícita. [0.7.0](SPECIFICATION.md#observation-on-wait-completion)
 
 Una superficie guiada puede anunciar `sequences` para ejecutar un paso completo con una sola orden. Consulta [las secuencias y su verificación](SPECIFICATION.md#guided-sequences).
 
@@ -18,7 +20,7 @@ Esta carpeta contiene el contrato entre un consumidor autorizado y el host de as
 
 1. Lee la [especificación](SPECIFICATION.md) para conocer roles, estados, permisos, errores y reglas de los cuatro perfiles.
 2. Consulta la [referencia WebSocket](transport-bindings/websocket-reference.md) para distinguir la conexión del consumidor de la conexión de la interfaz.
-3. Carga los siete documentos de [schemas/0.6.0](schemas/0.6.0) en un validador JSON Schema Draft 2020-12. Usa los identificadores de los archivos como claves locales. La entrada es [message.schema.json](schemas/0.6.0/message.schema.json). Valida además la dirección con `#/$defs/consumer`, `#/$defs/host`, `#/$defs/surface` o `#/$defs/controller`. Ver la [sesión de interfaz](conformance/surface.jsonl).
+3. Carga los siete documentos de [schemas/0.7.0](schemas/0.7.0) en un validador JSON Schema Draft 2020-12. Usa los identificadores de los archivos como claves locales. La entrada es [message.schema.json](schemas/0.7.0/message.schema.json). Valida además la dirección con `#/$defs/consumer`, `#/$defs/host`, `#/$defs/surface` o `#/$defs/controller`. Ver la [sesión de interfaz](conformance/surface.jsonl).
 4. Recorre [guided.jsonl](examples/guided.jsonl). Cada línea contiene el emisor y un mensaje. Sólo se transmite el contenido de `message`. La conexión autenticada determina el emisor.
 
 ## Primer recorrido

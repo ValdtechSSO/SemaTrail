@@ -1,16 +1,16 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.6.0/schemas/0.6.0/surface.schema.json",
+  "$id": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.7.0/schemas/0.7.0/surface.schema.json",
   "$defs": {
     "surfaceSessionStart": {
       "type": "object",
       "additionalProperties": false,
       "properties": {
         "appId": {
-          "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.6.0/schemas/0.6.0/common.schema.json#/$defs/id"
+          "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.7.0/schemas/0.7.0/common.schema.json#/$defs/id"
         },
         "appVersion": {
-          "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.6.0/schemas/0.6.0/common.schema.json#/$defs/id"
+          "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.7.0/schemas/0.7.0/common.schema.json#/$defs/id"
         },
         "requestedMode": {
           "enum": [
@@ -19,13 +19,13 @@
           ]
         },
         "locale": {
-          "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.6.0/schemas/0.6.0/common.schema.json#/$defs/id"
+          "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.7.0/schemas/0.7.0/common.schema.json#/$defs/id"
         },
         "schemaVersion": {
-          "const": "0.6.0"
+          "const": "0.7.0"
         },
         "sessionId": {
-          "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.6.0/schemas/0.6.0/common.schema.json#/$defs/id"
+          "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.7.0/schemas/0.7.0/common.schema.json#/$defs/id"
         },
         "sequences": {
           "type": "boolean"
@@ -77,12 +77,15 @@
           "type": "boolean"
         },
         "schemaVersion": {
-          "const": "0.6.0"
+          "const": "0.7.0"
         },
         "sessionId": {
-          "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.6.0/schemas/0.6.0/common.schema.json#/$defs/id"
+          "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.7.0/schemas/0.7.0/common.schema.json#/$defs/id"
         },
         "stateAfterWait": {
+          "type": "boolean"
+        },
+        "stateOnQuestion": {
           "type": "boolean"
         }
       },
@@ -120,10 +123,10 @@
           ]
         },
         "schemaVersion": {
-          "const": "0.6.0"
+          "const": "0.7.0"
         },
         "sessionId": {
-          "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.6.0/schemas/0.6.0/common.schema.json#/$defs/id"
+          "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.7.0/schemas/0.7.0/common.schema.json#/$defs/id"
         }
       },
       "required": [
@@ -136,13 +139,16 @@
       "additionalProperties": false,
       "properties": {
         "text": {
-          "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.6.0/schemas/0.6.0/common.schema.json#/$defs/text"
+          "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.7.0/schemas/0.7.0/common.schema.json#/$defs/text"
         },
         "schemaVersion": {
-          "const": "0.6.0"
+          "const": "0.7.0"
         },
         "sessionId": {
-          "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.6.0/schemas/0.6.0/common.schema.json#/$defs/id"
+          "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.7.0/schemas/0.7.0/common.schema.json#/$defs/id"
+        },
+        "state": {
+          "$ref": "#/$defs/surfaceUiSnapshot"
         }
       },
       "required": [
@@ -156,21 +162,21 @@
       "additionalProperties": false,
       "properties": {
         "appVersion": {
-          "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.6.0/schemas/0.6.0/common.schema.json#/$defs/id"
+          "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.7.0/schemas/0.7.0/common.schema.json#/$defs/id"
         },
         "revision": {
-          "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.6.0/schemas/0.6.0/common.schema.json#/$defs/revision"
+          "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.7.0/schemas/0.7.0/common.schema.json#/$defs/revision"
         },
         "routeId": {
-          "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.6.0/schemas/0.6.0/common.schema.json#/$defs/id"
+          "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.7.0/schemas/0.7.0/common.schema.json#/$defs/id"
         },
         "locale": {
-          "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.6.0/schemas/0.6.0/common.schema.json#/$defs/id"
+          "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.7.0/schemas/0.7.0/common.schema.json#/$defs/id"
         },
         "activeScopes": {
           "type": "array",
           "items": {
-            "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.6.0/schemas/0.6.0/common.schema.json#/$defs/id"
+            "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.7.0/schemas/0.7.0/common.schema.json#/$defs/id"
           },
           "maxItems": 200
         },
@@ -181,16 +187,16 @@
             "additionalProperties": false,
             "properties": {
               "scope": {
-                "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.6.0/schemas/0.6.0/common.schema.json#/$defs/id"
+                "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.7.0/schemas/0.7.0/common.schema.json#/$defs/id"
               },
               "id": {
-                "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.6.0/schemas/0.6.0/common.schema.json#/$defs/id"
+                "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.7.0/schemas/0.7.0/common.schema.json#/$defs/id"
               },
               "instance": {
-                "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.6.0/schemas/0.6.0/common.schema.json#/$defs/id"
+                "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.7.0/schemas/0.7.0/common.schema.json#/$defs/id"
               },
               "label": {
-                "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.6.0/schemas/0.6.0/common.schema.json#/$defs/text"
+                "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.7.0/schemas/0.7.0/common.schema.json#/$defs/text"
               },
               "role": {
                 "enum": [
@@ -223,7 +229,7 @@
                 "type": "boolean"
               },
               "revealedBy": {
-                "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.6.0/schemas/0.6.0/common.schema.json#/$defs/target"
+                "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.7.0/schemas/0.7.0/common.schema.json#/$defs/target"
               },
               "operations": {
                 "type": "array",
@@ -261,7 +267,7 @@
         "capabilities": {
           "type": "array",
           "items": {
-            "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.6.0/schemas/0.6.0/common.schema.json#/$defs/id"
+            "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.7.0/schemas/0.7.0/common.schema.json#/$defs/id"
           },
           "maxItems": 200
         },
@@ -275,10 +281,10 @@
             "additionalProperties": false,
             "properties": {
               "sequence": {
-                "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.6.0/schemas/0.6.0/common.schema.json#/$defs/sequence"
+                "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.7.0/schemas/0.7.0/common.schema.json#/$defs/sequence"
               },
               "target": {
-                "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.6.0/schemas/0.6.0/common.schema.json#/$defs/target"
+                "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.7.0/schemas/0.7.0/common.schema.json#/$defs/target"
               },
               "skipped": {
                 "type": "boolean"
@@ -292,10 +298,10 @@
           "maxItems": 200
         },
         "schemaVersion": {
-          "const": "0.6.0"
+          "const": "0.7.0"
         },
         "sessionId": {
-          "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.6.0/schemas/0.6.0/common.schema.json#/$defs/id"
+          "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.7.0/schemas/0.7.0/common.schema.json#/$defs/id"
         }
       },
       "required": [
@@ -315,13 +321,13 @@
       "additionalProperties": false,
       "properties": {
         "revision": {
-          "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.6.0/schemas/0.6.0/common.schema.json#/$defs/revision"
+          "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.7.0/schemas/0.7.0/common.schema.json#/$defs/revision"
         },
         "schemaVersion": {
-          "const": "0.6.0"
+          "const": "0.7.0"
         },
         "sessionId": {
-          "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.6.0/schemas/0.6.0/common.schema.json#/$defs/id"
+          "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.7.0/schemas/0.7.0/common.schema.json#/$defs/id"
         }
       },
       "required": [
@@ -337,13 +343,13 @@
           "additionalProperties": false,
           "properties": {
             "commandId": {
-              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.6.0/schemas/0.6.0/common.schema.json#/$defs/id"
+              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.7.0/schemas/0.7.0/common.schema.json#/$defs/id"
             },
             "sequence": {
-              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.6.0/schemas/0.6.0/common.schema.json#/$defs/sequence"
+              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.7.0/schemas/0.7.0/common.schema.json#/$defs/sequence"
             },
             "expectedRevision": {
-              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.6.0/schemas/0.6.0/common.schema.json#/$defs/revision"
+              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.7.0/schemas/0.7.0/common.schema.json#/$defs/revision"
             },
             "action": {
               "enum": [
@@ -358,10 +364,10 @@
               "maximum": 300000
             },
             "schemaVersion": {
-              "const": "0.6.0"
+              "const": "0.7.0"
             },
             "sessionId": {
-              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.6.0/schemas/0.6.0/common.schema.json#/$defs/id"
+              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.7.0/schemas/0.7.0/common.schema.json#/$defs/id"
             }
           },
           "required": [
@@ -379,13 +385,13 @@
           "additionalProperties": false,
           "properties": {
             "commandId": {
-              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.6.0/schemas/0.6.0/common.schema.json#/$defs/id"
+              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.7.0/schemas/0.7.0/common.schema.json#/$defs/id"
             },
             "sequence": {
-              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.6.0/schemas/0.6.0/common.schema.json#/$defs/sequence"
+              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.7.0/schemas/0.7.0/common.schema.json#/$defs/sequence"
             },
             "expectedRevision": {
-              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.6.0/schemas/0.6.0/common.schema.json#/$defs/revision"
+              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.7.0/schemas/0.7.0/common.schema.json#/$defs/revision"
             },
             "action": {
               "enum": [
@@ -393,7 +399,7 @@
               ]
             },
             "target": {
-              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.6.0/schemas/0.6.0/common.schema.json#/$defs/target"
+              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.7.0/schemas/0.7.0/common.schema.json#/$defs/target"
             },
             "timeoutMs": {
               "type": "integer",
@@ -401,10 +407,10 @@
               "maximum": 300000
             },
             "schemaVersion": {
-              "const": "0.6.0"
+              "const": "0.7.0"
             },
             "sessionId": {
-              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.6.0/schemas/0.6.0/common.schema.json#/$defs/id"
+              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.7.0/schemas/0.7.0/common.schema.json#/$defs/id"
             }
           },
           "required": [
@@ -423,13 +429,13 @@
           "additionalProperties": false,
           "properties": {
             "commandId": {
-              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.6.0/schemas/0.6.0/common.schema.json#/$defs/id"
+              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.7.0/schemas/0.7.0/common.schema.json#/$defs/id"
             },
             "sequence": {
-              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.6.0/schemas/0.6.0/common.schema.json#/$defs/sequence"
+              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.7.0/schemas/0.7.0/common.schema.json#/$defs/sequence"
             },
             "expectedRevision": {
-              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.6.0/schemas/0.6.0/common.schema.json#/$defs/revision"
+              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.7.0/schemas/0.7.0/common.schema.json#/$defs/revision"
             },
             "action": {
               "enum": [
@@ -438,7 +444,7 @@
               ]
             },
             "target": {
-              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.6.0/schemas/0.6.0/common.schema.json#/$defs/target"
+              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.7.0/schemas/0.7.0/common.schema.json#/$defs/target"
             },
             "payload": {
               "type": "object",
@@ -460,10 +466,10 @@
               "maximum": 300000
             },
             "schemaVersion": {
-              "const": "0.6.0"
+              "const": "0.7.0"
             },
             "sessionId": {
-              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.6.0/schemas/0.6.0/common.schema.json#/$defs/id"
+              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.7.0/schemas/0.7.0/common.schema.json#/$defs/id"
             }
           },
           "required": [
@@ -483,13 +489,13 @@
           "additionalProperties": false,
           "properties": {
             "commandId": {
-              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.6.0/schemas/0.6.0/common.schema.json#/$defs/id"
+              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.7.0/schemas/0.7.0/common.schema.json#/$defs/id"
             },
             "sequence": {
-              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.6.0/schemas/0.6.0/common.schema.json#/$defs/sequence"
+              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.7.0/schemas/0.7.0/common.schema.json#/$defs/sequence"
             },
             "expectedRevision": {
-              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.6.0/schemas/0.6.0/common.schema.json#/$defs/revision"
+              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.7.0/schemas/0.7.0/common.schema.json#/$defs/revision"
             },
             "action": {
               "enum": [
@@ -497,14 +503,14 @@
               ]
             },
             "target": {
-              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.6.0/schemas/0.6.0/common.schema.json#/$defs/target"
+              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.7.0/schemas/0.7.0/common.schema.json#/$defs/target"
             },
             "payload": {
               "type": "object",
               "additionalProperties": false,
               "properties": {
                 "text": {
-                  "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.6.0/schemas/0.6.0/common.schema.json#/$defs/text"
+                  "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.7.0/schemas/0.7.0/common.schema.json#/$defs/text"
                 }
               },
               "required": [
@@ -517,10 +523,10 @@
               "maximum": 300000
             },
             "schemaVersion": {
-              "const": "0.6.0"
+              "const": "0.7.0"
             },
             "sessionId": {
-              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.6.0/schemas/0.6.0/common.schema.json#/$defs/id"
+              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.7.0/schemas/0.7.0/common.schema.json#/$defs/id"
             }
           },
           "required": [
@@ -539,13 +545,13 @@
           "additionalProperties": false,
           "properties": {
             "commandId": {
-              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.6.0/schemas/0.6.0/common.schema.json#/$defs/id"
+              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.7.0/schemas/0.7.0/common.schema.json#/$defs/id"
             },
             "sequence": {
-              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.6.0/schemas/0.6.0/common.schema.json#/$defs/sequence"
+              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.7.0/schemas/0.7.0/common.schema.json#/$defs/sequence"
             },
             "expectedRevision": {
-              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.6.0/schemas/0.6.0/common.schema.json#/$defs/revision"
+              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.7.0/schemas/0.7.0/common.schema.json#/$defs/revision"
             },
             "action": {
               "enum": [
@@ -553,7 +559,7 @@
               ]
             },
             "payload": {
-              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.6.0/schemas/0.6.0/common.schema.json#/$defs/condition"
+              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.7.0/schemas/0.7.0/common.schema.json#/$defs/condition"
             },
             "timeoutMs": {
               "type": "integer",
@@ -561,10 +567,10 @@
               "maximum": 300000
             },
             "schemaVersion": {
-              "const": "0.6.0"
+              "const": "0.7.0"
             },
             "sessionId": {
-              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.6.0/schemas/0.6.0/common.schema.json#/$defs/id"
+              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.7.0/schemas/0.7.0/common.schema.json#/$defs/id"
             }
           },
           "required": [
@@ -583,13 +589,13 @@
           "additionalProperties": false,
           "properties": {
             "commandId": {
-              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.6.0/schemas/0.6.0/common.schema.json#/$defs/id"
+              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.7.0/schemas/0.7.0/common.schema.json#/$defs/id"
             },
             "sequence": {
-              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.6.0/schemas/0.6.0/common.schema.json#/$defs/sequence"
+              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.7.0/schemas/0.7.0/common.schema.json#/$defs/sequence"
             },
             "expectedRevision": {
-              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.6.0/schemas/0.6.0/common.schema.json#/$defs/revision"
+              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.7.0/schemas/0.7.0/common.schema.json#/$defs/revision"
             },
             "action": {
               "enum": [
@@ -601,7 +607,7 @@
               "additionalProperties": false,
               "properties": {
                 "routeId": {
-                  "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.6.0/schemas/0.6.0/common.schema.json#/$defs/id"
+                  "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.7.0/schemas/0.7.0/common.schema.json#/$defs/id"
                 }
               },
               "required": []
@@ -612,10 +618,10 @@
               "maximum": 300000
             },
             "schemaVersion": {
-              "const": "0.6.0"
+              "const": "0.7.0"
             },
             "sessionId": {
-              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.6.0/schemas/0.6.0/common.schema.json#/$defs/id"
+              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.7.0/schemas/0.7.0/common.schema.json#/$defs/id"
             }
           },
           "required": [
@@ -634,13 +640,13 @@
           "additionalProperties": false,
           "properties": {
             "commandId": {
-              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.6.0/schemas/0.6.0/common.schema.json#/$defs/id"
+              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.7.0/schemas/0.7.0/common.schema.json#/$defs/id"
             },
             "sequence": {
-              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.6.0/schemas/0.6.0/common.schema.json#/$defs/sequence"
+              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.7.0/schemas/0.7.0/common.schema.json#/$defs/sequence"
             },
             "expectedRevision": {
-              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.6.0/schemas/0.6.0/common.schema.json#/$defs/revision"
+              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.7.0/schemas/0.7.0/common.schema.json#/$defs/revision"
             },
             "action": {
               "enum": [
@@ -648,14 +654,14 @@
               ]
             },
             "target": {
-              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.6.0/schemas/0.6.0/common.schema.json#/$defs/target"
+              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.7.0/schemas/0.7.0/common.schema.json#/$defs/target"
             },
             "payload": {
               "type": "object",
               "additionalProperties": false,
               "properties": {
                 "sampleKey": {
-                  "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.6.0/schemas/0.6.0/common.schema.json#/$defs/id"
+                  "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.7.0/schemas/0.7.0/common.schema.json#/$defs/id"
                 }
               },
               "required": [
@@ -668,10 +674,10 @@
               "maximum": 300000
             },
             "schemaVersion": {
-              "const": "0.6.0"
+              "const": "0.7.0"
             },
             "sessionId": {
-              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.6.0/schemas/0.6.0/common.schema.json#/$defs/id"
+              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.7.0/schemas/0.7.0/common.schema.json#/$defs/id"
             }
           },
           "required": [
@@ -691,13 +697,13 @@
           "additionalProperties": false,
           "properties": {
             "commandId": {
-              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.6.0/schemas/0.6.0/common.schema.json#/$defs/id"
+              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.7.0/schemas/0.7.0/common.schema.json#/$defs/id"
             },
             "sequence": {
-              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.6.0/schemas/0.6.0/common.schema.json#/$defs/sequence"
+              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.7.0/schemas/0.7.0/common.schema.json#/$defs/sequence"
             },
             "expectedRevision": {
-              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.6.0/schemas/0.6.0/common.schema.json#/$defs/revision"
+              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.7.0/schemas/0.7.0/common.schema.json#/$defs/revision"
             },
             "action": {
               "enum": [
@@ -709,7 +715,7 @@
               "additionalProperties": false,
               "properties": {
                 "actionId": {
-                  "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.6.0/schemas/0.6.0/common.schema.json#/$defs/id"
+                  "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.7.0/schemas/0.7.0/common.schema.json#/$defs/id"
                 }
               },
               "required": [
@@ -722,10 +728,10 @@
               "maximum": 300000
             },
             "schemaVersion": {
-              "const": "0.6.0"
+              "const": "0.7.0"
             },
             "sessionId": {
-              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.6.0/schemas/0.6.0/common.schema.json#/$defs/id"
+              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.7.0/schemas/0.7.0/common.schema.json#/$defs/id"
             }
           },
           "required": [
@@ -744,19 +750,19 @@
           "additionalProperties": false,
           "properties": {
             "commandId": {
-              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.6.0/schemas/0.6.0/common.schema.json#/$defs/id"
+              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.7.0/schemas/0.7.0/common.schema.json#/$defs/id"
             },
             "sequence": {
-              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.6.0/schemas/0.6.0/common.schema.json#/$defs/sequence"
+              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.7.0/schemas/0.7.0/common.schema.json#/$defs/sequence"
             },
             "expectedRevision": {
-              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.6.0/schemas/0.6.0/common.schema.json#/$defs/revision"
+              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.7.0/schemas/0.7.0/common.schema.json#/$defs/revision"
             },
             "action": {
               "const": "executeSequence"
             },
             "target": {
-              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.6.0/schemas/0.6.0/common.schema.json#/$defs/target"
+              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.7.0/schemas/0.7.0/common.schema.json#/$defs/target"
             },
             "payload": {
               "type": "object",
@@ -768,10 +774,10 @@
                   "maximum": 30000
                 },
                 "text": {
-                  "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.6.0/schemas/0.6.0/common.schema.json#/$defs/text"
+                  "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.7.0/schemas/0.7.0/common.schema.json#/$defs/text"
                 },
                 "condition": {
-                  "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.6.0/schemas/0.6.0/common.schema.json#/$defs/condition"
+                  "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.7.0/schemas/0.7.0/common.schema.json#/$defs/condition"
                 },
                 "effectTimeoutMs": {
                   "type": "integer",
@@ -792,10 +798,10 @@
               "maximum": 300000
             },
             "schemaVersion": {
-              "const": "0.6.0"
+              "const": "0.7.0"
             },
             "sessionId": {
-              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.6.0/schemas/0.6.0/common.schema.json#/$defs/id"
+              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.7.0/schemas/0.7.0/common.schema.json#/$defs/id"
             }
           },
           "required": [
@@ -817,16 +823,16 @@
       "additionalProperties": false,
       "properties": {
         "commandId": {
-          "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.6.0/schemas/0.6.0/common.schema.json#/$defs/id"
+          "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.7.0/schemas/0.7.0/common.schema.json#/$defs/id"
         },
         "sequence": {
-          "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.6.0/schemas/0.6.0/common.schema.json#/$defs/sequence"
+          "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.7.0/schemas/0.7.0/common.schema.json#/$defs/sequence"
         },
         "schemaVersion": {
-          "const": "0.6.0"
+          "const": "0.7.0"
         },
         "sessionId": {
-          "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.6.0/schemas/0.6.0/common.schema.json#/$defs/id"
+          "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.7.0/schemas/0.7.0/common.schema.json#/$defs/id"
         }
       },
       "required": [
@@ -843,16 +849,16 @@
           "additionalProperties": false,
           "properties": {
             "commandId": {
-              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.6.0/schemas/0.6.0/common.schema.json#/$defs/id"
+              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.7.0/schemas/0.7.0/common.schema.json#/$defs/id"
             },
             "sequence": {
-              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.6.0/schemas/0.6.0/common.schema.json#/$defs/sequence"
+              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.7.0/schemas/0.7.0/common.schema.json#/$defs/sequence"
             },
             "status": {
               "const": "succeeded"
             },
             "observedRevision": {
-              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.6.0/schemas/0.6.0/common.schema.json#/$defs/revision"
+              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.7.0/schemas/0.7.0/common.schema.json#/$defs/revision"
             },
             "result": {
               "type": "object",
@@ -862,15 +868,15 @@
                   "type": "boolean"
                 },
                 "routeId": {
-                  "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.6.0/schemas/0.6.0/common.schema.json#/$defs/id"
+                  "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.7.0/schemas/0.7.0/common.schema.json#/$defs/id"
                 },
                 "event": {
-                  "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.6.0/schemas/0.6.0/common.schema.json#/$defs/id"
+                  "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.7.0/schemas/0.7.0/common.schema.json#/$defs/id"
                 },
                 "actions": {
                   "type": "array",
                   "items": {
-                    "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.6.0/schemas/0.6.0/common.schema.json#/$defs/id"
+                    "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.7.0/schemas/0.7.0/common.schema.json#/$defs/id"
                   },
                   "maxItems": 200
                 },
@@ -911,10 +917,10 @@
               "required": []
             },
             "schemaVersion": {
-              "const": "0.6.0"
+              "const": "0.7.0"
             },
             "sessionId": {
-              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.6.0/schemas/0.6.0/common.schema.json#/$defs/id"
+              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.7.0/schemas/0.7.0/common.schema.json#/$defs/id"
             },
             "state": {
               "$ref": "#/$defs/surfaceUiSnapshot"
@@ -934,10 +940,10 @@
           "additionalProperties": false,
           "properties": {
             "commandId": {
-              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.6.0/schemas/0.6.0/common.schema.json#/$defs/id"
+              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.7.0/schemas/0.7.0/common.schema.json#/$defs/id"
             },
             "sequence": {
-              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.6.0/schemas/0.6.0/common.schema.json#/$defs/sequence"
+              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.7.0/schemas/0.7.0/common.schema.json#/$defs/sequence"
             },
             "status": {
               "enum": [
@@ -949,7 +955,7 @@
               ]
             },
             "observedRevision": {
-              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.6.0/schemas/0.6.0/common.schema.json#/$defs/revision"
+              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.7.0/schemas/0.7.0/common.schema.json#/$defs/revision"
             },
             "error": {
               "enum": [
@@ -980,15 +986,15 @@
                   "type": "boolean"
                 },
                 "routeId": {
-                  "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.6.0/schemas/0.6.0/common.schema.json#/$defs/id"
+                  "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.7.0/schemas/0.7.0/common.schema.json#/$defs/id"
                 },
                 "event": {
-                  "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.6.0/schemas/0.6.0/common.schema.json#/$defs/id"
+                  "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.7.0/schemas/0.7.0/common.schema.json#/$defs/id"
                 },
                 "actions": {
                   "type": "array",
                   "items": {
-                    "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.6.0/schemas/0.6.0/common.schema.json#/$defs/id"
+                    "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.7.0/schemas/0.7.0/common.schema.json#/$defs/id"
                   },
                   "maxItems": 200
                 },
@@ -1029,10 +1035,10 @@
               "required": []
             },
             "schemaVersion": {
-              "const": "0.6.0"
+              "const": "0.7.0"
             },
             "sessionId": {
-              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.6.0/schemas/0.6.0/common.schema.json#/$defs/id"
+              "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.7.0/schemas/0.7.0/common.schema.json#/$defs/id"
             }
           },
           "required": [
@@ -1052,13 +1058,13 @@
       "additionalProperties": false,
       "properties": {
         "revision": {
-          "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.6.0/schemas/0.6.0/common.schema.json#/$defs/revision"
+          "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.7.0/schemas/0.7.0/common.schema.json#/$defs/revision"
         },
         "schemaVersion": {
-          "const": "0.6.0"
+          "const": "0.7.0"
         },
         "sessionId": {
-          "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.6.0/schemas/0.6.0/common.schema.json#/$defs/id"
+          "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.7.0/schemas/0.7.0/common.schema.json#/$defs/id"
         }
       },
       "required": [
@@ -1072,10 +1078,10 @@
       "additionalProperties": false,
       "properties": {
         "schemaVersion": {
-          "const": "0.6.0"
+          "const": "0.7.0"
         },
         "sessionId": {
-          "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.6.0/schemas/0.6.0/common.schema.json#/$defs/id"
+          "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.7.0/schemas/0.7.0/common.schema.json#/$defs/id"
         }
       },
       "required": [
@@ -1088,10 +1094,10 @@
       "additionalProperties": false,
       "properties": {
         "schemaVersion": {
-          "const": "0.6.0"
+          "const": "0.7.0"
         },
         "sessionId": {
-          "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.6.0/schemas/0.6.0/common.schema.json#/$defs/id"
+          "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.7.0/schemas/0.7.0/common.schema.json#/$defs/id"
         }
       },
       "required": [
@@ -1104,13 +1110,13 @@
       "additionalProperties": false,
       "properties": {
         "commandId": {
-          "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.6.0/schemas/0.6.0/common.schema.json#/$defs/id"
+          "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.7.0/schemas/0.7.0/common.schema.json#/$defs/id"
         },
         "schemaVersion": {
-          "const": "0.6.0"
+          "const": "0.7.0"
         },
         "sessionId": {
-          "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.6.0/schemas/0.6.0/common.schema.json#/$defs/id"
+          "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.7.0/schemas/0.7.0/common.schema.json#/$defs/id"
         }
       },
       "required": [
@@ -1144,10 +1150,10 @@
           ]
         },
         "schemaVersion": {
-          "const": "0.6.0"
+          "const": "0.7.0"
         },
         "sessionId": {
-          "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.6.0/schemas/0.6.0/common.schema.json#/$defs/id"
+          "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.7.0/schemas/0.7.0/common.schema.json#/$defs/id"
         }
       },
       "required": [
@@ -1161,10 +1167,10 @@
       "additionalProperties": false,
       "properties": {
         "schemaVersion": {
-          "const": "0.6.0"
+          "const": "0.7.0"
         },
         "sessionId": {
-          "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.6.0/schemas/0.6.0/common.schema.json#/$defs/id"
+          "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.7.0/schemas/0.7.0/common.schema.json#/$defs/id"
         }
       },
       "required": [

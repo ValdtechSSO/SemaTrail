@@ -1,6 +1,11 @@
 # Change history
 
-## Unreleased · 0.6.0 local candidate
+## Unreleased · 0.7.0 local candidate
+
+- A guided controller can accept a complete observation on the first question. An animated sequence can present the guidance while the cursor travels. Explicit reads and blocking adapters remain available.
+- Upgrade all peers together. Local packages only.
+
+## 0.6.0 local candidate
 
 - Negotiate `stateAfterWait` on guided sessions. A successful wait can return a complete surface snapshot in its result. Consumers still receive only their authorized projection.
 - Explicit observation remains available. Upgrade all peers together. Local packages only.

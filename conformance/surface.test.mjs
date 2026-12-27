@@ -11,8 +11,8 @@ test('all UI messages share one version, with endpoint-bound authority', () => {
     assert.equal(new Set(rows.map(r => r.message.type)).size, 15);
     for (const {from, message} of rows) {
         const wire = JSON.stringify(message);
-        for (const old of ['1.0', '0.3.0', '0.4.0', '0.5.0'])
-            assert.throws(() => decode(from, wire.replace('0.6.0', old)), FrameError);
+        for (const old of ['1.0', '0.3.0', '0.4.0', '0.5.0', '0.6.0'])
+            assert.throws(() => decode(from, wire.replace('0.7.0', old)), FrameError);
         for (const role of ['consumer', 'host']) assert.throws(() => decode(role, wire), FrameError);
         if (!['sessionEnd', 'protocolError'].includes(message.type))
             assert.throws(() => decode(from === 'controller' ? 'surface' : 'controller', wire), FrameError);
@@ -83,4 +83,23 @@ test('a fresh wait observation is negotiated and confined to the same surface', 
     const fallback = structuredClone(rows);
     delete fallback.at(-2).message.body.state;
     checkTranscript(fallback);
+});
+
+test('only a guided controller can accept a complete initial observation', () => {
+    for (const change of [s => s.partial = true, s => s.sessionId = 'other',
+        s => s.schemaVersion = '0.6.0', s => s.elements.push(s.elements[0]), s => s.password = 'invalid']) {
+        const sample = structuredClone(rows[2].message);
+        change(sample.body.state);
+        assert.throws(() => decode('surface', JSON.stringify(sample)), FrameError);
+    }
+    for (const change of [r => delete r[1].message.body.stateOnQuestion, r => r[2].message.body.state.locale = 'other',
+        r => r.splice(3, 0, r[2])]) {
+        const copy = structuredClone(rows);
+        change(copy);
+        assert.throws(() => checkTranscript(copy));
+    }
+    const explicit = structuredClone(rows);
+    delete explicit[1].message.body.stateOnQuestion;
+    delete explicit[2].message.body.state;
+    checkTranscript(explicit);
 });

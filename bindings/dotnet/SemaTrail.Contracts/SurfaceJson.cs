@@ -109,6 +109,8 @@ public static partial class SemaTrailJson
         if (buffer.WrittenCount > ProtocolLimits.MaxMessageBytes)
         {
             // Omit only the optional observation, before any bytes reach the transport.
+            if (message is UserMessage { State: not null } question)
+                return Serialize(question with { State = null }, Sender.Surface);
             if (message is CommandResult { State: not null } resultWithState)
                 return Serialize(resultWithState with { State = null }, Sender.Surface);
             throw new ArgumentException("Message is too large.", nameof(message));

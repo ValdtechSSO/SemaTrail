@@ -10,7 +10,10 @@ internal static class MessageValidator
         return message switch
         {
             SessionStart m => !Id(m.AppId) ? "appId" : !Id(m.AppVersion) ? "appVersion" : !Id(m.Locale) ? "locale" : null,
+            SessionReady m when m.StateOnQuestion == true && m.Mode != AssistanceMode.Guided => "stateOnQuestion",
             SessionReady m => m.StateAfterWait == true && m.Mode != AssistanceMode.Guided ? "stateAfterWait" : m.Commands.Count > ProtocolLimits.MaxListItems || m.Commands.Any(c => !CommandNames.All.Contains(c)) ? "commands" : null,
+            UserMessage m when m.State is { } snapshot && (snapshot.Partial || snapshot.SessionId != m.SessionId ||
+                Validate(snapshot) is not null) => "state",
             UserMessage m => Text(m.Text) ? null : "text",
             UiSnapshot m => Snapshot(m),
             StateChanged m => m.Revision is < 0 or > SemaTrailJson.MaxCounter ? "revision" : null,
