@@ -49,7 +49,7 @@ Desde la raíz crea una aplicación de consola e indica la carpeta de paquetes l
 
 ```sh
 dotnet new console -f net10.0 -o artifacts/demo-dotnet --no-restore
-dotnet add artifacts/demo-dotnet package SemaTrail.Contracts --version 0.3.0-preview.4 --source "$PWD/artifacts/sui-12"
+dotnet add artifacts/demo-dotnet package SemaTrail.Contracts --version 0.3.0-preview.5 --source "$PWD/artifacts/sui-12"
 ```
 
 Sustituye el contenido de `artifacts/demo-dotnet/Program.cs` y ejecuta `dotnet run --project artifacts/demo-dotnet --no-restore`.

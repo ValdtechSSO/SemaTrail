@@ -2,7 +2,7 @@
 
 ## Unreleased · Native Runtime candidate
 
-- Added the [Runtime 1.0 profile](runtime/README.md) in .NET preview.4. Targets and completion conditions are shared with the consumer binding. Existing consumer roles and schemas are unchanged.
+- Added the [Runtime 1.0 profile](runtime/README.md) in .NET preview.5. Targets and completion conditions are shared with the consumer binding. Existing consumer roles and schemas are unchanged.
 
 ## Local distribution preview
 

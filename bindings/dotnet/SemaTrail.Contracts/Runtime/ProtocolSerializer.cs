@@ -1,3 +1,4 @@
+using System.Buffers;
 using System.Diagnostics.CodeAnalysis;
 using System.Text;
 using System.Text.Json;
@@ -42,6 +43,9 @@ internal sealed partial class ProtocolJson : JsonSerializerContext;
 /// <summary>Única vía para leer y escribir mensajes: aplica límites, tipos conocidos, versión y reglas de cada comando.</summary>
 public static class ProtocolSerializer
 {
+    // One bounded scratch buffer. Concurrent or reentrant calls never share a live writer.
+    private static ArrayBufferWriter<byte>? spare;
+
     private sealed record Kind(string Name, Type Type, JsonTypeInfo Info);
 
     private static readonly Kind[] Kinds =
@@ -72,7 +76,7 @@ public static class ProtocolSerializer
         var kind = Array.Find(Kinds, k => k.Type == message.GetType()) ?? throw new ArgumentException("Unknown message type.", nameof(message));
         if (MessageValidator.Validate(message) is { } error) throw new ArgumentException($"Invalid message: {error}.", nameof(message));
         // Stream the typed body directly into the envelope instead of materializing a JSON tree.
-        var buffer = new System.Buffers.ArrayBufferWriter<byte>();
+        var buffer = Interlocked.Exchange(ref spare, null) ?? new ArrayBufferWriter<byte>();
         using (var writer = new Utf8JsonWriter(buffer))
         {
             writer.WriteStartObject();
@@ -82,7 +86,13 @@ public static class ProtocolSerializer
             writer.WriteEndObject();
         }
         if (buffer.WrittenCount > ProtocolLimits.MaxMessageBytes) throw new ArgumentException("Message is too large.", nameof(message));
-        return Encoding.UTF8.GetString(buffer.WrittenSpan);
+        var result = Encoding.UTF8.GetString(buffer.WrittenSpan);
+        if (buffer.Capacity <= 16 * 1024)
+        {
+            buffer.Clear();
+            Interlocked.CompareExchange(ref spare, buffer, null);
+        }
+        return result;
     }
 
     /// <summary>Lee un mensaje no confiable. Nunca lanza; <paramref name="error"/> no revela el contenido recibido.</summary>

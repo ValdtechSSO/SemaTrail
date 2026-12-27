@@ -13,7 +13,7 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[1]
 VERSION = '0.3.0'
 PACKAGE = 'SemaTrail.Contracts'
-PREVIEW = '0.3.0-preview.4'
+PREVIEW = '0.3.0-preview.5'
 NUPKG = f'{PACKAGE}.{PREVIEW}.nupkg'
 STEM = f'sematrail-{VERSION}'
 INDEX = 'release/review.json'
