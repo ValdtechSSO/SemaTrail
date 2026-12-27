@@ -1,4 +1,4 @@
-# SemaTrail 0.5.0 · Application channel
+# SemaTrail 0.6.0 · Application channel
 
 Guided surfaces can opt in to [fixed sequences](../SPECIFICATION.md#guided-sequences). One command groups movement, highlighting, explanation and a final wait. Keep individual commands for unsupported or dynamic steps.
 
@@ -6,7 +6,7 @@ The surface and controller share the same protocol as the consumer and host. Thi
 
 ## Binding and roles
 
-One authenticated connection belongs to one UI session. Bind the origin, application, build, principal and isolation policy at the host. A browser supplies no trusted identity in a frame. Send one UTF-8 JSON text message per envelope. Use the [structural schema](../schemas/0.5.0/message.schema.json) and the [semantic validation rules](../bindings/dotnet/SemaTrail.Contracts/Runtime/MessageValidator.cs) together. The endpoint determines the role before decoding. Never retry a rejected consumer frame as a surface message. A consumer cannot claim the privileges of a UI, issue host commands or report their results.
+One authenticated connection belongs to one UI session. Bind the origin, application, build, principal and isolation policy at the host. A browser supplies no trusted identity in a frame. Send one UTF-8 JSON text message per envelope. Use the [structural schema](../schemas/0.6.0/message.schema.json) and the [semantic validation rules](../bindings/dotnet/SemaTrail.Contracts/Runtime/MessageValidator.cs) together. The endpoint determines the role before decoding. Never retry a rejected consumer frame as a surface message. A consumer cannot claim the privileges of a UI, issue host commands or report their results.
 
 | From | Messages | Meaning |
 | --- | --- | --- |
@@ -25,7 +25,7 @@ Session IDs MUST match. Commands carry a unique commandId, increasing sequence, 
 - getUiState and getAvailableActions provide evidence. A snapshot carries semantic identifiers, control state and operations. Exclude typed values and credentials. Only the authorized UI supplies activation evidence.
 - highlight and moveCursor require a target and a duration. explain renders plain text. waitForUser requires exactly one of activated, visible, enabled, scopeActive, routeActive or anyActivated. Match scope, id and optional opaque instance. Observe actual user activity, including a removed first alternative for anyActivated. Visual success alone never proves activation. stop clears assistance.
 - navigate, activate, fillField and invokeAction require an isolated demonstration, an explicit allowlist and permitted impact. Only registered logical routes, targets, synthetic sample keys and action IDs are eligible. Sensitive actions remain forbidden. Guided leaves product actions to the person.
-- Reject unknown fields, duplicates, versions other than 0.5.0, invalid identifiers and over-limit data. Limits include 262144 UTF-8 bytes, depth 12, 128 characters per ID, 2000 per text, 500 elements, 200 auxiliary entries, 300000 ms per command and 30000 ms per visual effect.
+- Reject unknown fields, duplicates, versions other than 0.6.0, invalid identifiers and over-limit data. Limits include 262144 UTF-8 bytes, depth 12, 128 characters per ID, 2000 per text, 500 elements, 200 auxiliary entries, 300000 ms per command and 30000 ms per visual effect.
 
 ## Implementation
 

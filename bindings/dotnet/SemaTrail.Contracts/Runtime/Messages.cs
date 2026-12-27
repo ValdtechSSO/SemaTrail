@@ -12,6 +12,8 @@ public sealed record SessionStart : ProtocolMessage
 {
     /// <summary>Opt-in for the fixed guided sequence. Absent means individual commands only.</summary>
     public bool? Sequences { get; init; }
+    /// <summary>Offers a fresh observation with a successful guided wait.</summary>
+    public bool? StateAfterWait { get; init; }
     /// <summary>Aplicación integrada.</summary>
     public required string AppId { get; init; }
     /// <summary>Build exacto del producto.</summary>
@@ -34,6 +36,8 @@ public sealed record SessionReady : ProtocolMessage
     /// <summary>Indica si existe catálogo para este build.</summary>
     [System.Text.Json.Serialization.JsonRequired]
     public bool KnowledgeAvailable { get; init; }
+    /// <summary>Accepts the offered observation on the surface channel.</summary>
+    public bool? StateAfterWait { get; init; }
 }
 
 /// <summary>Fin de la sesión.</summary>
@@ -168,6 +172,8 @@ public sealed record CommandResult : ProtocolMessage
     public ErrorCode? Error { get; init; }
     /// <summary>Datos observados.</summary>
     public ResultData? Result { get; init; }
+    /// <summary>Complete surface observation captured after a successful wait.</summary>
+    public UiSnapshot? State { get; init; }
 }
 
 /// <summary>El usuario intervino. No describe teclas ni texto.</summary>

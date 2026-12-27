@@ -2,7 +2,7 @@
 
 [English](LOCAL_PACKAGES.en.md) · [Ejemplo TypeScript](bindings/typescript/consumer.ts) · [Contratos .NET](bindings/dotnet/README.md)
 
-Las cuatro direcciones usan SemaTrail 0.5.0. Las versiones de los paquetes se numeran por separado. Todo lo que necesitas para instalar estas vistas previas se genera en `artifacts/sui-16`. El paquete npm lleva `private: true` y la compilación no envía paquetes a registros.
+Las cuatro direcciones usan SemaTrail 0.6.0. Las versiones de los paquetes se numeran por separado. Todo lo que necesitas para instalar estas vistas previas se genera en `artifacts/sui-17`. El paquete npm lleva `private: true` y la compilación no envía paquetes a registros.
 
 ## 1. Crear los archivos
 
@@ -10,7 +10,7 @@ Desde la raíz del repositorio usa Node.js 24, npm, Python 3.11 o posterior, un 
 
 ```sh
 npm run pack:local
-(cd artifacts/sui-16 && shasum -a 256 -c SHA256SUMS)
+(cd artifacts/sui-17 && shasum -a 256 -c SHA256SUMS)
 ```
 
 El comando construye los dos paquetes, los instala en proyectos temporales y prueba una sesión contra el productor simulado. Si los archivos ya existen, compara su contenido con la nueva compilación y falla si cambia. Conserva el candidato anterior en otro directorio antes de generar una versión distinta.
@@ -24,9 +24,9 @@ repo="$PWD"
 mkdir -p artifacts/demo-node
 cd artifacts/demo-node
 npm init -y
-npm install --offline --ignore-scripts --no-audit --no-fund "$repo/artifacts/sui-16/sematrail-core-0.5.0-preview.1.tgz"
+npm install --offline --ignore-scripts --no-audit --no-fund "$repo/artifacts/sui-17/sematrail-core-0.6.0-preview.1.tgz"
 ./node_modules/.bin/sematrail validate --transcript "$repo/examples/guided.jsonl"
-printf '%s' '{"type":"describeCapabilities","body":{"schemaVersion":"0.5.0","requestId":"r1"}}' | ./node_modules/.bin/sematrail validate --from consumer -
+printf '%s' '{"type":"describeCapabilities","body":{"schemaVersion":"0.6.0","requestId":"r1"}}' | ./node_modules/.bin/sematrail validate --from consumer -
 cd "$repo"
 ```
 
@@ -49,7 +49,7 @@ Desde la raíz crea una aplicación de consola e indica la carpeta de paquetes l
 
 ```sh
 dotnet new console -f net10.0 -o artifacts/demo-dotnet --no-restore
-dotnet add artifacts/demo-dotnet package SemaTrail.Contracts --version 0.5.0-preview.1 --source "$PWD/artifacts/sui-16"
+dotnet add artifacts/demo-dotnet package SemaTrail.Contracts --version 0.6.0-preview.1 --source "$PWD/artifacts/sui-17"
 ```
 
 Sustituye el contenido de `artifacts/demo-dotnet/Program.cs` y ejecuta `dotnet run --project artifacts/demo-dotnet --no-restore`.

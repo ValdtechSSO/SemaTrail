@@ -7,7 +7,7 @@ public sealed record Message(string Type, MessageBody Body);
 
 public static partial class SemaTrailJson
 {
-    public const string Version = "0.5.0";
+    public const string Version = "0.6.0";
     public const long MaxCounter = 9_007_199_254_740_991;
     public const int MaxMessageBytes = 262_144;
 

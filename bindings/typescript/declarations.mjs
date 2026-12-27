@@ -2,7 +2,7 @@
 // constraints such as lengths, ranges, uniqueness, conditions and closed objects.
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 
-const dir = new URL('../../schemas/0.5.0/', import.meta.url);
+const dir = new URL('../../schemas/0.6.0/', import.meta.url);
 const docs = readdirSync(dir).sort().map(f => JSON.parse(readFileSync(new URL(f, dir))));
 const names = new Map();
 for (const doc of docs) {
@@ -33,7 +33,7 @@ function render(node, id) {
     throw new Error('Unsupported schema shape in ' + id);
 }
 
-const lines = ['// Generated from SemaTrail 0.5.0. Validate all incoming messages with decode().'];
+const lines = ['// Generated from SemaTrail 0.6.0. Validate all incoming messages with decode().'];
 for (const doc of docs) {
     for (const [key, definition] of Object.entries(doc.$defs)) {
         const name = names.get(doc.$id + '#/$defs/' + key);
@@ -42,7 +42,7 @@ for (const doc of docs) {
 }
 lines.push(
     "export { runGuide, type GuideOptions, type GuideResult } from './bindings/typescript/guide.js';",
-    "export const protocolVersion: '0.5.0';",
+    "export const protocolVersion: '0.6.0';",
     "export type Role = 'host' | 'consumer' | 'surface' | 'controller';",
     "export type Message<R extends Role = Role> = R extends 'host' ? Host : R extends 'surface' ? Surface : R extends 'controller' ? Controller : Consumer;",
     "export class FrameError extends globalThis.Error { constructor(code: number); code: number }",

@@ -149,6 +149,10 @@ function checkSurface(records, at) {
     const [start, ready] = records;
     assert.equal(start.message.type, 'sessionStart');
     assert.equal(ready.message.type, 'sessionReady');
+    if (ready.message.body.stateAfterWait) {
+        assert.equal(start.message.body.stateAfterWait, true);
+        assert.equal(ready.message.body.mode, 'guided');
+    }
     const pending = new Map(), seen = new Set();
     let sequence = 0, paused = false;
     for (const [i, {from, message: {type, body}}] of records.entries()) {
@@ -176,6 +180,16 @@ function checkSurface(records, at) {
             assert.equal(command?.sequence, body.sequence);
             assert.equal(command.acknowledged, type === 'commandResult');
             if (type === 'commandResult') {
+                if (body.state) {
+                    assert.equal(ready.message.body.stateAfterWait, true);
+                    assert.ok(['waitForUser', 'executeSequence'].includes(command.body.action));
+                    assert.equal(body.state.appVersion, start.message.body.appVersion);
+                    assert.equal(body.state.locale, start.message.body.locale);
+                    assert.ok(body.state.revision >= command.body.expectedRevision);
+                    const condition = command.body.payload.condition ?? command.body.payload;
+                    if (condition.anyActivated) assert.ok(['activated', 'gone'].includes(body.result.event));
+                    else assert.equal(body.result.event, Object.keys(condition)[0]);
+                }
                 if (command.body.action !== 'executeSequence') assert.equal(body.result?.steps, undefined);
                 else if (body.status === 'succeeded') {
                     assert.ok(body.result?.steps && body.observedRevision >= command.body.expectedRevision);

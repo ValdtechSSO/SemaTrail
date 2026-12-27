@@ -1,6 +1,6 @@
-# Evidence for the 0.5.0 draft
+# Evidence for the 0.6.0 draft
 
-Scope of the 0.5.0 local candidate. The reference binding uses WebSocket text messages and the bootstrap token `sematrail.consumer.v1`. Every selection below includes Core. A test result applies to the selected roles and cases only.
+Scope of the 0.6.0 local candidate. The reference binding uses WebSocket text messages and the bootstrap token `sematrail.consumer.v1`. Every selection below includes Core. A test result applies to the selected roles and cases only.
 
 | Host and consumer | Negotiated profiles | Observed behavior |
 |---|---|---|
@@ -12,3 +12,5 @@ Scope of the 0.5.0 local candidate. The reference binding uses WebSocket text me
 The [portable checks](conformance/README.md) include 108 Node tests and seven cross-process C# scenarios. The independent JS validator reads seven local schemas. The .NET checks cover 29 message types, 120 successful round trips and 62 negative fixtures in managed, trimmed and native runs. The twelve legacy frames are part of the 62 rejections. An additional [UI fixture](conformance/surface.jsonl) covers all 15 application message types, sender checks and the rejection of 1.0 and 0.3.0.
 
 The reference environment used Node 24.18.0, .NET SDK 11.0.101, runtime 10, macOS ARM64. The browser trial used synthetic data, human input simulated by automation and a lexical interpreter. The portable producer simulates human consent. Its fixtures do not validate production authentication, deployment policy, business writes, audio or other transports. No independent third-party adoption, certification, universal interoperability or stable 1.0 status is claimed.
+
+The [surface suite](conformance/surface.test.mjs) verifies negotiation, condition, session, revision, completeness, closed fields, fallback and separation from consumer responses for stateAfterWait.

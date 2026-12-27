@@ -106,7 +106,13 @@ public static partial class SemaTrailJson
             JsonSerializer.Serialize(writer, message, info);
             writer.WriteEndObject();
         }
-        if (buffer.WrittenCount > ProtocolLimits.MaxMessageBytes) throw new ArgumentException("Message is too large.", nameof(message));
+        if (buffer.WrittenCount > ProtocolLimits.MaxMessageBytes)
+        {
+            // Omit only the optional observation, before any bytes reach the transport.
+            if (message is CommandResult { State: not null } resultWithState)
+                return Serialize(resultWithState with { State = null }, Sender.Surface);
+            throw new ArgumentException("Message is too large.", nameof(message));
+        }
         var result = Encoding.UTF8.GetString(buffer.WrittenSpan);
         if (buffer.Capacity <= 16 * 1024)
         {

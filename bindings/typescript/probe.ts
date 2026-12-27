@@ -16,7 +16,17 @@ if (false) {
     // @ts-expect-error a request cannot be sent by the host
     encode('host', request);
     // @ts-expect-error a request requires requestId
-    encode('consumer', { type: 'describeCapabilities', body: { schemaVersion: '0.5.0' } });
-    // @ts-expect-error this package only implements 0.5.0
+    encode('consumer', { type: 'describeCapabilities', body: { schemaVersion: '0.6.0' } });
+    // @ts-expect-error this package only implements 0.6.0
     encode('consumer', { type: 'describeCapabilities', body: { schemaVersion: '0.2.0', requestId: 'r1' } });
 }
+
+const observed: Message<'surface'> = {
+    type: 'commandResult', body: {
+        schemaVersion: protocolVersion, sessionId: 'demo', commandId: 'c1', sequence: 1,
+        observedRevision: 4, status: 'succeeded', result: {event: 'activated'},
+        state: { schemaVersion: protocolVersion, sessionId: 'demo', revision: 4, locale: 'es',
+            appVersion: 'demo', activeScopes: [], elements: [], capabilities: [], partial: false }
+    }
+};
+decode('surface', encode('surface', observed));

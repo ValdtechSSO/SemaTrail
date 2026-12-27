@@ -1,6 +1,11 @@
 # Change history
 
-## Unreleased · 0.5.0 local candidate
+## Unreleased · 0.6.0 local candidate
+
+- Negotiate `stateAfterWait` on guided sessions. A successful wait can return a complete surface snapshot in its result. Consumers still receive only their authorized projection.
+- Explicit observation remains available. Upgrade all peers together. Local packages only.
+
+## 0.5.0 local candidate
 
 - Guided surfaces may opt in to a fixed `executeSequence` command with one receipt and a terminal outcome listing attempted effects. Existing individual actions remain available.
 - Upgrade all peers together. Consumer proposals reference the authorized procedure. The controller supplies text and the completion condition.

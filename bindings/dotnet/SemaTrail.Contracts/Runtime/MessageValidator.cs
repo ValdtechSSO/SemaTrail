@@ -10,7 +10,7 @@ internal static class MessageValidator
         return message switch
         {
             SessionStart m => !Id(m.AppId) ? "appId" : !Id(m.AppVersion) ? "appVersion" : !Id(m.Locale) ? "locale" : null,
-            SessionReady m => m.Commands.Count > ProtocolLimits.MaxListItems || m.Commands.Any(c => !CommandNames.All.Contains(c)) ? "commands" : null,
+            SessionReady m => m.StateAfterWait == true && m.Mode != AssistanceMode.Guided ? "stateAfterWait" : m.Commands.Count > ProtocolLimits.MaxListItems || m.Commands.Any(c => !CommandNames.All.Contains(c)) ? "commands" : null,
             UserMessage m => Text(m.Text) ? null : "text",
             UiSnapshot m => Snapshot(m),
             StateChanged m => m.Revision is < 0 or > SemaTrailJson.MaxCounter ? "revision" : null,
@@ -73,6 +73,11 @@ internal static class MessageValidator
         if (m.ObservedRevision is < 0 or > SemaTrailJson.MaxCounter) return "observedRevision";
         // Un éxito con error, o un fallo sin código, impediría al agente saber qué ocurrió.
         if (m.Status == CommandStatus.Succeeded == m.Error.HasValue) return "error";
+        if (m.State is { } state &&
+            (m.Status != CommandStatus.Succeeded || state.Partial || state.SessionId != m.SessionId ||
+             state.Revision != m.ObservedRevision || Validate(state) is not null ||
+             m.Result is not { Event: "activated" or "gone" or "enabled" or "visible" or "scopeActive" or "routeActive",
+                 TargetVisible: null, Actions: null })) return "state";
         if (m.Result is not { } r) return null;
         if (r.Steps is { } steps)
         {

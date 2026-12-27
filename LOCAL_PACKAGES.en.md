@@ -2,11 +2,11 @@
 
 [Español](LOCAL_PACKAGES.md) · [SDK API](bindings/typescript/README.md) · [.NET contracts](bindings/dotnet/README.md)
 
-All four directions use SemaTrail 0.5.0. Use Node.js 24, npm, Python 3.11+, an SDK supporting .NET 10 and runtime 10. Start in the repository root. Populate dependency caches once with `npm ci --ignore-scripts --no-audit --no-fund` and `dotnet restore bindings/dotnet/SemaTrail.Contracts` if needed. These steps may download dependencies.
+All four directions use SemaTrail 0.6.0. Use Node.js 24, npm, Python 3.11+, an SDK supporting .NET 10 and runtime 10. Start in the repository root. Populate dependency caches once with `npm ci --ignore-scripts --no-audit --no-fund` and `dotnet restore bindings/dotnet/SemaTrail.Contracts` if needed. These steps may download dependencies.
 
 ```sh
 npm run pack:local
-(cd artifacts/sui-16 && shasum -a 256 -c SHA256SUMS)
+(cd artifacts/sui-17 && shasum -a 256 -c SHA256SUMS)
 ```
 
 The offline build verifies the source inventory, installs the resulting files in temporary consumers, checks the wire examples and exercises the installed SDK against a loopback producer. An existing output directory must match byte for byte. Preserve it separately before building changed content. The npm package is private. This workflow does not publish to registries.
@@ -18,9 +18,9 @@ repo="$PWD"
 mkdir -p artifacts/demo-node
 cd artifacts/demo-node
 npm init -y
-npm install --offline --ignore-scripts --no-audit --no-fund "$repo/artifacts/sui-16/sematrail-core-0.5.0-preview.1.tgz"
+npm install --offline --ignore-scripts --no-audit --no-fund "$repo/artifacts/sui-17/sematrail-core-0.6.0-preview.1.tgz"
 ./node_modules/.bin/sematrail validate --transcript "$repo/examples/guided.jsonl"
-printf '%s' '{"type":"describeCapabilities","body":{"schemaVersion":"0.5.0","requestId":"r1"}}' | ./node_modules/.bin/sematrail validate --from consumer -
+printf '%s' '{"type":"describeCapabilities","body":{"schemaVersion":"0.6.0","requestId":"r1"}}' | ./node_modules/.bin/sematrail validate --from consumer -
 cd "$repo"
 cp bindings/typescript/consumer.ts artifacts/demo-node/consumer.mts
 node conformance/cross.mjs node artifacts/demo-node/consumer.mts
@@ -32,7 +32,7 @@ Omit `--offline` if npm needs to fetch missing dependencies. Expect 27 messages 
 
 ```sh
 dotnet new console -f net10.0 -o artifacts/demo-dotnet --no-restore
-dotnet add artifacts/demo-dotnet package SemaTrail.Contracts --version 0.5.0-preview.1 --source "$PWD/artifacts/sui-16"
+dotnet add artifacts/demo-dotnet package SemaTrail.Contracts --version 0.6.0-preview.1 --source "$PWD/artifacts/sui-17"
 ```
 
 Replace `artifacts/demo-dotnet/Program.cs` with the following code and run `dotnet run --project artifacts/demo-dotnet --no-restore`.

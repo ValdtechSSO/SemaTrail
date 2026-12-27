@@ -11,8 +11,8 @@ test('all UI messages share one version, with endpoint-bound authority', () => {
     assert.equal(new Set(rows.map(r => r.message.type)).size, 15);
     for (const {from, message} of rows) {
         const wire = JSON.stringify(message);
-        for (const old of ['1.0', '0.3.0', '0.4.0'])
-            assert.throws(() => decode(from, wire.replace('0.5.0', old)), FrameError);
+        for (const old of ['1.0', '0.3.0', '0.4.0', '0.5.0'])
+            assert.throws(() => decode(from, wire.replace('0.6.0', old)), FrameError);
         for (const role of ['consumer', 'host']) assert.throws(() => decode(role, wire), FrameError);
         if (!['sessionEnd', 'protocolError'].includes(message.type))
             assert.throws(() => decode(from === 'controller' ? 'surface' : 'controller', wire), FrameError);
@@ -52,9 +52,35 @@ test('one bounded guided sequence, one receipt and a correlated result', () => {
     const partial = structuredClone(result.message);
     Object.assign(partial.body, {status: 'cancelled', error: 'USER_INTERRUPTED'});
     delete partial.body.result.event;
+    delete partial.body.state;
     partial.body.result.steps.length = 2;
     partial.body.result.steps[1].status = 'cancelled';
     assert.deepEqual(decode('surface', JSON.stringify(partial)), partial);
     partial.body.result.steps[0].status = 'failed';
     assert.throws(() => decode('surface', JSON.stringify(partial)), FrameError);
+});
+
+test('a fresh wait observation is negotiated and confined to the same surface', () => {
+    const valid = rows.at(-2).message;
+    assert.equal(valid.body.state.revision, valid.body.observedRevision);
+    for (const change of [
+        b => b.state.revision++, b => b.state.sessionId = 'another', b => b.state.partial = true,
+        b => b.state.elements.push(b.state.elements[0]), b => b.state.elements[0].value = 'forbidden',
+        b => b.state.schemaVersion = '0.5.0', b => delete b.result.event,
+        b => { b.status = 'cancelled'; b.error = 'USER_INTERRUPTED'; delete b.result; }
+    ]) {
+        const bad = structuredClone(valid);
+        change(bad.body);
+        assert.throws(() => decode('surface', JSON.stringify(bad)), FrameError);
+    }
+    for (const change of [r => delete r[0].message.body.stateAfterWait, r => delete r[1].message.body.stateAfterWait,
+        r => r.at(-2).message.body.state.locale = 'another', r => r.at(-2).message.body.state.appVersion = 'other',
+        r => r[6].message.body.state = r[3].message.body]) {
+        const bad = structuredClone(rows);
+        change(bad);
+        assert.throws(() => checkTranscript(bad));
+    }
+    const fallback = structuredClone(rows);
+    delete fallback.at(-2).message.body.state;
+    checkTranscript(fallback);
 });

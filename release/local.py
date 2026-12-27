@@ -11,7 +11,7 @@ from build import (ROOT, VERSION, PACKAGE, NUPKG, PREVIEW, reviewed, materialize
                    run, package, verify_installed, dependencies, digest, encode, require, write_zip)
 
 JS = 'bindings/typescript'
-OUT = ROOT / 'artifacts' / 'sui-16'
+OUT = ROOT / 'artifacts' / 'sui-17'
 
 
 def pack_node(work, root, dist):

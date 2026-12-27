@@ -2,7 +2,7 @@
 
 Guided surfaces can opt in to [fixed sequences](../../SPECIFICATION.md#guided-sequences). One command groups movement, highlighting, explanation and a final wait. Keep individual commands for unsupported or dynamic steps.
 
-Local preview for Node.js 24 and TypeScript 5.4+. SemaTrail wire version 0.5.0.
+Local preview for Node.js 24 and TypeScript 5.4+. SemaTrail wire version 0.6.0.
 Copyright 2026 Valdtech. Distributed under Apache-2.0. See LICENSE.txt.
 
 ```js
