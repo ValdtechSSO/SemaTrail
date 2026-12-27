@@ -1,5 +1,10 @@
 # Change history
 
+## Unreleased · Local distribution preview
+
+- Added a local Node.js SDK, generated TypeScript declarations and offline validation for individual frames and example-style sessions.
+- Added [isolated package installation checks](LOCAL_PACKAGES.en.md) for both ecosystems. The wire schemas and .NET 0.3.0-preview.2 contracts are unchanged.
+
 ## 0.3.0 · First public draft · 2026-12-27
 
 - Published the specification, six schemas, synthetic examples and cross-process checks under the [project licenses](LICENSING.md).

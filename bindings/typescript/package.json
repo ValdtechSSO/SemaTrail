@@ -1,0 +1,42 @@
+{
+  "name": "@sematrail/core",
+  "version": "0.3.0-preview.1",
+  "private": true,
+  "license": "Apache-2.0",
+  "author": "Valdtech",
+  "description": "SemaTrail 0.3.0 offline message validation and reference Guided consumer for Node.js",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ValdtechSSO/SemaTrail.git",
+    "directory": "bindings/typescript"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "types": "./index.d.mts",
+  "exports": {
+    ".": {
+      "types": "./index.d.mts",
+      "import": "./index.mjs"
+    },
+    "./schemas/*": "./schemas/0.3.0/*"
+  },
+  "bin": {
+    "sematrail": "./validate.mjs"
+  },
+  "files": [
+    "index.mjs",
+    "index.d.mts",
+    "validate.mjs",
+    "bindings/typescript/guide.js",
+    "bindings/typescript/guide.d.ts",
+    "transport-bindings/*.mjs",
+    "schemas/0.3.0/*.schema.json"
+  ],
+  "dependencies": {
+    "ajv": "8.20.0",
+    "jsonc-parser": "3.3.1",
+    "ws": "8.21.3"
+  }
+}

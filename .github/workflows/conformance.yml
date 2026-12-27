@@ -44,6 +44,8 @@ jobs:
         run: |
           bindings/dotnet/verify.sh
           python3 -c 'from release.build import ROOT, NUPKG, package; package(ROOT / "artifacts/feed" / NUPKG, ROOT)'
+      - name: Verify local preview packages without registry publication
+        run: npm run pack:local
       - name: Assemble tagged sources and schemas
         if: startsWith(github.ref, 'refs/tags/')
         run: python3 release/check.py --archives

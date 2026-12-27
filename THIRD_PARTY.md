@@ -1,4 +1,4 @@
-# Development dependency inventory
+# Dependency inventory
 
 The [npm lock](package-lock.json) resolves the following tools and transitive dependencies. The release check compares each installed manifest, version, declared license and presence of a license file. The archives include the lock and project sources. They exclude installed dependencies, native build outputs and toolchains.
 
@@ -16,4 +16,4 @@ The [npm lock](package-lock.json) resolves the following tools and transitive de
 | undici-types | 7.16.0 | MIT |
 | ws | 8.21.3 | MIT |
 
-The .NET package targets net10.0, uses the platform JSON APIs and declares no NuGet package dependencies. The .NET SDK, runtime, native compiler, linker and Node.js are separately installed tools. If distribution ever includes their outputs or vendored dependencies, review those terms and notices separately. The [project licenses](LICENSING.md) cover original material. CI uses GitHub-hosted actions pinned to individual commits. Those tools are not bundled in the source or contract package.
+The Node.js preview depends on ajv, jsonc-parser and ws at the versions above. The tarball excludes installed dependencies. The .NET package targets net10.0, uses the platform JSON APIs and declares no NuGet package dependencies. The .NET SDK, runtime, native compiler, linker and Node.js are separately installed tools. If distribution ever includes their outputs or vendored dependencies, review those terms and notices separately. The [project licenses](LICENSING.md) cover original material. CI uses GitHub-hosted actions pinned to individual commits. Those tools are not bundled in the source or contract package.

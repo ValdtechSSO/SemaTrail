@@ -1,6 +1,6 @@
 # SemaTrail · 0.3.0 first public draft
 
-[Español](README.md) · [Specification](SPECIFICATION.md) · [Integration and migration](INTEGRATION.md) · [Tested scope](CONFORMANCE.md)
+[Español](README.md) · [Specification](SPECIFICATION.md) · [Integration and migration](INTEGRATION.md) · [Tested scope](CONFORMANCE.md) · [Local packages and SDK](LOCAL_PACKAGES.en.md)
 
 SemaTrail is an open protocol for guiding a person through an application. In the demo an assistant helps someone find the control for adding a customer. The user opens the editor and the application verifies the result. No API keys or external services are needed.
 

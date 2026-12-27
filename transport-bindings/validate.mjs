@@ -1,7 +1,7 @@
 // Stateless validation of the public documents. No scenario, correlation or session logic.
 import { readFileSync, readdirSync } from 'node:fs';
 import Ajv from 'ajv/dist/2020.js';
-import { createScanner, SyntaxKind } from 'jsonc-parser';
+import { createScanner, SyntaxKind, parseTree } from 'jsonc-parser';
 
 const directory = new URL('../schemas/0.3.0/', import.meta.url);
 const ajv = new Ajv({ strict: true, ownProperties: true });
@@ -22,7 +22,25 @@ export class FrameError extends Error {
 // ws checks UTF-8 before delivery. Check lexical constraints before JSON.parse loses
 // duplicate keys, numeric spelling and the original nesting structure.
 export function decode(role, text, limit = 262144) {
-    if (Buffer.byteLength(text) > Math.min(limit, 262144)) throw new FrameError(1009);
+    if (!formats.has(role)) throw new FrameError(1008);
+    if (typeof text !== 'string') throw new FrameError(1002);
+    if (!Number.isSafeInteger(limit) || limit < 1 || Buffer.byteLength(text) > Math.min(limit, 262144))
+        throw new FrameError(1009);
+    const message = parse(text, 12);
+    if (!formats.get(role)(message)) throw new FrameError(1008);
+    return message;
+}
+
+// Preserve the exact message slice for byte limits and lexical validation.
+export function decodeRecord(text) {
+    const record = parse(text, 13);
+    if (!record || typeof record !== 'object' || Object.keys(record).length !== 2 ||
+        !Object.hasOwn(record, 'message') || !Object.hasOwn(record, 'from')) throw new FrameError(1002);
+    const node = parseTree(text).children.find(p => p.children[0].value === 'message').children[1];
+    return { from: record.from, message: decode(record.from, text.slice(node.offset, node.offset + node.length)) };
+}
+
+function parse(text, depth) {
     const scanner = createScanner(text, true);
     const stack = [];
     let lastString;
@@ -31,7 +49,7 @@ export function decode(role, text, limit = 262144) {
         switch (token) {
             case SyntaxKind.OpenBraceToken:
             case SyntaxKind.OpenBracketToken:
-                if (stack.length === 12) throw new FrameError(1002);
+                if (stack.length === depth) throw new FrameError(1002);
                 stack.push(new Set());
                 break;
             case SyntaxKind.CloseBraceToken:
@@ -52,8 +70,5 @@ export function decode(role, text, limit = 262144) {
                 if (!/^-?[0-9]+$/.test(scanner.getTokenValue())) throw new FrameError(1002);
         }
     }
-    let message;
-    try { message = JSON.parse(text); } catch { throw new FrameError(1002); }
-    if (!formats.get(role)(message)) throw new FrameError(1008);
-    return message;
+    try { return JSON.parse(text); } catch { throw new FrameError(1002); }
 }

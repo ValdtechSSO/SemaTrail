@@ -1,6 +1,6 @@
 # SemaTrail 0.3.0 · Primer borrador público
 
-[English](README.en.md) · [Integración y migración](INTEGRATION.md) · [Conformidad](CONFORMANCE.md) · [Versión local](release/README.md)
+[English](README.en.md) · [Integración y migración](INTEGRATION.md) · [Conformidad](CONFORMANCE.md) · [Versión local](release/README.md) · [Paquetes locales y SDK](LOCAL_PACKAGES.md)
 
 **SemaTrail es un protocolo abierto para guiar a una persona dentro de una aplicación.** Con su permiso, un asistente puede descubrir qué pasos ofrece la aplicación, señalar un control y esperar a que la persona actúe. La aplicación comprueba el resultado. La persona puede detener la guía en cualquier momento.
 

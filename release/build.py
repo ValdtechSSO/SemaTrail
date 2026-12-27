@@ -211,7 +211,7 @@ def build(work, dist, files):
     write_zip(dist / (STEM + '-schemas.zip'), {**schemas, 'LICENSE.txt': files['LICENSE.txt']})
     write_zip(dist / (STEM + '-source.zip'), files)
     (dist / 'manifest.json').write_bytes(encode(dict(protocol=VERSION, tag=VERSION, snapshot=snapshot,
-        binding='sematrail.consumer.v1', package=PACKAGE, packageVersion=PREVIEW, sourcePublicationApproved=True,
+        binding='sematrail.consumer.v1', package=PACKAGE, packageVersion=PREVIEW, sourcePublicationApproved=False,
         packagePublicationApproved=False, licenseApproved=True, sourceCount=len(files), reviewedIndexSha256=digest(files[INDEX]),
         schemas={name: digest(data) for name, data in schemas.items()})))
     sums = ''.join(f'{digest(path.read_bytes())}  {path.name}\n' for path in sorted(dist.iterdir()))

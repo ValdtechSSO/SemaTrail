@@ -1,5 +1,9 @@
 # Checking SemaTrail 0.3.0
 
+## Local distribution branch
+
+Run `npm run pack:local` for the [two-package preview](../LOCAL_PACKAGES.en.md). This branch has a separate working inventory and records no publication approval. To reproduce the original public source inventory use the immutable 0.3.0 tag.
+
 ## Public source
 
 The Git tag `0.3.0` identifies the public source. Each schema uses the corresponding versioned raw GitHub URL as a local lookup key. Validators use bundled files offline. The tag and the [source inventory](review.json) cover protocol sources, licenses, guides, tests and build definitions.
