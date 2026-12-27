@@ -1,0 +1,10 @@
+**
+!Dockerfile
+!out/
+out/*
+!out/site/
+out/site/*.pdb
+out/site/Server
+out/site/Server.exe
+out/site/web.config
+**/.DS_Store

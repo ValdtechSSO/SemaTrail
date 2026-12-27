@@ -36,6 +36,7 @@ jobs:
         run: |
           python3 -c 'from release.build import ROOT, dependencies; dependencies(ROOT)'
           npm test
+          node website/tools/check-flow.mjs .
       - name: Test interoperable consumers
         run: |
           npm run cross

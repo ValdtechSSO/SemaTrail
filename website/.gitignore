@@ -1,0 +1,8 @@
+bin/
+obj/
+out/
+artifacts/
+.DS_Store
+.vs/
+node_modules/
+*.user

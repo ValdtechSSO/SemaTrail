@@ -1,4 +1,8 @@
-# SemaTrail 0.7.0 · Candidato local unificado
+# SemaTrail 0.7.0 · Borrador
+
+[Demo interactiva](https://sematrail.com/es/flow) · [Código de la web](https://github.com/ValdtechSSO/SemaTrail/tree/main/website)
+
+La rama `main` contiene el borrador 0.7.0. La web conserva la documentación de 0.3.0 y muestra la nueva versión en la demo. Los paquetes de prueba se generan en local.
 
 El controlador puede admitir una observación completa en la primera pregunta guiada mediante `stateOnQuestion`. La guía puede aparecer mientras se desplaza el cursor. Ver [presentación y estado inicial](SPECIFICATION.md#immediate-presentation-and-first-question).
 

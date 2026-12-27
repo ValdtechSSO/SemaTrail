@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.3.0/schemas/0.3.0/common.schema.json",
+  "$defs": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9](?:[A-Za-z0-9._-]*[A-Za-z0-9])?$"
+    },
+    "version": { "type": "string", "minLength": 1, "maxLength": 32, "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "locale": { "type": "string", "minLength": 1, "maxLength": 35, "pattern": "^[A-Za-z]{2,8}(?:-[A-Za-z0-9]{1,8})*$" },
+    "text": { "type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S" },
+    "cursor": { "type": "string", "minLength": 1, "maxLength": 256, "pattern": "^[A-Za-z0-9_-]+$" },
+    "revision": { "type": "integer", "minimum": 0, "maximum": 9007199254740991 },
+    "sequence": { "type": "integer", "minimum": 1, "maximum": 9007199254740991 },
+    "profiles": {
+      "type": "array",
+      "items": { "enum": ["core", "observe", "catalog", "guided"] },
+      "minItems": 1,
+      "maxItems": 4,
+      "uniqueItems": true,
+      "contains": { "const": "core" },
+      "if": { "contains": { "const": "guided" } },
+      "then": { "minItems": 4 }
+    },
+    "mode": { "enum": ["readOnly", "guided"] },
+    "action": { "enum": ["highlight", "moveCursor", "explain", "waitForUser"] },
+    "target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["scope", "id"],
+      "properties": {
+        "scope": { "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.3.0/schemas/0.3.0/common.schema.json#/$defs/id" },
+        "id": { "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.3.0/schemas/0.3.0/common.schema.json#/$defs/id" },
+        "instance": { "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.3.0/schemas/0.3.0/common.schema.json#/$defs/id" }
+      }
+    },
+    "condition": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["activated"],
+          "properties": { "activated": { "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.3.0/schemas/0.3.0/common.schema.json#/$defs/target" } }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["visible"],
+          "properties": { "visible": { "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.3.0/schemas/0.3.0/common.schema.json#/$defs/target" } }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["enabled"],
+          "properties": { "enabled": { "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.3.0/schemas/0.3.0/common.schema.json#/$defs/target" } }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["scopeActive"],
+          "properties": { "scopeActive": { "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.3.0/schemas/0.3.0/common.schema.json#/$defs/id" } }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["routeActive"],
+          "properties": { "routeActive": { "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.3.0/schemas/0.3.0/common.schema.json#/$defs/id" } }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["anyActivated"],
+          "properties": {
+            "anyActivated": {
+              "type": "array",
+              "items": { "$ref": "https://raw.githubusercontent.com/ValdtechSSO/SemaTrail/0.3.0/schemas/0.3.0/common.schema.json#/$defs/target" },
+              "minItems": 1,
+              "maxItems": 100,
+              "uniqueItems": true
+            }
+          }
+        }
+      ]
+    },
+    "evidence": { "enum": ["inferred", "declared", "verified", "unresolved"] },
+    "error": {
+      "enum": [
+        "TARGET_NOT_FOUND",
+        "TARGET_AMBIGUOUS",
+        "TARGET_DISABLED",
+        "TARGET_NOT_VISIBLE",
+        "STALE_STATE",
+        "ACTION_NOT_REGISTERED",
+        "UNSUPPORTED_MODE",
+        "NOT_AUTHORIZED",
+        "TIMEOUT",
+        "USER_INTERRUPTED",
+        "SESSION_EXPIRED",
+        "VERSION_MISMATCH",
+        "CONNECTION_LOST",
+        "OUTCOME_UNKNOWN",
+        "INVALID_MESSAGE",
+        "SEQUENCE_CONFLICT",
+        "ACTION_FAILED",
+        "CONTROL_LEASE_LOST",
+        "RESYNC_REQUIRED",
+        "COMMAND_CONFLICT",
+        "RATE_LIMITED",
+        "NOT_FOUND",
+        "BUSY",
+        "UNSUPPORTED_PROFILE"
+      ]
+    }
+  }
+}

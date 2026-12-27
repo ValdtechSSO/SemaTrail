@@ -11,7 +11,21 @@ from build import ROOT, VERSION, PACKAGE, PREVIEW, STEM, reviewed, require, writ
 def check():
     files = reviewed()
     tracked = set(subprocess.check_output(['git', 'ls-files', '-z'], cwd=ROOT).decode().split('\0')[:-1])
-    require(set(files) == tracked, f'Inventory differs from Git: {sorted(set(files) ^ tracked)}')
+    # The website is versioned here but never bundled in the protocol archives.
+    site = {name for name in tracked if name.startswith('website/')}
+    expected = set(files)
+    if site:
+        index = 'release/website.json'
+        inventory = json.loads((ROOT / index).read_text())
+        require(set(inventory) == site, f'Website inventory differs from Git: {sorted(set(inventory) ^ site)}')
+        for name in site:
+            path = ROOT / name
+            require(path.resolve() == path and path.is_file(), f'Unexpected website file or link: {name}')
+            require(digest(path.read_bytes()) == inventory[name], f'Unreviewed website change: {name}')
+        expected.update(site)
+        expected.add(index)
+        print(f'Checked {len(site)} website files separately')
+    require(expected == tracked, f'Inventory differs from Git: {sorted(expected ^ tracked)}')
     for name in ['package.json', 'package-lock.json']:
         data = json.loads(files[name])
         require(data['version'] == VERSION, f'Unexpected draft version: {name}')
