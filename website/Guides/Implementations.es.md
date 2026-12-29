@@ -2,13 +2,16 @@
 
 Empieza con una tarea pequeña. En Contactos, la persona pregunta «¿Cómo creo un contacto?». La guía debe encontrar el botón correcto, esperar a que la persona lo pulse y reconocer que se abrió el editor. **Ese es el primer resultado verificable.** Guardar el contacto pertenece a otro paso y exige los permisos del producto.
 
-| Componente | Responsabilidad en la aplicación |
+| Componente | Qué recibe y qué devuelve |
 | --- | --- |
-| Interfaz · `surface` | Identifica la pantalla y los controles visibles. Muestra la indicación y comunica lo ocurrido. |
-| Host · `controller` | Autentica la sesión, comprueba los permisos, selecciona el catálogo y envía órdenes autorizadas. Puede vivir en el servidor del producto o en un servicio de ayuda. |
-| Mapa y guía | Vinculan la versión de la aplicación con tareas, controles, condiciones y textos por idioma. |
-| Planificador | Elige el siguiente paso según el estado observado. La solución base incluye `ProcedureAgent` y un intérprete léxico. Puedes empezar sin un modelo de IA. |
-| Consumidor externo | Un agente autorizado consulta una proyección limitada del catálogo y propone acciones al host. Es opcional. |
+| Functional Map | Roslyn analiza el código C#. El extractor relaciona las plantillas y los recursos con acciones y controles. Genera el mapa técnico y la descripción de la interfaz. |
+| Studio y PostgreSQL | Studio recibe las fuentes, permite revisar pasos y grabaciones y publica una edición. El host lee el mapa y los audios aprobados. También puedes distribuir archivos locales sin Studio. |
+| Aplicación · `surface` | El widget envía la pregunta y el estado visible. Recibe indicaciones, señala el control y devuelve el resultado observado tras el clic. |
+| Host · `controller` | Comprueba la sesión y la compatibilidad de `controls.json` con el mapa. El intérprete léxico identifica la tarea. El host valida cada paso antes de enviar la orden por WSS. |
+| `ProcedureAgent` | Compara el estado observado con la guía. Propone el siguiente paso, pide una aclaración o indica que se ha cumplido el objetivo. Puede funcionar sin un modelo de IA. |
+| API del producto | Devuelve la identidad y los permisos vigentes al host. Recibe las operaciones de negocio desde la aplicación y comprueba si el usuario puede realizarlas. |
+| Voz y dictado | El servicio de narración entrega el audio aprobado para la orden. El servicio de dictado devuelve un borrador editable. Ambos usan HTTPS y requieren autorización independiente. |
+| Agente externo | Con consentimiento, recibe un catálogo limitado y propone acciones al host mediante `sematrail.consumer.v1`. |
 
 **Si quieres ayuda dentro de tu aplicación**, conecta la interfaz al controlador. El widget y el asistente integrado comparten una conexión de aplicación. **Si necesitas que un tercero guíe al usuario**, añade el canal de consumidor después de probar el recorrido integrado.
 

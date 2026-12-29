@@ -2,13 +2,16 @@
 
 Start with one small task. A person in Contacts asks “How do I add a contact?” The guide locates the right button, waits for the person to press it and checks that the editor opened. **That is your first verifiable outcome.** Saving a contact requires a separate step and permission from the product.
 
-| Component | Responsibility in the application |
+| Component | Inputs and outputs |
 | --- | --- |
-| UI · `surface` | Identifies the screen and visible controls, presents guidance and reports what happened. |
-| Host · `controller` | Authenticates the session, checks rights, selects the catalog and issues authorized commands. It can run in your application server or a separate help service. |
-| Map and guide | Connect the application build to tasks, controls, conditions and localized copy. |
-| Planner | Selects the next step from observed state. The reference solution includes `ProcedureAgent` and a lexical interpreter. You can start without an AI model. |
-| External consumer | An optional authorized agent reads a limited projection of the catalog and proposes actions to the host. |
+| Functional Map | Roslyn analyzes C# code. The extractor links templates and resources to actions and controls, producing a technical map and a UI description. |
+| Studio and PostgreSQL | Studio imports the sources for review of steps and recordings, then publishes an edition. The host reads the map and approved clips. You can also ship local files without Studio. |
+| App · `surface` | The widget sends the question and visible state. It receives guidance, highlights a control and returns the observed result after the click. |
+| Host · `controller` | Checks the session and matches `controls.json` to the map. The lexical interpreter identifies the task. The host validates each step before sending a command over WSS. |
+| `ProcedureAgent` | Compares observed state with the guide. It proposes the next step, asks for clarification or reports that the goal has been met. It can run without an AI model. |
+| Product API | Returns the current identity and rights to the host. Receives business operations from the app and checks whether the user may perform them. |
+| Narration and dictation | The narration service returns the approved clip for the command. Dictation returns an editable draft. Both use HTTPS and require separate authorization. |
+| External agent | With consent, the agent receives a restricted catalog and proposes actions to the host via `sematrail.consumer.v1`. |
 
 **For in-app guidance**, connect the UI to the controller. The widget and integrated assistant use one application connection. **For third-party guidance**, add the consumer channel once the integrated flow works.
 

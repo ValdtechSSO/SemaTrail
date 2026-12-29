@@ -48,6 +48,22 @@ for (const prefix of ["/", "/es/"]) {
     'class="blueprint"', 'class="build-path"', 'class="trace"', 'src="/implementations/guide.mjs"']) {
     assert.ok(guide.includes(token), prefix + "implementations " + token);
   }
+  const diagram = guide.match(/<figure class="blueprint">([\s\S]*?)<\/figure>/)?.[1];
+  assert.ok(diagram, prefix + "architecture");
+  const es = prefix === "/es/";
+  const ui = es ? "Tu aplicación" : "Your app";
+  const api = es ? "API del producto" : "Product API";
+  const consumer = es ? "Agente externo" : "External agent";
+  for (const [from, to, reply] of [
+    ["Functional Map", "Studio"], ["Studio", "PostgreSQL"], ["Functional Map", "Host SDK"],
+    ["PostgreSQL", "Host SDK"], [ui, "Host SDK", true], ["Host SDK", "ProcedureAgent", true],
+    ["Host SDK", api, true], ["Host SDK", consumer, true], [ui, es ? "Voz y dictado" : "Narration &amp; dictation", true],
+    ["Studio", "TTS", true], [es ? "Reproductor" : "Player", "/voice", true],
+    [es ? "Dictado" : "Dictation", "/dictation", true], [es ? "Formulario" : "Form", api, true]
+  ]) {
+    assert.ok(diagram.includes(from + " → " + to), prefix + from + " → " + to);
+    if (reply) assert.ok(diagram.includes(to + " → " + from), prefix + to + " → " + from);
+  }
   assert.equal(guide.match(/<h2 id=/g)?.length, 9);
   assert.doesNotMatch(guide, /:::(trace|pipeline|sample)/);
   assert.ok(!pages.get(prefix).includes("/implementations/guide.mjs"));

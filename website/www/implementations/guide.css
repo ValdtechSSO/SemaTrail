@@ -1,16 +1,115 @@
-.guide-hero{display:grid;grid-template-columns:1fr 1.06fr;gap:5%;align-items:center;padding-block:clamp(50px,5.6vw,86px)}
+.guide-hero{display:grid;grid-template-columns:1fr 1fr;gap:36px 5%;align-items:center;padding-block:clamp(38px,4vw,64px)}
 .guide-hero h1{font-size:clamp(2.6rem,4.7vw,4.15rem);line-height:1.04;letter-spacing:-.062em}
 .guide-hero h1 span{display:block;color:var(--red)}
-.guide-hero p{font-size:clamp(1.05rem,1.3vw,1.22rem);max-width:28em;margin:23px 0 30px;color:var(--muted)}
+.guide-hero p{font-size:clamp(1.05rem,1.3vw,1.22rem);max-width:29em;margin-bottom:22px;color:var(--muted)}
 .implementation figure{margin:0}
 .blueprint,.trace{background:#162e26;color:white;border-radius:17px;padding:22px 24px;min-width:0}
-.blueprint figcaption,.trace figcaption,.key{display:flex;align-items:center;justify-content:space-between;font:600 .76rem/1.5 var(--mono);letter-spacing:.04em}
-.blueprint figcaption{text-transform:uppercase}
-.blueprint figcaption span+span,.trace figcaption span{color:#a7c7b9}
-.blueprint svg{display:block;margin:14px auto;width:100%}
-.key{justify-content:center;gap:22px;color:#d4e5da;font-weight:400;letter-spacing:0;flex-wrap:wrap}
-.key span:before{content:"";display:inline-block;vertical-align:middle;border-top:2px solid #ff9567;margin-right:8px;width:25px}
-.key span+span:before{border-top-style:dashed}
+.blueprint{grid-column:1/-1;--mint:#9edac3;--orange:#ff9968;--soft:#c3dace}
+.blueprint figcaption,.trace figcaption,.network-key{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.blueprint figcaption strong{font-size:1.23rem;letter-spacing:-.025em}
+.blueprint figcaption span,.network-key{font-size:.87rem;color:var(--soft)}
+.trace figcaption span{color:#a7c7b9}
+.network{display:grid;grid-template-columns:24% 14% 24% 14% 24%;grid-template-rows:auto 5.25rem auto 5.875rem auto;
+  background:radial-gradient(#335447 1px,transparent 1.2px) center / 17px 17px;margin:22px 0;line-height:1.32}
+.component{display:flex;align-items:center;gap:12px;position:relative;padding:19px 16px;border:1px solid #6b9786;border-radius:12px;background:#224439;color:#f8faef}
+.component svg{width:29px;flex:none;stroke:var(--mint);stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.component strong,.component small{display:block}
+.component strong{font-size:1.07rem;letter-spacing:-.015em}
+.component small{margin-top:5px;color:var(--soft);font-size:.84rem}
+.component span:last-child{position:absolute;top:7px;right:9px;font-size:.88rem;color:var(--mint)}
+.component.surface,.component.planner{background:#f8f8ef;color:var(--ink);border-color:#f8f8ef}
+.component:is(.surface,.planner) :is(small,svg,span:last-child){color:#36584c;stroke:currentColor}
+.component.host{color:#231c12;background:#ff8149;border-color:#ff8149}
+.component.host :is(small,svg,span:last-child){color:inherit;stroke:currentColor}
+.component.optional{border-style:dashed;background:#1a352d}
+.component:hover,.component:focus-visible{outline:2px solid #ffab7b;outline-offset:3px}
+.component:hover strong{text-decoration:underline;text-underline-offset:3px}
+.transfer{--wire:var(--mint);position:relative;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;color:#eef8ec;font-size:.85rem;font-weight:550;min-width:0}
+.transfer span{position:relative;background:#162e26;padding:2px 6px}
+.transfer b{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+.across{gap:16px;--wire:var(--orange)}
+.publish{--wire:var(--mint)}
+.across span{width:100%;padding-bottom:8px}
+.across span:only-child{margin-bottom:1.35em}
+.across span+span{padding:8px 0 2px}
+.across span:before,.vertical:before{content:"";position:absolute;inset:auto 0 0;border-bottom:2px solid var(--wire)}
+.across span:after,.vertical span:before,.bend:after,.consumer span:last-child:before{content:"";position:absolute;border:5px solid transparent}
+.across span:after{right:0;bottom:-4px;border-left:8px solid var(--wire);border-right:none}
+.across span+span:before{top:0;bottom:auto}
+.across span+span:after{top:-4px;bottom:auto;left:0;right:auto;transform:rotate(180deg)}
+.runtime{gap:25px}
+.runtime:before{position:absolute;content:"WSS";font:600 .72rem var(--mono);letter-spacing:.08em;color:var(--orange)}
+/* The two bends span 62% of the grid. Their outside ends align with the centres of the 24% nodes. */
+.bend{grid-row:2;grid-column:1/4;margin-inline:19.35% 29%;pointer-events:none}
+.bend:before{content:"";position:absolute;inset:0;background:
+  linear-gradient(var(--wire),var(--wire)) top left / 2px 51% no-repeat,
+  linear-gradient(var(--wire),var(--wire)) center / 100% 2px no-repeat,
+  linear-gradient(var(--wire),var(--wire)) bottom right / 2px 51% no-repeat}
+.bend:after{right:-4px;bottom:0;border-bottom:0;border-top:8px solid var(--wire)}
+.read,.consumer{grid-column:3/6;margin-inline:29% 19.35%}
+.consumer{margin-left:34%}
+.read:before{transform:scaleX(-1)}
+.read:after{left:-4px;right:auto}
+.media,.auth,.consumer{grid-row:4;--wire:var(--orange)}
+.media,.consumer{--wire:var(--soft)}
+.media,.speech{grid-column:1}
+.auth,.product{grid-column:3}
+.speech,.product,.external{grid-row:5}
+.external{grid-column:5}
+.vertical{align-items:flex-start;padding-left:23%;text-align:left}
+.vertical:before{inset:0 auto 0 17%;border-left:2px solid var(--wire);border-bottom:0}
+.media:before{border-left-style:dashed}
+.vertical span{position:static}
+@media(min-width:981px){
+  :is(.consumer,.vertical) span:first-child:after{content:" ↓";color:var(--wire)}
+  :is(.consumer,.vertical) span+span:after{content:" ↑";color:var(--wire)}
+}
+.vertical span:before,.consumer span:last-child:before{left:calc(17% - 4px);bottom:0;border-bottom:0;border-top:8px solid var(--wire)}
+.vertical span+span:before,.consumer span:last-child:before{top:0;bottom:auto;transform:rotate(180deg)}
+.consumer:before{background:
+  repeating-linear-gradient(var(--wire) 0 6px,transparent 6px 10px) top left / 2px 51% no-repeat,
+  repeating-linear-gradient(90deg,var(--wire) 0 6px,transparent 6px 10px) center / 100% 2px no-repeat,
+  repeating-linear-gradient(var(--wire) 0 6px,transparent 6px 10px) bottom right / 2px 51% no-repeat}
+.consumer span{position:static}
+.consumer span:last-child:before{left:-4px}
+.other-routes{margin-top:16px;border-top:1px solid #395c4e;font-size:.95rem}
+.other-routes summary{padding-top:16px;cursor:pointer;font-weight:600;width:fit-content}
+.other-routes summary::marker{color:var(--mint)}
+.network.routes{grid-template-columns:21% 15% 23% 1fr;grid-template-rows:none;gap:14px 0;background:none;margin-bottom:0}
+.routes strong{display:grid;place-items:center;padding:12px 8px;text-align:center;background:#224439;border-radius:9px;overflow-wrap:anywhere}
+.routes p{margin:0;padding:0 0 0 24px;color:var(--soft);font-size:.93rem;align-self:center;line-height:1.45}
+.network-key{border-top:1px solid #395c4e;padding-top:16px;justify-content:flex-start;column-gap:24px}
+.network-key span:before{content:"";display:inline-block;vertical-align:middle;border-top:2px solid var(--mint);margin-right:8px;width:24px}
+.network-key span:nth-child(2):before{border-color:var(--orange)}
+.network-key span:nth-child(3):before{border-color:var(--soft);border-top-style:dashed}
+.network-key a{margin-left:auto;color:#ffab7b;font-weight:650}
+.network-key a:hover{text-decoration:underline}
+@media(max-width:1240px){
+  .across span:first-child{padding-inline:0}
+  .component{gap:8px;padding:18px 10px}.component svg{width:23px}
+  .component strong{font-size:1rem}.component small,.transfer{font-size:.8rem}
+  .vertical{padding-left:15%}.vertical:before{left:12%}.vertical span:before{left:calc(12% - 4px)}
+}
+@media(min-width:981px) and (max-width:1070px){
+  .guide-hero{width:94%}
+}
+@media(max-width:980px){
+  .blueprint{padding:20px}
+  .network .bend{pointer-events:auto}
+  .network{display:flex;flex-direction:column;gap:10px;background:none}
+  .component{padding:14px;gap:14px}.component svg{width:26px}
+  .component strong{font-size:1.05rem}.component small{font-size:.9rem}
+  .network .transfer{display:block;margin:0;padding:0 0 0 14px;text-align:left;border-left:2px solid var(--wire);font-size:.87rem}
+  .network .transfer b{position:static;clip-path:none;white-space:normal;color:var(--wire);font-weight:600}
+  .network .transfer span{display:block;padding:3px 0;margin:0}
+  .network .transfer span:before,.network .transfer span:after,.network .transfer:before,.network .transfer:after{display:none}
+  .network .runtime:before{display:block;position:static;padding:3px 0}
+  .network :is(.media,.consumer){border-left-style:dashed}
+  .network.routes{display:flex;gap:10px}
+  .routes>strong{display:block;text-align:left}
+  .routes p{padding:0 0 10px;align-self:start}
+  .network-key{gap:12px 18px}.network-key a{margin-left:0}
+}
 .guide-divider{border-top:1px solid var(--line)}
 .guide-content{display:grid;grid-template-columns:24% minmax(0,49rem);column-gap:7%;padding-block:58px 100px;align-items:start}
 .chapters{display:flex;flex-direction:column;position:sticky;top:2rem;max-height:calc(100vh - 4rem);overflow:auto}
@@ -62,16 +161,15 @@
   .chapters{position:static;display:grid;grid-template-columns:1fr 1fr;max-height:none;margin-bottom:42px}
   .chapters strong{grid-column:1/-1}
   .guide-hero{gap:4%}.guide-hero h1{font-size:4.7vw}
-  .blueprint{padding:14px}.key{gap:8px;font-size:.68rem}
 }
 @media(max-width:810px){
-  .guide-hero{display:block;padding-block:42px}.guide-hero h1{font-size:clamp(2rem,9.3vw,3.8rem)}
-  .blueprint{margin-top:32px!important}.implementation .build-path{grid-template-columns:repeat(2,1fr)}
+  .guide-hero{display:block;padding-block:42px}.guide-hero p{margin-top:17px}.guide-hero .blueprint{margin-top:28px}.guide-hero h1{font-size:clamp(2rem,9.3vw,3.8rem)}
+  .implementation .build-path{grid-template-columns:repeat(2,1fr)}
   .build-path div:nth-child(3):before{content:none}
 }
 @media(max-width:550px){
   .chapters{grid-template-columns:1fr}.guide-hero p{margin:17px 0 22px}
-  .blueprint,.trace{padding:14px 10px}.blueprint figcaption,.key,.trace figcaption span{font-size:.62rem}
+  .blueprint{padding:16px}.trace{padding:14px 10px}.trace figcaption span{font-size:.62rem}
   .trace figcaption{font-size:1rem}.exchanges span{font-size:.75rem}
   .implementation article pre{padding-inline:12px}.implementation :is(th,td){padding:9px;font-size:.86rem}
   .implementation article{font-size:1rem}.implementation article pre code{font-size:.8rem}
