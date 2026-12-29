@@ -11,7 +11,7 @@ button{color:inherit;font:inherit;cursor:pointer;border:none;background:none;pad
 header{border-bottom:1px solid var(--line);position:relative;z-index:2;background:var(--paper)}
 .bar,.brand,.utility,.bar nav,.bar a,.actions,.actions a,.eyebrow,.term-head,.term-foot,.file,.copy,.term-flow,.foot,.docbar nav{display:flex;align-items:center}
 .bar{min-height:82px;justify-content:space-between;font-size:.94rem;font-weight:580;gap:25px}
-.bar nav{gap:clamp(20px,3vw,48px)}
+.bar nav{gap:clamp(16px,2.1vw,32px)}
 .bar nav a,.utility a{min-height:44px}
 .bar a:hover,.bar a[aria-current=page],.docbar a:hover,.docbar a[aria-current=page],.foot a:hover,.rows a:hover,.profile-grid a:hover h3{color:var(--red)}
 .icon{width:20px;height:20px}
@@ -106,16 +106,21 @@ th{background:#eeeee7}
 td:last-child{min-width:15rem}
 aside{position:sticky;top:2em;align-self:start;border-left:1px solid var(--line);padding-left:22px;margin-top:48px;display:grid;gap:10px;color:var(--muted);font-size:.9rem}
 aside strong{color:var(--ink)}
+@media(max-width:1120px){
+  .bar nav{gap:15px;font-size:.86rem}.github span,.github:before{display:none}.bar{gap:12px}.utility{gap:14px}
+}
 @media(max-width:980px){
-  .bar{gap:12px}.bar nav{gap:17px;font-size:.87rem}.github span,.github:before{display:none}
-  .utility{gap:17px}.map{right:-10%}.landscape{min-height:504px}.intro p{max-width:93%}
+  .map{right:-10%}.landscape{min-height:504px}.intro p{max-width:93%}
   .session-grid{gap:5%}.profile-grid{grid-template-columns:1fr 1fr}.actions a{padding-inline:16px}
   .document{grid-template-columns:minmax(0,1fr)}aside{display:none}
 }
+@media(max-width:940px){
+  .bar{flex-wrap:wrap;gap:0}.bar nav{order:3;width:100%;flex-wrap:wrap;padding-bottom:8px}
+  [data-ready] .bar nav.closed{display:none}[data-ready] .toggle{display:block;font:1.4rem/1 Arial;width:32px;min-height:46px}
+}
 @media(max-width:810px){
   .wrap{width:min(89%,640px)}.bar{min-height:70px;flex-wrap:wrap;gap:0}.brand{font-size:1.35rem}
-  .brand .icon{width:29px;height:29px}.bar nav{order:3;width:100%;flex-wrap:wrap;gap:0 18px;padding-bottom:8px}
-  [data-ready] .bar nav.closed{display:none}[data-ready] .toggle{display:block;font:1.4rem/1 Arial;width:32px;min-height:46px}
+  .brand .icon{width:29px;height:29px}.bar nav{gap:0 18px}
   .landscape{display:block;padding:53px 0 0}.map{position:relative;right:auto;width:105%;margin:-8px -2.5% 0}
   .intro h1,html[lang=es] .intro h1{font-size:clamp(2.4rem,10.8vw,4.4rem)}
   html[lang=es] .intro h1{font-size:clamp(2rem,10vw,4rem)}

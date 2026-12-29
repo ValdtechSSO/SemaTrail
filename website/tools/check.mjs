@@ -12,7 +12,10 @@ const get = async (path, status = 200) => {
 
 const sitemap = await (await get("/sitemap.xml")).text();
 const paths = new Set([...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m => new URL(m[1]).pathname));
-assert.equal(paths.size, 34);
+assert.equal(paths.size, 36);
+const sample = await get("/implementations/GuideHost.cs");
+assert.match(sample.headers.get("content-disposition"),/attachment; filename=GuideHost.cs/);
+assert.equal(await sample.text(), source("website/Guides/GuideHost.cs"));
 const pages = new Map(), schemas = new Set();
 for (const path of paths) {
   const response = await get(path);
@@ -38,6 +41,16 @@ for (const prefix of ["/", "/es/"]) {
   assert.ok(pages.get(prefix + "packages").includes("npm run pack:local"));
   assert.ok(pages.get(prefix + "websocket").includes("sematrail.consumer.v1"));
   assert.ok(pages.get(prefix + "schemas").includes("surface.schema.json"));
+  const guide = pages.get(prefix + "implementations");
+  assert.ok(pages.get(prefix).includes('href="' + prefix + 'implementations"'));
+  for (const token of ["GuideHost.cs", "SemaTrail.Contracts", "@sematrail/core", "FunctionalMap", "RunSurfaceAsync",
+    "sessionStart","commandResult","sematrail.consumer.v1","IA_NARRATION","IA_DICTATION",
+    'class="blueprint"', 'class="build-path"', 'class="trace"', 'src="/implementations/guide.mjs"']) {
+    assert.ok(guide.includes(token), prefix + "implementations " + token);
+  }
+  assert.equal(guide.match(/<h2 id=/g)?.length, 9);
+  assert.doesNotMatch(guide, /:::(trace|pipeline|sample)/);
+  assert.ok(!pages.get(prefix).includes("/implementations/guide.mjs"));
   const page = pages.get(prefix + "flow");
   assert.ok(pages.get(prefix).includes('href="' + prefix + 'flow"'));
   assert.ok(page.includes('src="/flow/flow.mjs"'));
@@ -48,6 +61,7 @@ for (const [path,html] of pages) {
   for (const [,href] of html.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)) {
     const target = new URL(href, new URL(path, root));
     if (target.origin !== root.origin) continue;
+    if (target.pathname === "/implementations/GuideHost.cs") continue;
     if (target.pathname.endsWith(".schema.json")) {
       schemas.add(target.pathname);
       continue;
@@ -66,7 +80,7 @@ for (const schema of schemas) {
     assert.equal(await (await get(archived)).text(), source("website/Reference" + archived), archived);
   }
 }
-for (const asset of ["/site.css","/play.svg","/flow/flow.css","/flow/flow.mjs","/flow/messages.mjs","/app.mjs","/browser/SemaTrail.Web.mjs","/browser/SemaTrail.Web.wasm","/robots.txt","/healthz"]) {
+for (const asset of ["/site.css","/implementations/guide.css","/implementations/guide.mjs","/play.svg","/flow/flow.css","/flow/flow.mjs","/flow/messages.mjs","/app.mjs","/browser/SemaTrail.Web.mjs","/browser/SemaTrail.Web.wasm","/robots.txt","/healthz"]) {
   const response = await get(asset);
   assert.ok((await response.arrayBuffer()).byteLength > 0);
 }

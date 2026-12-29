@@ -1,0 +1,332 @@
+## Elige la arquitectura
+
+Empieza con una tarea pequeña. En Contactos, la persona pregunta «¿Cómo creo un contacto?». La guía debe encontrar el botón correcto, esperar a que la persona lo pulse y reconocer que se abrió el editor. **Ese es el primer resultado verificable.** Guardar el contacto pertenece a otro paso y exige los permisos del producto.
+
+| Componente | Responsabilidad en la aplicación |
+| --- | --- |
+| Interfaz · `surface` | Identifica la pantalla y los controles visibles. Muestra la indicación y comunica lo ocurrido. |
+| Host · `controller` | Autentica la sesión, comprueba los permisos, selecciona el catálogo y envía órdenes autorizadas. Puede vivir en el servidor del producto o en un servicio de ayuda. |
+| Mapa y guía | Vinculan la versión de la aplicación con tareas, controles, condiciones y textos por idioma. |
+| Planificador | Elige el siguiente paso según el estado observado. La solución base incluye `ProcedureAgent` y un intérprete léxico. Puedes empezar sin un modelo de IA. |
+| Consumidor externo | Un agente autorizado consulta una proyección limitada del catálogo y propone acciones al host. Es opcional. |
+
+**Si quieres ayuda dentro de tu aplicación**, conecta la interfaz al controlador. El widget y el asistente integrado comparten una conexión de aplicación. **Si necesitas que un tercero guíe al usuario**, añade el canal de consumidor después de probar el recorrido integrado.
+
+SemaTrail 0.7.0 es el borrador del protocolo. Sus paquetes públicos de desarrollo incluyen contratos y herramientas. Nuestra implementación de referencia añade el SDK Interactive Assistance, NetWasm.UI, DnetNetWasmUI, Functional Map y, si quieres edición central, Studio. Con otro framework puedes implementar la superficie siguiendo el [canal de aplicación](/es/runtime).
+
+## Ejecuta la base
+
+### Prueba pública con Node.js
+
+Con Git y Node.js 24 puedes comprobar el intercambio sin cuentas, micrófono ni claves de IA. Ejecuta en una carpeta vacía.
+
+```sh
+git clone --branch main --depth 1 https://github.com/ValdtechSSO/SemaTrail.git
+cd SemaTrail
+npm ci --ignore-scripts --no-audit --no-fund
+npm run demo
+```
+
+El productor simula el consentimiento y la interacción. Busca `"outcome": "OBSERVED"` y `"stopped": true`. El ejemplo usa «Añadir cliente». La [demo visual de Contactos](/es/flow) muestra el lado de la interfaz.
+
+### Kits de desarrollo
+
+Para generar los paquetes locales instala también Python 3.11 o posterior, un SDK compatible con .NET 10 y el runtime .NET 10. Desde la raíz de `SemaTrail`, en Bash o Zsh, ejecuta lo siguiente.
+
+```sh
+dotnet restore bindings/dotnet/SemaTrail.Contracts
+npm run pack:local
+(cd artifacts/sui-18 && shasum -a 256 -c SHA256SUMS)
+```
+
+- **.NET**. `SemaTrail.Contracts` contiene los tipos y el códec `SemaTrailJson`. Usa `SemaTrail.Contracts.Runtime` para la interfaz y el controlador. El siguiente comando sirve para un proyecto nuevo de prueba.
+- **TypeScript y Node.js**. `@sematrail/core` ofrece `encode`, `decode`, el cliente `runGuide` y el validador de transcripciones. En el apartado del agente externo instalarás el archivo local.
+
+```sh
+dotnet new console -f net10.0 -o artifacts/demo-dotnet --no-restore
+dotnet add artifacts/demo-dotnet package SemaTrail.Contracts \
+  --version 0.7.0-preview.1 --source "$PWD/artifacts/sui-18"
+```
+
+Reemplaza `artifacts/demo-dotnet/Program.cs` por este ejemplo y ejecuta `dotnet run --project artifacts/demo-dotnet --no-restore`. Verás el primer mensaje de una pestaña. La dirección del emisor la determina la conexión autenticada.
+
+```csharp
+using SemaTrail.Contracts;
+using SemaTrail.Contracts.Runtime;
+
+var start = new SessionStart {
+    SessionId = "demo", AppId = "contacts", AppVersion = "1",
+    Locale = "es-ES", RequestedMode = AssistanceMode.Guided,
+    Sequences = true, StateAfterWait = true
+};
+var json = SemaTrailJson.Write(start, Sender.Surface);
+_ = SemaTrailJson.Read(json, Sender.Surface);
+Console.WriteLine(json);
+```
+
+### Solución base con NetWasm
+
+Para reproducir el recorrido completo necesitas acceso a los proyectos `DnetInteractiveAssistance` y `DnetNetWasmUI`, en carpetas hermanas de `SemaTrail`. Usa las revisiones compatibles del SDK y de Dnet con el soporte de asistencia. Esta ruta requiere además el SDK .NET 11.0.1xx, el compilador nativo para las pruebas AOT, las dependencias de NetWasm y Chromium de Playwright.
+
+```sh
+# SemaTrail
+bindings/dotnet/verify.sh
+cd ../DnetInteractiveAssistance
+export SEMATRAIL_ROOT="$PWD/../SemaTrail"
+tools/prepare-sematrail.sh
+tools/pack-dnet.sh ../DnetNetWasmUI
+tools/pack-sdk.sh
+cat artifacts/sdk-version
+tests/run-guide.sh
+```
+
+`verify.sh` produce los contratos en `artifacts/feed`. El SDK importa esa versión exacta y deja sus paquetes en `artifacts/local-nuget`. Añade ese origen en el `NuGet.config` de tu solución y fija la versión de `artifacts/sdk-version` para todos los paquetes de asistencia. La prueba recorre `samples/guided` en dos idiomas. Conserva una ejecución correcta antes de sustituir la aplicación de ejemplo.
+
+## Conecta tu interfaz
+
+Elige una de estas dos formas de montar la ayuda. Mantén un solo panel por pestaña.
+
+### Widget separado
+
+El cliente carga el panel bajo demanda y el servidor de ayuda distribuye la guía. Dentro de un `ItemGroup` del proyecto NetWasm.UI marca las plantillas para que el localizador sepa qué vista está viendo.
+
+```xml
+<AdditionalFiles Update="**\*.nwui"
+  NwUiElementAttributes="data-ia-view=&quot;%(Filename)&quot;" />
+```
+
+Para la prueba local, arranca el host del siguiente apartado. Después de iniciar tu aplicación, con `<html lang="es-ES">`, carga el módulo desde el origen fijo de desarrollo.
+
+```js
+import("http://127.0.0.1:5310/help.mjs")
+  .catch(() => console.warn("Ayuda no disponible"));
+```
+
+El módulo lee `help.json` y los estilos. Al abrir la ayuda carga el motor WebAssembly. El archivo `controls.json` conecta los controles con el mapa. Puedes cambiar el color y la posición en `theme.css`. En producción usa la ruta HTTPS de tu propia sesión autenticada.
+
+### Componentes integrados
+
+Si ya registras controles en Dnet, añade `Dnet.NetWasm.Assistance` e `InteractiveAssistance.Browser.NetWasm` al cliente. En el arranque de `samples/minimal/Program.cs` encontrarás el montaje completo. Adapta este fragmento a tu colección de servicios y a tu dirección WSS autenticada.
+
+```csharp
+using Dnet.NetWasm.Assistance;
+using InteractiveAssistance.Browser.NetWasm;
+
+services.AddDnetAssistance(options => {
+    options.AppId = "contacts";
+    options.AppVersion = "1";
+    options.Locale = "es-ES";
+    options.Connect = async ct =>
+        await BrowserWebSocketChannel.ConnectAsync(
+            new Uri("wss://app.example/assistance"), ct);
+});
+```
+
+Monta `DnetAssistanceOutlet` junto a `DnetOverlay` y enlaza `_content/Dnet.NetWasm.Assistance/assets/assistance.css`. Declara el ámbito con `DnetAssistance.ProvideScope("contacts")`. En el botón usa `Assistance = new() { Id = "new", Label = () => "Nuevo contacto" }`. Cuando se monte el editor, cambia el ámbito a `editor`. Conserva los identificadores al traducir la pantalla y evita enviar valores de campos o identificadores de clientes.
+
+## Construye el mapa
+
+:::pipeline
+
+Desde `DnetInteractiveAssistance` puedes repetir el proceso con el ejemplo de procesos. Ejecuta los bloques en la misma terminal. `analyze` genera el mapa de la compilación, `surface` extrae las acciones y `guide` valida los pasos y genera los localizadores.
+
+```sh
+dotnet build functional-map/src/FunctionalMap.Cli
+fm() { dotnet functional-map/src/FunctionalMap.Cli/bin/Debug/net11.0/functionalmap.dll "$@"; }
+app=samples/guided
+out=artifacts/guide-lab
+mkdir -p "$out/product"
+rev=$(git rev-parse --short HEAD)
+fm analyze --project "$app/Guided.csproj" --repo . --app guided \
+  --version 1 --revision "$rev" --out "$out/map.json"
+fm surface --project "$app/Guided.csproj" --repo . --app guided \
+  --revision "$rev" --texts "$app/Texts.resx" --out "$out/surface.json"
+fm guide --surface "$out/surface.json" --guide "$app/guia.json" \
+  --targets "$out/product/controls.json" --map "$out/map.json" \
+  --out "$out/product/map.json"
+```
+
+En la ejecución de referencia el analizador encontró 14 acciones. La guía explicó 12 y justificó las dos omisiones. Revisa cualquier punto pendiente antes de publicar tu propia guía.
+
+Abre `samples/guided/guia.json`. Este fragmento de `steps` indica por qué el botón puede faltar. Cuando adaptes la tarea a Contactos, copia las claves de acción **de tu propia superficie**. El identificador de una acción extraída puede diferir del identificador de un control registrado a mano.
+
+```json
+{
+  "action": "Board/OpenEditor",
+  "canIntroduce": true,
+  "explain": "Pulsa «Nuevo proceso».",
+  "when": "Aparece en la pestaña «Plantillas»."
+}
+```
+
+Sustituye el proyecto, `--repo`, `--app`, `--version`, los recursos y la revisión por los del producto. Añade `--server ruta/Api.csproj` a `surface` para rastrear las operaciones del servidor. En la guía define `appId`, `locale`, `views` y `tasks`. Cada tarea tiene un identificador, título, alias, objetivo, pasos y resultado. Describe los controles deshabilitados con `disabled` y solo marca `optional` cuando sea posible continuar sin realizar el paso.
+
+### Prueba el widget en local
+
+Compila e inicia el host de desarrollo desde la raíz del SDK. El puerto de tu aplicación debe coincidir con `--Origin`. Este host usa una identidad local de prueba.
+
+```sh
+tools/build-widget.sh
+dotnet build tools/local-host -c Release
+dotnet tools/local-host/bin/Release/net10.0/LocalHost.dll \
+  --Map "$out/product/map.json" --Product "$out/product" \
+  --Widget artifacts/widget --Origin http://localhost:4899 \
+  --urls http://127.0.0.1:5310
+```
+
+En una segunda terminal desde la raíz del SDK sirve la aplicación de ejemplo.
+
+```sh
+dotnet publish samples/guided -c Release
+python3 -m http.server 4899 --bind 127.0.0.1 \
+  --directory samples/guided/bin/Release/net10.0-netwasm/publish
+```
+
+Abre `http://localhost:4899`, pulsa «Ayuda» y pregunta «¿Cómo creo un proceso?». Sigue la indicación «Abre “Procesos” en el menú». Comprueba que se ilumina «Plantillas» antes de «Nuevo proceso». Si cambias de puerto, actualiza tanto el origen permitido como la URL del módulo.
+
+## Implementa el host
+
+Usa `InteractiveAssistance.Host` e `InteractiveAssistance.Agent`. Añade `InteractiveAssistance.FunctionalMap.Postgres` si consumes un mapa central. La aplicación conserva su propia API de negocio. Estas rutas ilustran el adaptador de la solución base y puedes cambiarlas en tu despliegue.
+
+1. **Crea la sesión.** Tras iniciar sesión en el producto, envía `POST /session` por HTTPS. Resuelve usuario, organización, permisos y caducidad en el servidor. Para esta pestaña selecciona la edición compatible con la aplicación, la compilación, el idioma y la huella de los controles.
+2. **Vincula la pestaña.** Devuelve un identificador opaco y una cookie segura de sesión. El cliente carga `/s/{id}/help.mjs` del servicio verificado. Comprueba el origen y la cookie antes de aceptar `/s/{id}/assistance` por WSS. Mantén las credenciales fuera de URL y registros.
+3. **Abre una conversación.** Reconstruye `AuthorizedSession` a partir de los permisos actuales, crea una superficie por conexión y vincula su cancelación al cierre y a la revocación.
+
+### Adaptador de ASP.NET Core
+
+Añade este archivo a un proyecto web .NET 10 con `InteractiveAssistance.Host`, `InteractiveAssistance.Agent` e `InteractiveAssistance.FunctionalMap.Contracts` de la misma compilación local. Lee una guía de texto revisada desde disco. Mantén `map.json` y `controls.json` juntos fuera del directorio público.
+
+:::sample
+
+Crea el host una vez por organización y edición. Obtén la huella esperada del manifiesto de despliegue de confianza. Para la muestra usa la aplicación `guided`, versión `1`, idioma `es-ES` y el SHA-256 de `artifacts/guide-lab/product/controls.json`. Este fragmento muestra el montaje equivalente para Contactos.
+
+```csharp
+using InteractiveAssistance.Host;
+
+var guide = new GuideHost(
+    new GuideDeployment(tenantId, "contacts", "1", "es-ES", controlsSha256),
+    "https://app.example", guideFolder);
+
+app.UseWebSockets();
+app.MapGet("/assistance", async (HttpContext http) => {
+    var grant = await access.ForTabAsync(http);
+    if (grant is null) {
+        http.Response.StatusCode = 403;
+        return;
+    }
+    var user = new AuthorizedSession(
+        grant.UserId, grant.TenantId, grant.Rights);
+    await guide.ConnectAsync(http, user, grant.Revoked);
+}).RequireAuthorization();
+```
+
+`access.ForTabAsync` representa código de tu producto. Configura la autenticación y autorización de ASP.NET Core. Comprueba la cookie, el vínculo con la pestaña y la pertenencia actual a la organización con tu API. Devuelve un conjunto de permisos y una señal de cancelación vinculada a la caducidad, la salida del usuario y la revocación de permisos. El ejemplo usa la negociación WebSocket de HTTP/1.1. Configura el proxy para reenviarla.
+
+El archivo implementa el canal de aplicación. Para el widget separado sirve también sus recursos, `help.json`, `theme.css` y el `controls.json` correspondiente en la ruta de la pestaña. Consulta las rutas estáticas de `tools/local-host/Program.cs`. Sustituye la identidad local de prueba por tu propio manejador autenticado.
+
+> Prueba «Detener → volver a preguntar». Al terminar una conversación revoca sus permisos de medios y libera la superficie anterior. Para la siguiente pregunta verifica el acceso y abre una superficie nueva. Al cerrar sesión o cambiar de organización invalida la pestaña completa.
+
+## Inspecciona la sesión
+
+Alterna la captura inicial y selecciona una flecha para leer el mensaje que viaja por el canal. El ejemplo usa datos ficticios de la [demo de Contactos](/es/flow).
+
+:::trace
+
+- `sessionStart` ofrece las capacidades. `sessionReady` fija el modo y los comandos disponibles. Si falta el catálogo, ofrece ayuda manual.
+- Con `stateOnQuestion` puedes adjuntar el estado actual a la pregunta. Si falta o está incompleto, solicita `getUiState`. Con `executeSequence` autorizado puedes agrupar movimiento, resaltado, explicación y espera. Conserva las órdenes individuales como alternativa.
+- `commandAcknowledged` confirma recepción. Correlaciona `commandResult` por `commandId` y `sequence`. Con `stateAfterWait` comprueba que la revisión observada contiene el ámbito `editor`. Si la evidencia no basta, actualiza el estado antes de avanzar.
+
+## Publica desde Studio
+
+Puedes distribuir archivos versionados con el host o usar `DnetInteractiveAssistance.Studio` para revisar y publicar una edición compartida. En el segundo caso, conserva los datos de negocio en el producto y concede al host acceso de lectura al catálogo publicado.
+
+1. Configura `ConnectionStrings:Studio` y `FunctionalMapTenant` en el servidor de Studio. Compila con `tools/build.sh` y arranca con `tools/studio.sh` desde ese proyecto. Mantén la configuración privada fuera del repositorio.
+2. Registra el mapa y las fuentes de la misma revisión. Configura `FunctionalMapBindings__0` con la ruta del `binding.json` del producto. El contrato fija aplicación, versión, idioma, revisión, huellas y permisos de las funciones. Reinicia Studio tras cambiar el contrato.
+3. Importa el mapa, revisa las diferencias y edita los textos y la secuencia. Crea un candidato, comprueba el mapa con los controles instalados y publica cuando la verificación termine. Conserva la edición anterior para revertir.
+4. En el adaptador de referencia usa `Map:Mode=Published` y `ConnectionStrings:FunctionalMap`. Selecciona la edición al iniciar cada sesión. Fija su mapa y su edición de audio por separado. Los audios pueden cambiar aunque el mapa conserve su identificador.
+
+### Registra el producto
+
+Para el mapa compartido de un idioma usa una base con las migraciones de Functional Map aplicadas. Desde `src/Studio.Server` en desarrollo, inspecciona el mapa técnico, la superficie del cliente, la superficie enriquecida con la API y la guía. Sustituye las rutas por las de tus archivos. El segundo comando escribe el borrador en la base configurada.
+
+```sh
+export DOTNET_ENVIRONMENT=Development
+studio=bin/Release/net11.0/Studio.Server.dll
+dotnet "$studio" --inspect-draft map.json client.json client-api.json guia.json
+dotnet "$studio" --register-draft map.json client.json client-api.json guia.json
+```
+
+En Studio abre el borrador desde el catálogo central. Resuelve los problemas de **Validar**. En **Entrega** comprueba que aparece **Mapa compartido**, pulsa **Comprobar mapa** y después **Activar**. Abre otra pestaña para verificar la publicación. El adaptador compartido activa un idioma por aplicación y versión. Para entregas bilingües utiliza la exportación o el adaptador HTTP.
+
+### Narración y dictado opcionales
+
+Compila el widget con `IA_NARRATION=true` o `IA_DICTATION=true` antes de `tools/build-widget.sh`. Usa ambos indicadores para incluir las dos funciones. Publica cada combinación en su propio directorio.
+
+- **Narración.** Añade `InteractiveAssistance.Narration.AspNetCore` y un lector de clips. Aprueba cada uso por texto, idioma, voz y paso. En Studio elige los audios aprobados y deja el resto en texto. Revisa la toma si cambia la frase. La voz empieza apagada y no se descarga ningún clip hasta que la persona la activa.
+- **Dictado.** Añade `InteractiveAssistance.Transcription.AspNetCore` y conecta el servicio de transcripción autorizado por el producto. Pide permiso al pulsar «Dictar», envía el audio al terminar y deja editar o cancelar el borrador antes de enviar la pregunta.
+
+Antes de importar `help.mjs` registra solo las funciones disponibles. Este ejemplo supone que el producto no graba por su cuenta. El adaptador privado `session` debe solicitar una prueba nueva a `NarrationEndpoint.IssueProof` o `DictationEndpoint.IssueProof` para la superficie activa. Vincula cada prueba de dictado a su intento e idioma.
+
+```js
+const app = { appId: "contacts", appVersion: "1" };
+globalThis[Symbol.for("interactiveassistance.narration")] = {
+  ...app, endpoint: "/assistance/voice",
+  proof: signal => session.voiceProof(signal)
+};
+globalThis[Symbol.for("interactiveassistance.dictation")] = {
+  ...app, endpoint: "/assistance/dictation", applicationRecords: false,
+  proof: (id, locale, signal) => session.dictationProof(id, locale, signal)
+};
+```
+
+Si la aplicación también graba, usa `applicationRecords: true` y comparte el coordinador del micrófono. Los canales de medios requieren autorizaciones propias. Si falta un clip, mantén la instrucción visible. El audio y las credenciales del proveedor quedan fuera de los mensajes SemaTrail.
+
+## Conecta un agente externo
+
+Solo si tu producto ofrece acceso a terceros, configura `SemaTrailOptions` en el host, limita las funciones y proporciona una interfaz de consentimiento para una pestaña. Comprueba la identidad del agente y del usuario, y ofrece únicamente `sematrail.consumer.v1` en ese canal. El consumidor recibe una proyección autorizada, nunca los valores de los campos.
+
+Desde `SemaTrail`, con los paquetes locales generados, prueba el SDK de Node.js contra el productor simulado.
+
+```sh
+mkdir -p artifacts/demo-node
+cd artifacts/demo-node
+npm init -y
+npm install --ignore-scripts --no-audit --no-fund \
+  ../sui-18/sematrail-core-0.7.0-preview.1.tgz
+cd ../..
+cp bindings/typescript/consumer.ts artifacts/demo-node/consumer.mts
+node conformance/cross.mjs node artifacts/demo-node/consumer.mts
+```
+
+El archivo usa `runGuide` de `@sematrail/core`. Para conectarlo a tu propio host configura un destino WSS de confianza. El texto y el idioma deben coincidir con una tarea disponible.
+
+```ts
+import { runGuide } from "@sematrail/core";
+
+const result = await runGuide({
+  endpoint: "wss://app.example/agent",
+  locale: "es-ES",
+  query: "Crear contacto"
+});
+console.log(result.outcome, result.stopped);
+```
+
+Sustituye el destino de ejemplo y configura la autenticación del consumidor en tu servidor. Comprueba la negociación de versión, la concesión, el catálogo y el consentimiento antes de aceptar propuestas. Después de desconectar, exige una nueva negociación y consentimiento. Consulta el [transporte WebSocket](/es/websocket) y la [integración de terceros](/es/integration).
+
+## Verifica y despliega
+
+| Prueba | Resultado esperado |
+| --- | --- |
+| Pregunta desde Contactos | Se señala el botón correcto. Al pulsarlo aparece el editor y la guía continúa sin guardar datos. |
+| Usuario sin permiso o segunda pestaña | La operación restringida queda fuera del recorrido. La segunda pestaña no recibe indicaciones. |
+| Edición o control incorrectos | Se rechaza la edición incompatible. Revisa compilación, idioma, revisión y huella de `controls.json`. |
+| Estado obsoleto o respuesta perdida | Se obtiene evidencia nueva. Si una orden pudo ejecutarse, consulta su resultado antes de repetirla. |
+| Pausa, detención y desconexión | Se retiran los efectos al terminar. La siguiente pregunta abre una conversación autorizada nueva. |
+| Voz desactivada o dictado cancelado | No hay solicitudes de clips ni preguntas enviadas sin confirmación. |
+| Servicio de ayuda caído | La aplicación sigue funcionando. Los formularios y acciones de negocio permanecen disponibles. |
+
+Ejecuta `npm test` y `npm run cross` desde SemaTrail. Añade una prueba en navegador con permisos reales de prueba, sin datos de clientes. Registra por separado rechazos de sesión, fallos de mapa y fallos de medios, sin guardar preguntas, audios ni identificadores privados.
+
+Publica juntos los contratos compatibles, el cliente, el host y los controles. Configura el proxy para WSS y afinidad por sesión si el estado vive en memoria. Prueba primero con una organización piloto. Si falla, desactiva la carga del widget o restaura el conjunto compatible anterior. Revoca las sesiones afectadas antes de reabrirlas.
+
+Consulta [paquetes locales](/es/packages), [seguridad](/es/security), [conformidad](/es/conformance) y [despliegue](/es/deployment) para ampliar las comprobaciones.

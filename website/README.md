@@ -21,11 +21,15 @@ Open [the English site](http://127.0.0.1:8080/) or [the Spanish site](http://127
 node tools/check.mjs http://127.0.0.1:8080
 ```
 
-This checks all 34 pages without running client JavaScript, including local anchors, seven current schemas and six archived schemas, static assets and missing routes. To verify hydration in a browser, open the mobile menu and step through the four messages on the home page. The example uses a local transcript and sends no application commands.
+This checks all 36 pages without running client JavaScript, including local anchors, seven current schemas and six archived schemas, static assets and missing routes. To verify hydration in a browser, open the mobile menu and step through the four messages on the home page. The example uses a local transcript and sends no application commands.
+
+## Implementations
+
+The main menu opens `/implementations` or `/es/implementations`. Edit the two guides in `Guides/` together. The server renders the architecture and chapter index. The message inspector reuses the demo exchange validated by `tools/check-flow.mjs`. Its sample data stays in the browser. The downloadable ASP.NET Core adapter and the inline code view both use `Guides/GuideHost.cs`.
 
 ## Interactive demo
 
-The home pages link to `/flow` and `/es/flow`. The demo simulates a guided session with fictional contacts using the same 0.7.0 draft as the specification and schemas. Only the demo loads the files in `www/flow/`.
+The home pages link to `/flow` and `/es/flow`. The demo simulates a guided session with fictional contacts using the same 0.7.0 draft as the specification and schemas. The demo and the implementation guide share `www/flow/messages.mjs`.
 
 With a local 0.7.0 protocol checkout and its conformance dependencies installed, run `node tools/check-flow.mjs ..` to validate both message sequences in both languages.
 

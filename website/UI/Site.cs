@@ -22,6 +22,7 @@ public sealed class Site(string page, string locale) : Component
                 Nav(Id("navigation"), Class(() => menu.Value ? "opened" : "closed"),
                     Attr("aria-label",T("Main","Principal")),
                     NavItem("docs",T("Docs","Guías")),
+                    NavItem("implementations",T("Implementations","Implementaciones")),
                     NavItem("spec",T("Specification","Especificación")),
                     NavItem("examples",T("Examples","Ejemplos")),
                     NavItem("community",T("Community","Comunidad"))),
@@ -34,7 +35,7 @@ public sealed class Site(string page, string locale) : Component
                         Attr("aria-label", T("Navigation","Navegación")),
                         Attr("aria-expanded",() => menu.Value ? "true" : "false"),
                         OnClick(() => {menu.Value = !menu.Value;}),Text(() => menu.Value ? "×" : "☰"))))),
-            page == "" ? Home() : page == "examples" ? Examples() : page == "flow" ? Div() : PageHeading());
+            page == "" ? Home() : page == "examples" ? Examples() : page is "flow" or "implementations" ? Div() : PageHeading());
 
     Element NavItem(string route, string label) =>
         A(Href(Url(route)), Attr("aria-current",page == route ? "page" : "false"), label);

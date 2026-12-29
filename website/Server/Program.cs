@@ -43,9 +43,12 @@ app.MapGet("/.well-known/acme-challenge/{token}", (string token) =>
     return File.Exists(file) ? Results.File(file, "text/plain") : Results.NotFound();
 });
 app.MapGet("/healthz", () => Results.Text("ok"));
+app.MapGet("/implementations/GuideHost.cs", () => Results.File(
+    Path.GetFullPath("Guides/GuideHost.cs"), "text/plain", "GuideHost.cs"));
 var articles = new Dictionary<string, (string En,string Es,string? Doc)>
 {
     [""]=("AI guidance. Human control.","Guía con IA. Control humano.",null),
+    ["implementations"]=("Implementations","Implementaciones","Implementations"),
     ["flow"]=("SemaTrail in motion","SemaTrail en acción",null),
     ["examples"]=("Message examples","Ejemplos de mensajes",null),
     ["docs"]=("Quickstart","Inicio rápido","Start"),
@@ -69,7 +72,7 @@ const string origin = "https://sematrail.com";
 const string repo = "https://github.com/ValdtechSSO/SemaTrail";
 string RenderArticle(string doc,string lang)
 {
-    bool localized=doc is "Start" or "Schemas" or "Community" or "Security" or "Conformance";
+    bool localized=doc is "Implementations" or "Start" or "Schemas" or "Community" or "Security" or "Conformance";
     string prefix=lang=="es"?"/es/":"/";
     var source=localized ? $"Guides/{doc}.{lang}.md" : $"Reference/{doc}.md";
     if (doc=="LOCAL_PACKAGES")
@@ -100,6 +103,7 @@ string RenderArticle(string doc,string lang)
         };
         return "href=\""+target+(parts.Length>1?"#"+parts[1]:"")+"\"";
     });
+    if (doc=="Implementations") return Implementations.Render(lang=="es",body);
     var toc=Regex.Matches(body,"<h2 id=\"([^\"]+)\">(.+?)</h2>").Select(m=>$"<a href=\"#{m.Groups[1].Value}\">{m.Groups[2].Value}</a>").ToArray();
     var onPage=lang=="es"?"En esta página":"On this page";
     var aside=toc.Length>0?$"""<aside><strong>{onPage}</strong>{string.Concat(toc)}</aside>""":"";
@@ -119,6 +123,12 @@ foreach(var (key,meta) in articles)
         ? "Prueba una guía interactiva para crear un contacto y explora los mensajes del borrador SemaTrail 0.7.0."
         : "Try an interactive guide to adding a contact and inspect the messages in the SemaTrail 0.7.0 draft.";
     var extra=isFlow ? """<link rel="stylesheet" href="/flow/flow.css"><script type="module" src="/flow/flow.mjs"></script>""" : "";
+    if (key=="implementations")
+    {
+        description=es ? "Integra SemaTrail en una aplicación real. Configura los SDK, conecta una pantalla al host y verifica el recorrido con un ejemplo de Contactos."
+            : "Integrate SemaTrail into a real application. Set up the SDKs, connect your UI to a host and verify a Contacts workflow.";
+        extra="""<link rel="stylesheet" href="/implementations/guide.css"><script type="module" src="/implementations/guide.mjs"></script>""";
+    }
     var article=isFlow?Flow.Render(es):meta.Doc==null?"":RenderArticle(meta.Doc,lang);
     var shell=$"""
         <!doctype html>
