@@ -39,7 +39,14 @@ for (const path of paths) {
   assert.match(response.headers.get("content-security-policy") ?? "", /frame-ancestors 'none'/, path);
   assert.ok(html.includes('© Valdtech · SemaTrail 0.7.0'), path);
   assert.doesNotMatch(html, /0\.3\.0|\/(?:tree|blob)\/0\.7\.0\//, path);
-  checkSdk(html.split("<footer>")[1] ?? "", path + " footer");
+  const footer = html.split("<footer>")[1]?.split("</footer>")[0] ?? "";
+  checkSdk(footer, path + " footer");
+  for (const [repo, label] of [
+    ["matengo/NetWasm.UI", lang === "es" ? "Framework NetWasm.UI" : "NetWasm.UI framework"],
+    ["zion-sati/NetWasm", lang === "es" ? "Compilador NetWasm" : "NetWasm compiler"]
+  ]) {
+    assert.ok(footer.includes(`href="https://github.com/${repo}">${label}`), path + " footer " + label);
+  }
   pages.set(path,html);
 }
 for (const prefix of ["/", "/es/"]) {
