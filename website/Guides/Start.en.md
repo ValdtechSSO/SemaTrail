@@ -48,4 +48,6 @@ On the [application channel](/runtime), the UI and controller agree on session c
 2. When the UI offers `sequences` and the controller accepts `executeSequence` in guided mode, one command groups `moveCursor`, `highlight`, `explain` and `waitForUser`. The explanation can appear while the cursor moves. The person decides whether to click.
 3. When both agree on `stateAfterWait`, the UI can include fresh state in the result of a successful wait. The controller checks the observed action, revision and permissions before continuing.
 
-Build the [SDK and .NET contracts](/packages) from source. Packages for this draft are not yet published on npm or NuGet.
+Build the [Node.js SDK and .NET contracts](/packages) from source. Packages for this draft are not yet published on npm or NuGet.
+
+To add guidance to your app, start with the [Interactive Assistance SDK](https://github.com/ValdtechSSO/DnetInteractiveAssistance.SDK) and its [source preview v0.1.0-preview.2](https://github.com/ValdtechSSO/DnetInteractiveAssistance.SDK/releases/tag/v0.1.0-preview.2). The [implementation guide](/implementations) connects the widget, host and task map.

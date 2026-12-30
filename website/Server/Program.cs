@@ -145,6 +145,8 @@ foreach(var (key,meta) in articles)
         <link rel="stylesheet" href="/site.css"><link rel="modulepreload" href="/app.mjs">
         {extra}</head><body data-page="{key}"><div id="app"></div>{article}
         <footer><div class="wrap foot"><span>© Valdtech · SemaTrail 0.7.0 · {(es ? "Borrador" : "Draft")}</span>
+        <div class="sdk-links"><a href="{Site.SdkRepo}">Interactive Assistance SDK</a>
+        <a href="{Site.SdkRelease}" aria-label="{(es ? "Versión del SDK " : "SDK release ")}{Site.SdkTag}">{Site.SdkTag} ↗</a></div>
         <a href="{repo}/blob/main/LICENSING.md">Apache 2.0 / CC BY 4.0</a><a href="{repo}/tree/main/website">NetWasm.UI ↗</a></div></footer>
         <script type="module" src="/app.mjs"></script>
         </body></html>

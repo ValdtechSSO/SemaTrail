@@ -3,6 +3,15 @@ import {readFileSync} from "node:fs";
 
 const source = path => readFileSync(new URL("../../" + path, import.meta.url), "utf8");
 
+const sdk = "https://github.com/ValdtechSSO/DnetInteractiveAssistance.SDK";
+const tag = "v0.1.0-preview.2";
+function checkSdk(html, path) {
+  for (const url of [sdk, sdk + "/releases/tag/" + tag]) {
+    assert.ok(html.includes('href="' + url + '"'), path + " " + url);
+  }
+  assert.ok(html.includes(tag), path);
+}
+
 const root = new URL(process.argv[2] ?? "http://127.0.0.1:8080");
 const get = async (path, status = 200) => {
   const response = await fetch(new URL(path, root), {redirect:"manual", signal:AbortSignal.timeout(15000)});
@@ -28,6 +37,7 @@ for (const path of paths) {
   assert.match(response.headers.get("content-security-policy") ?? "", /frame-ancestors 'none'/, path);
   assert.ok(html.includes('© Valdtech · SemaTrail 0.7.0'), path);
   assert.doesNotMatch(html, /0\.3\.0|\/(?:tree|blob)\/0\.7\.0\//, path);
+  checkSdk(html.split("<footer>")[1] ?? "", path + " footer");
   pages.set(path,html);
 }
 for (const prefix of ["/", "/es/"]) {
@@ -41,7 +51,13 @@ for (const prefix of ["/", "/es/"]) {
   assert.ok(pages.get(prefix + "packages").includes("npm run pack:local"));
   assert.ok(pages.get(prefix + "websocket").includes("sematrail.consumer.v1"));
   assert.ok(pages.get(prefix + "schemas").includes("surface.schema.json"));
+  for (const route of ["", "docs", "implementations"]) {
+    checkSdk(pages.get(prefix + route).split("<footer>")[0], prefix + route);
+  }
   const guide = pages.get(prefix + "implementations");
+  assert.ok(guide.includes("git clone --branch " + tag + " --depth 1 " + sdk + ".git"));
+  assert.ok(guide.includes("tools/bootstrap.sh full"));
+  assert.doesNotMatch(guide, /cd \.\.\/DnetInteractiveAssistance\s/);
   assert.ok(pages.get(prefix).includes('href="' + prefix + 'implementations"'));
   for (const token of ["GuideHost.cs", "SemaTrail.Contracts", "@sematrail/core", "FunctionalMap", "RunSurfaceAsync",
     "sessionStart","commandResult","sematrail.consumer.v1","IA_NARRATION","IA_DICTATION",

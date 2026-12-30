@@ -69,21 +69,26 @@ Console.WriteLine(json);
 
 ### NetWasm reference solution
 
-The full walkthrough requires access to the `DnetInteractiveAssistance` and `DnetNetWasmUI` projects in directories next to `SemaTrail`. Use matching SDK and assistance-enabled Dnet revisions. You also need the .NET 11.0.1xx SDK, a native toolchain for the AOT tests, NetWasm dependencies and Playwright Chromium.
+The [Interactive Assistance SDK](https://github.com/ValdtechSSO/DnetInteractiveAssistance.SDK) is public. This guide uses [source preview v0.1.0-preview.2](https://github.com/ValdtechSSO/DnetInteractiveAssistance.SDK/releases/tag/v0.1.0-preview.2), which includes the source ZIP, manifest and SHA-256 checksums. Build the packages locally. Studio is an optional private editor.
+
+Open a terminal in an empty directory with Git, Bash, the .NET 11.0.1xx SDK and the .NET 10 runtime. The first block fetches the compatible SemaTrail revision and tests the core and protocol.
 
 ```sh
-# SemaTrail
-bindings/dotnet/verify.sh
-cd ../DnetInteractiveAssistance
-export SEMATRAIL_ROOT="$PWD/../SemaTrail"
-tools/prepare-sematrail.sh
-tools/pack-dnet.sh ../DnetNetWasmUI
-tools/pack-sdk.sh
-cat artifacts/sdk-version
-tests/run-guide.sh
+git clone --branch v0.1.0-preview.2 --depth 1 https://github.com/ValdtechSSO/DnetInteractiveAssistance.SDK.git
+cd DnetInteractiveAssistance.SDK
+deps="$(mktemp -d)"
+tools/bootstrap.sh core "$deps"
 ```
 
-`verify.sh` produces the contracts in `artifacts/feed`. The SDK imports that exact version and places its packages in `artifacts/local-nuget`. Add that source to your solution’s `NuGet.config` and pin all assistance packages to the version in `artifacts/sdk-version`. The test exercises `samples/guided` in two languages. Get a passing run before replacing the sample app.
+For the UI, review the [NetWasm and Dnet requirements and licenses](https://github.com/ValdtechSSO/DnetInteractiveAssistance.SDK/blob/v0.1.0-preview.2/README.md#run-the-ui). In the same terminal, fetch the compatible Dnet revision, build the packages and start the sample.
+
+```sh
+tools/bootstrap.sh full "$deps"
+cat artifacts/sdk-version
+tools/run-sample.sh
+```
+
+Open the local sample at `http://127.0.0.1:5199/login/editor`, select **Ayuda** and ask “¿Cómo creo un cliente?”. Stop the server with Ctrl+C. Add `artifacts/local-nuget` to your solution’s `NuGet.config` and pin all assistance packages to the version in `artifacts/sdk-version`. With Playwright Chromium installed, run `tests/run-guide.sh` to check `samples/guided` in both languages.
 
 ## Connect your UI
 
@@ -131,7 +136,7 @@ Mount `DnetAssistanceOutlet` alongside `DnetOverlay` and link `_content/Dnet.Net
 
 :::pipeline
 
-Reproduce the process with the workflow sample from `DnetInteractiveAssistance`. Run these blocks in the same terminal. `analyze` generates the build map, `surface` extracts actions and `guide` validates the steps and generates locators.
+Reproduce the process with the workflow sample from `DnetInteractiveAssistance.SDK`. Run these blocks in the same terminal. `analyze` generates the build map, `surface` extracts actions and `guide` validates the steps and generates locators.
 
 ```sh
 dotnet build functional-map/src/FunctionalMap.Cli
@@ -241,7 +246,7 @@ Toggle the initial snapshot and select an arrow to read its message. The example
 
 ## Publish from Studio
 
-Distribute versioned files with the host or use `DnetInteractiveAssistance.Studio` to review and publish a shared edition. In the latter case keep business data in the product and grant the host read access to the published catalog.
+Distribute versioned files with the host or, if you have access, use `DnetInteractiveAssistance.Studio` to review and publish a shared edition. In the latter case keep business data in the product and grant the host read access to the published catalog.
 
 1. Configure `ConnectionStrings:Studio` and `FunctionalMapTenant` on the Studio server. Build with `tools/build.sh` and start `tools/studio.sh` from that project. Keep private settings out of source control.
 2. Register the map and sources from the same revision. Set `FunctionalMapBindings__0` to the product’s `binding.json` path. This contract pins the application, version, locale, revision, fingerprints and feature permissions. Restart Studio after changing the binding.

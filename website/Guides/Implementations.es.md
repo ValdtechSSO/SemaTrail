@@ -69,21 +69,26 @@ Console.WriteLine(json);
 
 ### Solución base con NetWasm
 
-Para reproducir el recorrido completo necesitas acceso a los proyectos `DnetInteractiveAssistance` y `DnetNetWasmUI`, en carpetas hermanas de `SemaTrail`. Usa las revisiones compatibles del SDK y de Dnet con el soporte de asistencia. Esta ruta requiere además el SDK .NET 11.0.1xx, el compilador nativo para las pruebas AOT, las dependencias de NetWasm y Chromium de Playwright.
+El [SDK de Interactive Assistance](https://github.com/ValdtechSSO/DnetInteractiveAssistance.SDK) es público. Esta guía usa la [versión preliminar v0.1.0-preview.2](https://github.com/ValdtechSSO/DnetInteractiveAssistance.SDK/releases/tag/v0.1.0-preview.2), que incluye el código fuente, un manifiesto y las sumas SHA-256. Los paquetes se compilan en local. Studio es un editor privado opcional.
+
+Abre una terminal en una carpeta vacía con Git, Bash, el SDK de .NET 11.0.1xx y el runtime de .NET 10. El primer bloque descarga la revisión compatible de SemaTrail y prueba el núcleo y el protocolo.
 
 ```sh
-# SemaTrail
-bindings/dotnet/verify.sh
-cd ../DnetInteractiveAssistance
-export SEMATRAIL_ROOT="$PWD/../SemaTrail"
-tools/prepare-sematrail.sh
-tools/pack-dnet.sh ../DnetNetWasmUI
-tools/pack-sdk.sh
-cat artifacts/sdk-version
-tests/run-guide.sh
+git clone --branch v0.1.0-preview.2 --depth 1 https://github.com/ValdtechSSO/DnetInteractiveAssistance.SDK.git
+cd DnetInteractiveAssistance.SDK
+deps="$(mktemp -d)"
+tools/bootstrap.sh core "$deps"
 ```
 
-`verify.sh` produce los contratos en `artifacts/feed`. El SDK importa esa versión exacta y deja sus paquetes en `artifacts/local-nuget`. Añade ese origen en el `NuGet.config` de tu solución y fija la versión de `artifacts/sdk-version` para todos los paquetes de asistencia. La prueba recorre `samples/guided` en dos idiomas. Conserva una ejecución correcta antes de sustituir la aplicación de ejemplo.
+Para incluir la interfaz, revisa los [requisitos y licencias de NetWasm y Dnet](https://github.com/ValdtechSSO/DnetInteractiveAssistance.SDK/blob/v0.1.0-preview.2/README.es.md#ejecutar-la-aplicación). En la misma terminal, descarga la revisión compatible de Dnet, compila los paquetes y abre el ejemplo.
+
+```sh
+tools/bootstrap.sh full "$deps"
+cat artifacts/sdk-version
+tools/run-sample.sh
+```
+
+Abre el ejemplo local en `http://127.0.0.1:5199/login/editor`, pulsa **Ayuda** y pregunta «¿Cómo creo un cliente?». Detén el servidor con Ctrl+C. Añade `artifacts/local-nuget` al `NuGet.config` de tu solución y fija todos los paquetes de asistencia a la versión que indica `artifacts/sdk-version`. Con Chromium de Playwright instalado, ejecuta `tests/run-guide.sh` para probar `samples/guided` en ambos idiomas.
 
 ## Conecta tu interfaz
 
@@ -131,7 +136,7 @@ Monta `DnetAssistanceOutlet` junto a `DnetOverlay` y enlaza `_content/Dnet.NetWa
 
 :::pipeline
 
-Desde `DnetInteractiveAssistance` puedes repetir el proceso con el ejemplo de procesos. Ejecuta los bloques en la misma terminal. `analyze` genera el mapa de la compilación, `surface` extrae las acciones y `guide` valida los pasos y genera los localizadores.
+Desde `DnetInteractiveAssistance.SDK` puedes repetir el proceso con el ejemplo de procesos. Ejecuta los bloques en la misma terminal. `analyze` genera el mapa de la compilación, `surface` extrae las acciones y `guide` valida los pasos y genera los localizadores.
 
 ```sh
 dotnet build functional-map/src/FunctionalMap.Cli
@@ -241,7 +246,7 @@ Alterna la captura inicial y selecciona una flecha para leer el mensaje que viaj
 
 ## Publica desde Studio
 
-Puedes distribuir archivos versionados con el host o usar `DnetInteractiveAssistance.Studio` para revisar y publicar una edición compartida. En el segundo caso, conserva los datos de negocio en el producto y concede al host acceso de lectura al catálogo publicado.
+Puedes distribuir archivos versionados con el host o, si tienes acceso, usar `DnetInteractiveAssistance.Studio` para revisar y publicar una edición compartida. En el segundo caso, conserva los datos de negocio en el producto y concede al host acceso de lectura al catálogo publicado.
 
 1. Configura `ConnectionStrings:Studio` y `FunctionalMapTenant` en el servidor de Studio. Compila con `tools/build.sh` y arranca con `tools/studio.sh` desde ese proyecto. Mantén la configuración privada fuera del repositorio.
 2. Registra el mapa y las fuentes de la misma revisión. Configura `FunctionalMapBindings__0` con la ruta del `binding.json` del producto. El contrato fija aplicación, versión, idioma, revisión, huellas y permisos de las funciones. Reinicia Studio tras cambiar el contrato.

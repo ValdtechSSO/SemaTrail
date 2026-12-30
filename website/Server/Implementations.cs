@@ -52,6 +52,10 @@ internal static class Implementations
                     <a class="primary" href="#{chapters[0].Groups[1].Value}">{T("Start building","Empezar")} <span>↓</span></a>
                     <a class="secondary" href="{prefix}flow"><img src="/play.svg" class="icon" alt="">{T("See the demo","Ver la demo")}</a>
                   </div>
+                  <div class="sdk-links">
+                    <a href="{Site.SdkRepo}"><img src="/github.svg" class="icon" alt="">{T("SDK on GitHub","SDK en GitHub")}</a>
+                    <a href="{Site.SdkRelease}" aria-label="{T("SDK release ","Versión del SDK ")}{Site.SdkTag}">{Site.SdkTag} ↗</a>
+                  </div>
                 </div>
                 {Architecture(es)}
               </section>

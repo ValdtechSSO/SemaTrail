@@ -7,6 +7,9 @@ namespace SemaTrail.Web;
 public sealed class Site(string page, string locale) : Component
 {
     const string Repo = "https://github.com/ValdtechSSO/SemaTrail";
+    internal const string SdkRepo = "https://github.com/ValdtechSSO/DnetInteractiveAssistance.SDK";
+    internal const string SdkTag = "v0.1.0-preview.2";
+    internal const string SdkRelease = SdkRepo + "/releases/tag/" + SdkTag;
     readonly Signal<int> selected = new(0);
     readonly Signal<bool> menu = new(false);
     bool Spanish => locale == "es";
@@ -54,7 +57,10 @@ public sealed class Site(string page, string locale) : Component
                         A(Class("secondary"),Href(Url("spec")),Icon("book"),T("Read the spec","Especificación"))),
                     A(Class("demo-link"), Href(Url("flow")), Icon("play"),
                         T("Try the interactive demo","Ver demo interactiva"),
-                        Span(T("Step by step","Paso a paso")))),
+                        Span(T("Step by step","Paso a paso"))),
+                    Div(Class("sdk-links"),
+                        A(Href(SdkRepo), Icon("github"), T("SDK on GitHub","SDK en GitHub")),
+                        A(Href(SdkRelease), Attr("aria-label", T("SDK release ","Versión del SDK ") + SdkTag), SdkTag + " ↗"))),
                 Div(Class("map"),Attr("aria-hidden","true"),
                     Img(Class("terrain"),Src("/terrain.svg"),Alt(""),Attr("width","660"),Attr("height","530")),
                     Span(Class("pin one"),T("Observe","Observar")),

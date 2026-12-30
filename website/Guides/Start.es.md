@@ -48,4 +48,6 @@ En el [canal de aplicación](/es/runtime), la interfaz y el controlador acuerdan
 2. Si la interfaz ofrece `sequences` y el controlador admite `executeSequence` en modo guiado, una sola orden reúne `moveCursor`, `highlight`, `explain` y `waitForUser`. El texto puede aparecer mientras se mueve el cursor. La persona decide si pulsa el botón.
 3. Si ambos acuerdan `stateAfterWait`, la interfaz puede adjuntar el nuevo estado al resultado de una espera correcta. El controlador comprueba la acción observada, la revisión y los permisos antes de continuar.
 
-El [SDK y los contratos .NET](/es/packages) se compilan desde el repositorio. Los paquetes de esta versión aún no se han publicado en npm ni NuGet.
+El [SDK de Node.js y los contratos .NET](/es/packages) se compilan desde el repositorio. Los paquetes de esta versión aún no se han publicado en npm ni NuGet.
+
+Para integrar la ayuda en tu aplicación, consulta el [SDK de Interactive Assistance](https://github.com/ValdtechSSO/DnetInteractiveAssistance.SDK) y la [versión preliminar v0.1.0-preview.2](https://github.com/ValdtechSSO/DnetInteractiveAssistance.SDK/releases/tag/v0.1.0-preview.2). La [guía de implementación](/es/implementations) muestra cómo conectar el widget, el host y el mapa de tareas.
