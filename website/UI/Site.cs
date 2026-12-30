@@ -15,6 +15,7 @@ public sealed class Site(string page, string locale) : Component
     bool Spanish => locale == "es";
     string T(string en, string es) => Spanish ? es : en;
     string Url(string path) => (Spanish ? "/es/" : "/") + path;
+    string LiveUrl => Spanish ? "/live/?lang=es" : "/live/?lang=en";
     static Element Icon(string file) => Img(Src("/" + file + ".svg"), Alt(""), Class("icon"));
     static Element Brand(string href) => A(Href(href), Class("brand"), Icon("trail"), "SemaTrail");
 
@@ -28,7 +29,9 @@ public sealed class Site(string page, string locale) : Component
                     NavItem("implementations",T("Implementations","Implementaciones")),
                     NavItem("spec",T("Specification","Especificación")),
                     NavItem("examples",T("Examples","Ejemplos")),
-                    NavItem("community",T("Community","Comunidad"))),
+                    NavItem("community",T("Community","Comunidad")),
+                    A(Class("live-demo"), Href(LiveUrl),
+                        T("Live demo","Demo en vivo"))),
                 Div(Class("utility"),
                     A(Class("language"), Href((Spanish ? "/" : "/es/") + page),
                         Attr("hreflang",T("es","en")), Attr("aria-label",T("Leer en español","Read in English")),
@@ -55,9 +58,9 @@ public sealed class Site(string page, string locale) : Component
                     Div(Class("actions"),
                         A(Class("primary"),Href(Url("docs")),T("Get started","Empezar"),Span("→")),
                         A(Class("secondary"),Href(Url("spec")),Icon("book"),T("Read the spec","Especificación"))),
-                    A(Class("demo-link"), Href(Url("flow")), Icon("play"),
-                        T("Try the interactive demo","Ver demo interactiva"),
-                        Span(T("Step by step","Paso a paso"))),
+                    A(Class("demo-link"), Href(LiveUrl), Icon("play"),
+                        T("Try the live demo","Probar la demo en vivo"),
+                        Span(T("Contacts","Contactos"))),
                     Div(Class("sdk-links"),
                         A(Href(SdkRepo), Icon("github"), T("SDK on GitHub","SDK en GitHub")),
                         A(Href(SdkRelease), Attr("aria-label", T("SDK release ","Versión del SDK ") + SdkTag), SdkTag + " ↗"))),
@@ -107,7 +110,9 @@ public sealed class Site(string page, string locale) : Component
                 Step(0,T("Ask for permission","Pedir permiso"),T("The host asks the person to approve guidance for this tab.","La aplicación pide permiso para guiar en esta pestaña.")),
                 Step(1,T("Find the task","Buscar la tarea"),T("The assistant searches the authorized catalog for the task.","El asistente busca la tarea en el catálogo autorizado.")),
                 Step(2,T("Highlight the control","Señalar el control"),T("The assistant asks the host to highlight Add customer. The person clicks it.","El asistente pide al host que resalte Añadir cliente. La persona pulsa el botón.")),
-                Step(3,T("Verify the result","Comprobar el resultado"),T("The app confirms the editor opened. Saving still requires a person.","La aplicación confirma que el editor se abrió. Guardar sigue en manos de la persona."))),
+                Step(3,T("Verify the result","Comprobar el resultado"),T("The app confirms the editor opened. Saving still requires a person.","La aplicación confirma que el editor se abrió. Guardar sigue en manos de la persona.")),
+                A(Class("demo-link"), Href(Url("flow")), Icon("play"),
+                    T("Explore the protocol step by step","Explorar el protocolo paso a paso"))),
             Div(Class("terminal"),
                 Div(Class("term-head"), Span(Class("file"),Span(Class("braces"),"{ }"),"guided.jsonl"),
                     Button(Type("button"),Class("copy"),Attr("data-copy","packet"),Icon("copy"),Span(T("Copy","Copiar")))),

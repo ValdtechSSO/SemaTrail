@@ -1,5 +1,9 @@
 # SemaTrail website
 
+The **Live demo** menu opens the [Contacts sandbox](https://sematrail.com/live/?lang=en) in the selected language. Local documentation builds redirect this link to the hosted sandbox. The existing [protocol walkthrough](https://sematrail.com/flow) runs independently.
+
+For a combined deployment, the demo publisher sets `SEMATRAIL_LIVE_PROJECT` to an absolute project path providing `LiveDemo.Map(WebApplication)`, runs the website build and installs the published client under `out/site/wwwroot/live/`. Use the combined package on sematrail.com. The documentation-only build does not contain the live application.
+
 [sematrail.com](https://sematrail.com) · [Español](https://sematrail.com/es/) · [Protocol repository](https://github.com/ValdtechSSO/SemaTrail/tree/main)
 
 This directory contains the public website for the SemaTrail 0.7.0 draft and its interactive demo. The repository root contains the protocol and conformance suite. Build from a complete checkout of main so the site uses the matching protocol sources.

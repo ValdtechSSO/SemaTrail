@@ -31,6 +31,8 @@ for (const path of paths) {
   const html = await response.text();
   assert.ok(html.includes('<html lang="' + (path.startsWith("/es/") ? "es" : "en") + '"'), path);
   assert.match(html, /<h1[ >]/, path);
+  const lang = path.startsWith("/es/") ? "es" : "en";
+  assert.ok(html.includes('href="/live/?lang=' + lang + '"'), path);
   assert.match(html, /id="main"/, path);
   assert.ok(html.includes('rel="canonical" href="https://sematrail.com' + path + '"'), path);
   assert.match(html, /src="\/app.mjs"/, path);
@@ -93,7 +95,7 @@ for (const [path,html] of pages) {
   for (const [,href] of html.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)) {
     const target = new URL(href, new URL(path, root));
     if (target.origin !== root.origin) continue;
-    if (target.pathname === "/implementations/GuideHost.cs") continue;
+    if (target.pathname === "/implementations/GuideHost.cs" || target.pathname === "/live/") continue;
     if (target.pathname.endsWith(".schema.json")) {
       schemas.add(target.pathname);
       continue;

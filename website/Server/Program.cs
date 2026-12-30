@@ -30,6 +30,15 @@ app.Use(async (http,next) =>
     }
     await next();
 });
+#if SEMATRAIL_LIVE
+LiveDemo.Map(app);
+#else
+// Standalone documentation builds link to the hosted demo.
+app.MapGet("/live/", (HttpRequest request) =>
+    request.Host.Host.Equals("sematrail.com", StringComparison.OrdinalIgnoreCase)
+        ? Results.StatusCode(503)
+        : Results.Redirect("https://sematrail.com/live/?lang=" + (request.Query["lang"] == "es" ? "es" : "en")));
+#endif
 var mime = new FileExtensionContentTypeProvider();
 mime.Mappings[".mjs"]="text/javascript";
 mime.Mappings[".type-symbols"]="application/octet-stream";
