@@ -28,11 +28,15 @@ public static class LiveDemo
         });
         var index = Path.Combine(app.Environment.WebRootPath, "live", "index.html");
         app.MapGet("/live/", (HttpRequest request) =>
-            request.Path.Value!.EndsWith('/')
+        {
+            // The published file date is 1970. Without this header browsers reuse an old page with new styles.
+            request.HttpContext.Response.Headers.CacheControl = "no-cache";
+            return request.Path.Value!.EndsWith('/')
                 ? textOnly
                     ? Results.Content(File.ReadAllText(index).Replace("<html ", $"<html data-app='{catalog.AppId}' data-text-only "), "text/html; charset=utf-8")
                     : Results.File(index, "text/html; charset=utf-8")
-                : Results.LocalRedirect("/live/" + request.QueryString));
+                : Results.LocalRedirect("/live/" + request.QueryString);
+        });
 
         app.Map("/live/assistance", async (HttpContext http) =>
         {

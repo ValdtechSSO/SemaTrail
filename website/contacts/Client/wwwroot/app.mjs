@@ -3,6 +3,13 @@ import { standalone } from "./environment.mjs";
 import { diagnostics } from "./diagnostics.mjs";
 import { installAudio } from "./audio.mjs";
 
+// Pages cached before the Modern theme lack its stylesheets. Replace them once with the current page.
+if (!document.documentElement.dataset.dnetTheme && !sessionStorage.getItem("live.refreshed")) {
+  sessionStorage.setItem("live.refreshed", "1");
+  await fetch(location.href, {cache: "reload"}).catch(() => {});
+  location.reload();
+  await new Promise(() => {});
+}
 const params = new URLSearchParams(location.search);
 const en = params.get("lang") === "en";
 const widget = params.get("widget") !== "0";
