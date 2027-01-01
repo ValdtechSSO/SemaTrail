@@ -142,6 +142,9 @@ for (const schema of schemas) {
 for (const asset of ["/site.css","/implementations/guide.css","/implementations/guide.mjs","/play.svg","/flow/flow.css","/flow/flow.mjs","/flow/messages.mjs","/app.mjs","/browser/SemaTrail.Web.mjs","/browser/SemaTrail.Web.wasm","/robots.txt","/healthz"]) {
   const response = await get(asset);
   assert.ok((await response.arrayBuffer()).byteLength > 0);
+  // ETags come from the file date and size. A fixed archive date lets browsers keep files from an older release.
+  const modified = response.headers.get("last-modified");
+  assert.ok(!modified || new Date(modified).getUTCFullYear() > 2000, asset + " has a fixed file date");
 }
 await get("/missing-page",404);
 await get("/.well-known/acme-challenge/not-a-real-token",404);
