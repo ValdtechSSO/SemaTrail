@@ -158,6 +158,7 @@ foreach(var (key,meta) in articles)
         <a href="{Site.SdkRelease}" aria-label="{(es ? "Versión del SDK " : "SDK release ")}{Site.SdkTag}">{Site.SdkTag} ↗</a></div>
         <a href="{repo}/blob/main/LICENSING.md">Apache 2.0 / CC BY 4.0</a>
         <div class="toolchain">
+        <a href="https://github.com/ValdtechSSO/DnetNetWasmUI">{(es ? "Controles DnetNetWasmUI" : "DnetNetWasmUI controls")} ↗</a>
         <a href="https://github.com/matengo/NetWasm.UI">{(es ? "Framework NetWasm.UI" : "NetWasm.UI framework")} ↗</a>
         <a href="https://github.com/zion-sati/NetWasm">{(es ? "Compilador NetWasm" : "NetWasm compiler")} ↗</a>
         </div></div></footer>

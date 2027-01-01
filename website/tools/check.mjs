@@ -42,6 +42,7 @@ for (const path of paths) {
   const footer = html.split("<footer>")[1]?.split("</footer>")[0] ?? "";
   checkSdk(footer, path + " footer");
   for (const [repo, label] of [
+    ["ValdtechSSO/DnetNetWasmUI", lang === "es" ? "Controles DnetNetWasmUI" : "DnetNetWasmUI controls"],
     ["matengo/NetWasm.UI", lang === "es" ? "Framework NetWasm.UI" : "NetWasm.UI framework"],
     ["zion-sati/NetWasm", lang === "es" ? "Compilador NetWasm" : "NetWasm compiler"]
   ]) {
