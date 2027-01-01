@@ -8,7 +8,7 @@ public sealed class Site(string page, string locale) : Component
 {
     const string Repo = "https://github.com/ValdtechSSO/SemaTrail";
     internal const string SdkRepo = "https://github.com/ValdtechSSO/DnetInteractiveAssistance.SDK";
-    internal const string SdkTag = "v0.1.0-preview.2";
+    internal const string SdkTag = "v0.1.0-preview.3";
     internal const string SdkRelease = SdkRepo + "/releases/tag/" + SdkTag;
     readonly Signal<int> selected = new(0);
     readonly Signal<bool> menu = new(false);
@@ -55,12 +55,11 @@ public sealed class Site(string page, string locale) : Component
                     H1(T("AI guidance.","Guía con IA."),Br(),Span(T("Human control.","Control humano."))),
                     P(T("SemaTrail is an open protocol for AI assistants to guide people through apps. The assistant points out the next step. The person takes it.",
                         "SemaTrail es un protocolo abierto para guiar a las personas dentro de una aplicación. El asistente señala el siguiente paso y la persona decide cuándo darlo.")),
-                    Div(Class("actions"),
-                        A(Class("primary"),Href(Url("docs")),T("Get started","Empezar"),Span("→")),
-                        A(Class("secondary"),Href(Url("spec")),Icon("book"),T("Read the spec","Especificación"))),
-                    A(Class("demo-link"), Href(LiveUrl), Icon("play"),
-                        T("Try the live demo","Probar la demo en vivo"),
-                        Span(T("Contacts","Contactos"))),
+                    Div(Class("actions journeys"),
+                        A(Class("primary"),Href(LiveUrl),Icon("play"),T("Try it live","Probar en vivo")),
+                        A(Class("secondary"),Href(Url("implementations")),T("Integrate in my app","Integrar en mi app"),Span("→")),
+                        A(Href(Url("implementations#studio")),T("Edit with Studio","Editar con Studio")),
+                        A(Href(Url("community")),T("Contribute","Contribuir"))),
                     Div(Class("sdk-links"),
                         A(Href(SdkRepo), Icon("github"), T("SDK on GitHub","SDK en GitHub")),
                         A(Href(SdkRelease), Attr("aria-label", T("SDK release ","Versión del SDK ") + SdkTag), SdkTag + " ↗"))),

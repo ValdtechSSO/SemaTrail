@@ -20,6 +20,19 @@ internal static class Implementations
               <figcaption>{T("Compile the reviewed guide against the map from the same commit.","Compila la guía revisada con el mapa del mismo commit.")}</figcaption>
             </figure>
             """;
+        var exchange = $"""
+            <figure class="exchange">
+              <figcaption>{T("A single step","Un paso de la guía")} · 0.7.0</figcaption>
+              <ol>
+                <li><b>UI</b><span>⟶ {T("Question + visible controls","Pregunta y controles visibles")}</span><b>Host</b></li>
+                <li><b>Host</b><span>⟶ {T("Task + permissions","Tarea y permisos")}</span><b>Agent</b></li>
+                <li><b>Host</b><span>⟵ {T("Next step","Paso propuesto")}</span><b>Agent</b></li>
+                <li><b>UI</b><span>⟵ {T("Highlight New contact","Señalar Nuevo contacto")}</span><b>Host</b></li>
+                <li><b>UI</b><span>⟶ {T("Click observed · form open","Clic observado · ficha abierta")}</span><b>Host</b></li>
+              </ol>
+            </figure>
+            """;
+        body = body.Replace("<p>:::exchange</p>", exchange);
         var trace = $"""
             <figure class="trace" hidden>
               <figcaption>{T("Inspect a message","Inspecciona un mensaje")} <span>JSON · 0.7.0</span></figcaption>
@@ -50,7 +63,7 @@ internal static class Implementations
                        "Crea una guía que señale «Nuevo contacto», espere el clic y compruebe que se abrió el editor. La persona decide qué guardar.")}</p>
                   <div class="actions">
                     <a class="primary" href="#{chapters[0].Groups[1].Value}">{T("Start building","Empezar")} <span>↓</span></a>
-                    <a class="secondary" href="{prefix}flow"><img src="/play.svg" class="icon" alt="">{T("See the demo","Ver la demo")}</a>
+                    <a class="secondary" href="/live/?lang={(es ? "es" : "en")}"><img src="/play.svg" class="icon" alt="">{T("See the demo","Ver la demo")}</a>
                   </div>
                   <div class="sdk-links">
                     <a href="{Site.SdkRepo}"><img src="/github.svg" class="icon" alt="">{T("SDK on GitHub","SDK en GitHub")}</a>

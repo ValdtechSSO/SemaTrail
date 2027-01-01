@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SemaTrail · Demo en vivo</title>
+  <link rel="icon" href="/trail.svg">
+  <link rel="preload" href="/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/icons.css">
+  <link rel="stylesheet" href="/live.css">
+  <script type="module" src="/_content/Dnet.NetWasm/assets/dnet.mjs"></script>
+</head>
+<body>
+  <div id="app"></div>
+  <div id="loading" role="status"><img src="/trail.svg" width="32" height="32" alt=""> SemaTrail</div>
+  <dialog aria-labelledby="dialog-title">
+    <form method="dialog"><h2 id="dialog-title"></h2><button class="icon cross" id="close"></button></form>
+    <div class="run-meta"><code id="run-id"></code><span id="sync" role="status"></span></div>
+    <p id="legend"></p>
+    <div class="diagnostic-actions">
+      <select id="group"></select>
+      <button id="export" class="text"></button>
+      <button id="new-test" class="text"></button>
+    </div>
+    <ol id="events"></ol>
+    <button id="older" class="text" hidden></button>
+  </dialog>
+  <script type="module" src="/app.mjs"></script>
+</body>
+</html>

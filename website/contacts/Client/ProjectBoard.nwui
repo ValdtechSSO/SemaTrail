@@ -1,0 +1,28 @@
+<section class="book">
+    <div class="heading">
+        <h1>@T("Proyectos", "Projects")</h1>
+        @if (!session.Reader && !opened.Value) {
+            @render(Button("create", T("Nuevo proyecto", "New project"), () => opened.Value = true))
+        }
+    </div>
+    @if (opened.Value) {
+        <FormScope>
+            <h2>@T("Nuevo proyecto", "New project")</h2>
+            <label>@T("Nombre", "Name")@render(Field("name", name, "Aurora"))</label>
+            <label>@T("Código", "Code")@render(Field("code", code, "A01"))</label>
+            <div class="buttons">
+                @render(Button("cancel", T("Cancelar", "Cancel"), Close))
+                @if (name.Value.Trim().Length > 0 && code.Value.Trim().Length > 0) {
+                    @render(Button("save", T("Guardar proyecto", "Save project"), Save))
+                }
+            </div>
+        </FormScope>
+    } else {
+        <div class="surface form">
+            <h2>@T("Proyectos de prueba", "Test projects")</h2>
+            @foreach (var project in projects.Value) {
+                <p>@project</p>
+            }
+        </div>
+    }
+</section>

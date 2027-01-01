@@ -37,14 +37,19 @@ LiveDemo.Map(app);
 app.MapGet("/live/", (HttpRequest request) =>
     request.Host.Host.Equals("sematrail.com", StringComparison.OrdinalIgnoreCase)
         ? Results.StatusCode(503)
-        : Results.Redirect("https://sematrail.com/live/?lang=" + (request.Query["lang"] == "es" ? "es" : "en")));
+        : Results.Redirect("https://sematrail.com/live/?lang=" + (request.Query["lang"] == "es" ? "es" : "en") + (request.Query["widget"] == "1" ? "&widget=1" : "")));
 #endif
 var mime = new FileExtensionContentTypeProvider();
+mime.Mappings[".sha256"]="text/plain";
 mime.Mappings[".mjs"]="text/javascript";
 mime.Mappings[".type-symbols"]="application/octet-stream";
 mime.Mappings[".wasm"]="application/wasm";
 app.UseStaticFiles(new StaticFileOptions { ContentTypeProvider=mime,
-    OnPrepareResponse = ctx => ctx.Context.Response.Headers.CacheControl="public, max-age=0, must-revalidate" });
+    OnPrepareResponse = ctx => {
+        ctx.Context.Response.Headers.CacheControl="public, max-age=0, must-revalidate";
+        if (ctx.Context.Request.Path == "/downloads/contacts.json")
+            ctx.Context.Response.Headers.ContentDisposition = "attachment; filename=contacts.json";
+    } });
 app.MapGet("/.well-known/acme-challenge/{token}", (string token) =>
 {
     if (!Regex.IsMatch(token, "^[a-zA-Z0-9_-]{1,200}\\z")) return Results.NotFound();

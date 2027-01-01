@@ -182,3 +182,8 @@
 .adapter summary{cursor:pointer;width:fit-content}
 .adapter pre{max-height:34rem}
 @media(max-width:600px){.adapter a{float:none;display:block;margin-bottom:12px}}
+.implementation .exchange{background:#152e26;color:#faf9f4;padding:clamp(12px,3vw,26px);border-radius:18px;margin:26px 0}
+.exchange figcaption{font-weight:700;color:#ffab7b}
+.implementation .exchange ol{padding:0;margin:14px 0 0;list-style:none}
+.implementation .exchange li{display:grid;grid-template-columns:4em 1fr 4em;align-items:center;text-align:center;border-top:1px solid #406456;gap:4px;padding:12px 0;margin:0;font-size:clamp(.85rem,2vw,1rem);color:#fff}
+.exchange b{border-radius:5px;background:#305044;padding:5px 0;font:600 .83rem var(--mono)}

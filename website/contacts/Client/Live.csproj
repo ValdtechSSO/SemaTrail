@@ -1,0 +1,26 @@
+<Project Sdk="NetWasm.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-netwasm</TargetFramework>
+    <OutputType>JsModule</OutputType>
+    <NetWasmJavaScriptHosts>page</NetWasmJavaScriptHosts>
+    <NetWasmGarbageCollector>NetWasm</NetWasmGarbageCollector>
+    <NetWasmTypeNames>ExceptionTypeNamesOnly</NetWasmTypeNames>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="NwUi.Browser" Version="0.25.0" />
+    <PackageReference Include="Dnet.NetWasm" Version="[$(DnetNetWasmVersion)]" />
+    <PackageReference Include="Dnet.NetWasm.Assistance" Version="$(AssistanceVersion)" />
+    <PackageReference Include="InteractiveAssistance.Browser.NetWasm" Version="$(AssistanceVersion)" />
+    <NetWasmJavaScriptModule Include="events.mjs" Module="live.events" />
+    <Content Include="wwwroot/**" CopyToPublishDirectory="PreserveNewest" Link="%(RecursiveDir)%(Filename)%(Extension)" />
+  </ItemGroup>
+  <Target Name="PublishNotices" AfterTargets="Publish">
+    <ItemGroup>
+      <Notice Include="$(NuGetPackageRoot)/netwasm.runtime.pack/0.18.1/LICENSE.txt" />
+      <Notice Include="$(NuGetPackageRoot)/dnet.netwasm/$(DnetNetWasmVersion)/THIRD-PARTY-NOTICES.md" />
+    </ItemGroup>
+    <Copy SourceFiles="@(Notice)" DestinationFolder="$(PublishDir)/notices" />
+    <Copy SourceFiles="$(NuGetPackageRoot)/dnet.netwasm/$(DnetNetWasmVersion)/LICENSE.txt"
+          DestinationFiles="$(PublishDir)/notices/Dnet.txt" />
+  </Target>
+</Project>

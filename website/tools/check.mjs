@@ -1,10 +1,11 @@
+import { createHash } from "node:crypto";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 
 const source = path => readFileSync(new URL("../../" + path, import.meta.url), "utf8");
 
 const sdk = "https://github.com/ValdtechSSO/DnetInteractiveAssistance.SDK";
-const tag = "v0.1.0-preview.2";
+const tag = "v0.1.0-preview.3";
 function checkSdk(html, path) {
   for (const url of [sdk, sdk + "/releases/tag/" + tag]) {
     assert.ok(html.includes('href="' + url + '"'), path + " " + url);
@@ -25,6 +26,10 @@ assert.equal(paths.size, 36);
 const sample = await get("/implementations/GuideHost.cs");
 assert.match(sample.headers.get("content-disposition"),/attachment; filename=GuideHost.cs/);
 assert.equal(await sample.text(), source("website/Guides/GuideHost.cs"));
+const download = "/downloads/SemaTrail.Contacts.zip";
+const digest = createHash("sha256").update(new Uint8Array(await (await get(download)).arrayBuffer())).digest("hex");
+assert.equal(await (await get(download + ".sha256")).text(), digest + "  SemaTrail.Contacts.zip\n");
+assert.equal(await (await get("/downloads/contacts.json")).text(), source("website/contacts/StudioBridge/projects/contacts.json"));
 const pages = new Map(), schemas = new Set();
 for (const path of paths) {
   const response = await get(path);
@@ -65,6 +70,17 @@ for (const prefix of ["/", "/es/"]) {
     checkSdk(pages.get(prefix + route).split("<footer>")[0], prefix + route);
   }
   const guide = pages.get(prefix + "implementations");
+  const lang = prefix === "/" ? "en" : "es";
+  const journeys = pages.get(prefix).split('class="actions journeys"')[1]?.split("</div>")[0] ?? "";
+  for (const href of ["/live/?lang=" + lang, prefix + "implementations", prefix + "implementations#studio", prefix + "community"])
+    assert.ok(journeys.includes('href="' + href + '"'), prefix + href);
+  for (const token of [download, download + ".sha256", "/downloads/contacts.json", 'class="exchange"',
+    'id="studio"', 'widget=1', "SemaTrail.NetWasm-0.1.0-preview.3.zip", "SemaTrail.Studio-portable-0.1.0-preview.1.zip"])
+    assert.ok(guide.includes(token), prefix + token);
+  for (const [,file,line] of guide.matchAll(/SemaTrail\/blob\/main\/website\/contacts\/([\w./-]+)(?:#L(\d+))?/g)) {
+    const body = source("website/contacts/" + file);
+    if (line) assert.ok(body.split("\n")[Number(line)-1]?.trim(), file + " " + line);
+  }
   assert.ok(guide.includes("git clone --branch " + tag + " --depth 1 " + sdk + ".git"));
   assert.ok(guide.includes("tools/bootstrap.sh full"));
   assert.doesNotMatch(guide, /cd \.\.\/DnetInteractiveAssistance\s/);
@@ -90,8 +106,8 @@ for (const prefix of ["/", "/es/"]) {
     assert.ok(diagram.includes(from + " → " + to), prefix + from + " → " + to);
     if (reply) assert.ok(diagram.includes(to + " → " + from), prefix + to + " → " + from);
   }
-  assert.equal(guide.match(/<h2 id=/g)?.length, 9);
-  assert.doesNotMatch(guide, /:::(trace|pipeline|sample)/);
+  assert.equal(guide.match(/<h2 id=/g)?.length, 12);
+  assert.doesNotMatch(guide, /:::(trace|pipeline|sample|exchange)/);
   assert.ok(!pages.get(prefix).includes("/implementations/guide.mjs"));
   const page = pages.get(prefix + "flow");
   assert.ok(pages.get(prefix).includes('href="' + prefix + 'flow"'));
@@ -103,6 +119,7 @@ for (const [path,html] of pages) {
   for (const [,href] of html.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)) {
     const target = new URL(href, new URL(path, root));
     if (target.origin !== root.origin) continue;
+    if ([download, download + ".sha256", "/downloads/contacts.json"].includes(target.pathname)) continue;
     if (target.pathname === "/implementations/GuideHost.cs" || target.pathname === "/live/") continue;
     if (target.pathname.endsWith(".schema.json")) {
       schemas.add(target.pathname);

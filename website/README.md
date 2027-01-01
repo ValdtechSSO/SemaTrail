@@ -2,7 +2,16 @@
 
 The **Live demo** menu opens the [Contacts sandbox](https://sematrail.com/live/?lang=en) in the selected language. Local documentation builds redirect this link to the hosted sandbox. The existing [protocol walkthrough](https://sematrail.com/flow) runs independently.
 
-For a combined deployment, the demo publisher sets `SEMATRAIL_LIVE_PROJECT` to an absolute project path providing `LiveDemo.Map(WebApplication)`, runs the website build and installs the published client under `out/site/wwwroot/live/`. Use the combined package on sematrail.com. The documentation-only build does not contain the live application.
+To run Contacts independently, follow [English](contacts/README.md) or [Español](contacts/README.es.md). To serve both the website and Contacts locally, prepare the kit with controls as described there. From this directory use Python 3.9+, Bash and the same .NET tools.
+
+```bash
+bash build-contacts.sh /absolute/path/to/kit
+(cd out/site && dotnet Server.dll --urls http://127.0.0.1:8080)
+```
+
+Open [the panel](http://127.0.0.1:8080/live/?lang=en) or [the SDK widget](http://127.0.0.1:8080/live/?lang=es&widget=1). Both use text by default. To enable local speech on the custom panel, pass a second argument pointing to the four model and engine files listed with checksums in [build-contacts.sh](build-contacts.sh). Review [third-party notices](THIRD_PARTY.md) before distribution. No speech models enter the source ZIP. Run [the CI walkthrough](tools/verify-contacts.sh) in a fresh checkout with Playwright available. The website build only bundles files listed in [the source manifest](tools/contacts.txt).
+
+The build sets `SEMATRAIL_LIVE_PROJECT` to an absolute project path providing `LiveDemo.Map(WebApplication)`, runs the website build and installs the published client under `out/site/wwwroot/live/`. Use the combined package on sematrail.com. The documentation-only build does not contain the live application.
 
 [sematrail.com](https://sematrail.com) · [Español](https://sematrail.com/es/) · [Protocol repository](https://github.com/ValdtechSSO/SemaTrail/tree/main)
 
@@ -10,7 +19,7 @@ This directory contains the public website for the SemaTrail 0.7.0 draft and its
 
 ## Run locally
 
-Use Bash, the .NET SDK selected by [global.json](global.json), the .NET 10 ASP.NET Core runtime, and Node.js 24 for the smoke test. Restore the packages from NuGet.org. Review the [dependencies and SDK license](THIRD_PARTY.md) before building.
+Use Python 3.9+, Bash, the .NET SDK selected by [global.json](global.json), the .NET 10 ASP.NET Core runtime, and Node.js 24 for the smoke test. Restore the packages from NuGet.org. Review the [dependencies and SDK license](THIRD_PARTY.md) before building.
 
 ```sh
 git clone https://github.com/ValdtechSSO/SemaTrail.git

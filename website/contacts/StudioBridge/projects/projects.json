@@ -1,0 +1,360 @@
+{
+  "schema": 1,
+  "app": "projects",
+  "build": "1",
+  "revision": "projects-live-1",
+  "languages": [
+    {
+      "surface": {
+        "schemaVersion": 1,
+        "appId": "projects",
+        "sourceRevision": "projects-live-1",
+        "views": [
+          {
+            "name": "projects",
+            "routes": [
+              "/live/"
+            ],
+            "loads": {
+              "calls": [],
+              "opens": [],
+              "navigates": [],
+              "messages": []
+            },
+            "shownIn": [],
+            "file": "Client/ProjectBoard.nwui",
+            "line": 1
+          },
+          {
+            "name": "projects.form",
+            "routes": [],
+            "loads": {
+              "calls": [],
+              "opens": [],
+              "navigates": [],
+              "messages": []
+            },
+            "shownIn": [
+              "projects"
+            ],
+            "file": "Client/ProjectBoard.nwui",
+            "line": 9
+          }
+        ],
+        "actions": [
+          {
+            "id": "projects/create",
+            "view": "projects",
+            "kind": "click",
+            "element": "button",
+            "event": "click",
+            "label": "Nuevo proyecto",
+            "path": [],
+            "required": false,
+            "repeatedOver": [],
+            "conditions": [],
+            "effects": {
+              "calls": [],
+              "opens": [
+                "projects.form"
+              ],
+              "navigates": [],
+              "messages": []
+            },
+            "file": "Client/ProjectBoard.nwui",
+            "line": 5
+          },
+          {
+            "id": "projects.form/name",
+            "view": "projects.form",
+            "kind": "input",
+            "element": "input",
+            "event": "input",
+            "label": "Nombre",
+            "path": [],
+            "required": true,
+            "repeatedOver": [],
+            "conditions": [],
+            "effects": {
+              "calls": [],
+              "opens": [],
+              "navigates": [],
+              "messages": []
+            },
+            "file": "Client/ProjectBoard.nwui",
+            "line": 11
+          },
+          {
+            "id": "projects.form/code",
+            "view": "projects.form",
+            "kind": "input",
+            "element": "input",
+            "event": "input",
+            "label": "Código",
+            "path": [],
+            "required": true,
+            "repeatedOver": [],
+            "conditions": [],
+            "effects": {
+              "calls": [],
+              "opens": [],
+              "navigates": [],
+              "messages": []
+            },
+            "file": "Client/ProjectBoard.nwui",
+            "line": 12
+          },
+          {
+            "id": "projects.form/save",
+            "view": "projects.form",
+            "kind": "click",
+            "element": "button",
+            "event": "click",
+            "label": "Guardar proyecto",
+            "path": [],
+            "required": false,
+            "repeatedOver": [],
+            "conditions": [],
+            "effects": {
+              "calls": [],
+              "opens": [],
+              "navigates": [],
+              "messages": []
+            },
+            "file": "Client/ProjectBoard.nwui",
+            "line": 16
+          }
+        ],
+        "endpoints": [],
+        "jobs": [],
+        "gaps": [],
+        "links": {},
+        "fingerprint": "fbc2589c3218db3e456b516a019a3ee9dbfeb179b331c171501f018ebdc8cd3b"
+      },
+      "guide": {
+        "schemaVersion": 1,
+        "appId": "projects",
+        "locale": "es-ES",
+        "views": [
+          "projects",
+          "projects.form"
+        ],
+        "tasks": [
+          {
+            "id": "create",
+            "area": "Proyectos",
+            "title": "Crear un proyecto",
+            "aliases": [
+              "nuevo proyecto",
+              "cómo creo un proyecto"
+            ],
+            "steps": [
+              {
+                "action": "projects/create",
+                "id": "create",
+                "explain": "Pulsa «Nuevo proyecto» para abrir la ficha.",
+                "optional": false
+              },
+              {
+                "action": "projects.form/name",
+                "id": "name",
+                "explain": "Escribe el nombre y pulsa Tab.",
+                "optional": false
+              },
+              {
+                "action": "projects.form/code",
+                "id": "code",
+                "explain": "Escribe el código y pulsa Tab.",
+                "optional": false
+              },
+              {
+                "action": "projects.form/save",
+                "id": "save",
+                "explain": "Pulsa «Guardar proyecto».",
+                "optional": false
+              }
+            ],
+            "result": "Proyecto guardado.",
+            "goal": "Crear un proyecto."
+          }
+        ]
+      }
+    },
+    {
+      "surface": {
+        "schemaVersion": 1,
+        "appId": "projects",
+        "sourceRevision": "projects-live-1",
+        "views": [
+          {
+            "name": "projects",
+            "routes": [
+              "/live/"
+            ],
+            "loads": {
+              "calls": [],
+              "opens": [],
+              "navigates": [],
+              "messages": []
+            },
+            "shownIn": [],
+            "file": "Client/ProjectBoard.nwui",
+            "line": 1
+          },
+          {
+            "name": "projects.form",
+            "routes": [],
+            "loads": {
+              "calls": [],
+              "opens": [],
+              "navigates": [],
+              "messages": []
+            },
+            "shownIn": [
+              "projects"
+            ],
+            "file": "Client/ProjectBoard.nwui",
+            "line": 9
+          }
+        ],
+        "actions": [
+          {
+            "id": "projects/create",
+            "view": "projects",
+            "kind": "click",
+            "element": "button",
+            "event": "click",
+            "label": "New project",
+            "path": [],
+            "required": false,
+            "repeatedOver": [],
+            "conditions": [],
+            "effects": {
+              "calls": [],
+              "opens": [
+                "projects.form"
+              ],
+              "navigates": [],
+              "messages": []
+            },
+            "file": "Client/ProjectBoard.nwui",
+            "line": 5
+          },
+          {
+            "id": "projects.form/name",
+            "view": "projects.form",
+            "kind": "input",
+            "element": "input",
+            "event": "input",
+            "label": "Name",
+            "path": [],
+            "required": true,
+            "repeatedOver": [],
+            "conditions": [],
+            "effects": {
+              "calls": [],
+              "opens": [],
+              "navigates": [],
+              "messages": []
+            },
+            "file": "Client/ProjectBoard.nwui",
+            "line": 11
+          },
+          {
+            "id": "projects.form/code",
+            "view": "projects.form",
+            "kind": "input",
+            "element": "input",
+            "event": "input",
+            "label": "Code",
+            "path": [],
+            "required": true,
+            "repeatedOver": [],
+            "conditions": [],
+            "effects": {
+              "calls": [],
+              "opens": [],
+              "navigates": [],
+              "messages": []
+            },
+            "file": "Client/ProjectBoard.nwui",
+            "line": 12
+          },
+          {
+            "id": "projects.form/save",
+            "view": "projects.form",
+            "kind": "click",
+            "element": "button",
+            "event": "click",
+            "label": "Save project",
+            "path": [],
+            "required": false,
+            "repeatedOver": [],
+            "conditions": [],
+            "effects": {
+              "calls": [],
+              "opens": [],
+              "navigates": [],
+              "messages": []
+            },
+            "file": "Client/ProjectBoard.nwui",
+            "line": 16
+          }
+        ],
+        "endpoints": [],
+        "jobs": [],
+        "gaps": [],
+        "links": {},
+        "fingerprint": "c7c91042edc1d8160f5c937bb771da6ea38514f8a892d953784da232d6cf1e94"
+      },
+      "guide": {
+        "schemaVersion": 1,
+        "appId": "projects",
+        "locale": "en-US",
+        "views": [
+          "projects",
+          "projects.form"
+        ],
+        "tasks": [
+          {
+            "id": "create",
+            "area": "Projects",
+            "title": "Create a project",
+            "aliases": [
+              "new project",
+              "how do I create a project"
+            ],
+            "steps": [
+              {
+                "action": "projects/create",
+                "id": "create",
+                "explain": "Click “New project” to open the form.",
+                "optional": false
+              },
+              {
+                "action": "projects.form/name",
+                "id": "name",
+                "explain": "Enter the name and press Tab.",
+                "optional": false
+              },
+              {
+                "action": "projects.form/code",
+                "id": "code",
+                "explain": "Enter the code and press Tab.",
+                "optional": false
+              },
+              {
+                "action": "projects.form/save",
+                "id": "save",
+                "explain": "Click “Save project”.",
+                "optional": false
+              }
+            ],
+            "result": "Project saved.",
+            "goal": "Create a project."
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,657 @@
+{
+  "schema": 1,
+  "app": "contacts",
+  "build": "1",
+  "revision": "contacts-live-1",
+  "languages": [
+    {
+      "surface": {
+        "schemaVersion": 1,
+        "appId": "contacts",
+        "sourceRevision": "contacts-live-1",
+        "views": [
+          {
+            "name": "contacts",
+            "routes": [
+              "/live/"
+            ],
+            "loads": {
+              "calls": [],
+              "opens": [],
+              "navigates": [],
+              "messages": []
+            },
+            "shownIn": [],
+            "file": "Client/App.nwui",
+            "line": 22
+          },
+          {
+            "name": "contacts.form",
+            "routes": [],
+            "loads": {
+              "calls": [],
+              "opens": [],
+              "navigates": [],
+              "messages": []
+            },
+            "shownIn": [
+              "contacts"
+            ],
+            "file": "Client/App.nwui",
+            "line": 74
+          }
+        ],
+        "actions": [
+          {
+            "id": "contacts/create",
+            "view": "contacts",
+            "kind": "click",
+            "element": "button",
+            "event": "click",
+            "label": "Nuevo contacto",
+            "path": [],
+            "required": false,
+            "repeatedOver": [],
+            "conditions": [],
+            "effects": {
+              "calls": [],
+              "opens": [
+                "contacts.form"
+              ],
+              "navigates": [],
+              "messages": []
+            },
+            "file": "Client/App.nwui",
+            "line": 26
+          },
+          {
+            "id": "contacts.form/name",
+            "view": "contacts.form",
+            "kind": "input",
+            "element": "input",
+            "event": "input",
+            "label": "Nombre completo",
+            "path": [],
+            "required": true,
+            "repeatedOver": [],
+            "conditions": [],
+            "effects": {
+              "calls": [],
+              "opens": [],
+              "navigates": [],
+              "messages": []
+            },
+            "file": "Client/App.nwui",
+            "line": 76
+          },
+          {
+            "id": "contacts.form/email",
+            "view": "contacts.form",
+            "kind": "input",
+            "element": "input",
+            "event": "input",
+            "label": "Correo electrónico",
+            "path": [],
+            "required": true,
+            "repeatedOver": [],
+            "conditions": [],
+            "effects": {
+              "calls": [],
+              "opens": [],
+              "navigates": [],
+              "messages": []
+            },
+            "file": "Client/App.nwui",
+            "line": 77
+          },
+          {
+            "id": "contacts.form/save",
+            "view": "contacts.form",
+            "kind": "click",
+            "element": "button",
+            "event": "click",
+            "label": "Guardar contacto",
+            "path": [],
+            "required": false,
+            "repeatedOver": [],
+            "conditions": [],
+            "effects": {
+              "calls": [],
+              "opens": [],
+              "navigates": [],
+              "messages": []
+            },
+            "file": "Client/App.nwui",
+            "line": 87
+          },
+          {
+            "id": "contacts/all",
+            "view": "contacts",
+            "kind": "click",
+            "element": "button",
+            "event": "click",
+            "label": "Todos",
+            "path": [],
+            "required": false,
+            "repeatedOver": [],
+            "conditions": [],
+            "effects": {
+              "calls": [],
+              "opens": [],
+              "navigates": [],
+              "messages": []
+            },
+            "file": "Client/App.nwui",
+            "line": 43
+          },
+          {
+            "id": "contacts/search",
+            "view": "contacts",
+            "kind": "input",
+            "element": "input",
+            "event": "input",
+            "label": "Buscar por nombre, correo o empresa",
+            "path": [],
+            "required": false,
+            "repeatedOver": [],
+            "conditions": [],
+            "effects": {
+              "calls": [],
+              "opens": [],
+              "navigates": [],
+              "messages": []
+            },
+            "file": "Client/App.nwui",
+            "line": 37
+          },
+          {
+            "id": "contacts/stars",
+            "view": "contacts",
+            "kind": "click",
+            "element": "button",
+            "event": "click",
+            "label": "Favoritos",
+            "path": [],
+            "required": false,
+            "repeatedOver": [],
+            "conditions": [],
+            "effects": {
+              "calls": [],
+              "opens": [],
+              "navigates": [],
+              "messages": []
+            },
+            "file": "Client/App.nwui",
+            "line": 46
+          },
+          {
+            "id": "contacts/customers",
+            "view": "contacts",
+            "kind": "click",
+            "element": "button",
+            "event": "click",
+            "label": "Clientes",
+            "path": [],
+            "required": false,
+            "repeatedOver": [],
+            "conditions": [],
+            "effects": {
+              "calls": [],
+              "opens": [],
+              "navigates": [],
+              "messages": []
+            },
+            "file": "Client/App.nwui",
+            "line": 44
+          }
+        ],
+        "endpoints": [],
+        "jobs": [],
+        "gaps": [],
+        "links": {},
+        "fingerprint": "4f09c98ef422cc4f9e62f7795ec489a580f3a8b1045a9dd985685ec3374ea0e0"
+      },
+      "guide": {
+        "schemaVersion": 1,
+        "appId": "contacts",
+        "locale": "es-ES",
+        "views": [
+          "contacts",
+          "contacts.form"
+        ],
+        "tasks": [
+          {
+            "id": "create",
+            "area": "Contactos",
+            "title": "Crear un contacto",
+            "aliases": [
+              "nuevo contacto",
+              "añadir contacto",
+              "alta de contacto",
+              "cómo creo un contacto",
+              "crear cliente"
+            ],
+            "steps": [
+              {
+                "action": "contacts/create",
+                "id": "create",
+                "explain": "Pulsa «Nuevo contacto» para abrir la ficha.",
+                "optional": false
+              },
+              {
+                "action": "contacts.form/name",
+                "id": "name",
+                "explain": "Escribe un nombre ficticio, como Julia Vega, y pulsa Tab.",
+                "optional": false
+              },
+              {
+                "action": "contacts.form/email",
+                "id": "email",
+                "explain": "Escribe un correo de prueba, como julia@example.com, y pulsa Tab.",
+                "optional": false
+              },
+              {
+                "action": "contacts.form/save",
+                "id": "save",
+                "explain": "Pulsa «Guardar contacto». La empresa es opcional.",
+                "optional": false
+              }
+            ],
+            "result": "Contacto guardado. Lo verás al principio de la lista.",
+            "goal": "Crear un contacto."
+          },
+          {
+            "id": "search",
+            "area": "Contactos",
+            "title": "Buscar un contacto",
+            "aliases": [
+              "buscar",
+              "encontrar contacto",
+              "cómo busco un contacto",
+              "buscar por empresa"
+            ],
+            "steps": [
+              {
+                "action": "contacts/all",
+                "id": "all",
+                "explain": "Selecciona «Todos» para buscar en toda la agenda.",
+                "optional": false
+              },
+              {
+                "action": "contacts/search",
+                "id": "search",
+                "explain": "Escribe un nombre o empresa en el buscador y pulsa Intro.",
+                "optional": false
+              }
+            ],
+            "result": "La lista muestra las coincidencias. Borra la búsqueda para volver a ver todos los contactos.",
+            "goal": "Buscar un contacto."
+          },
+          {
+            "id": "favorites",
+            "area": "Contactos",
+            "title": "Ver favoritos",
+            "aliases": [
+              "favoritos",
+              "mostrar favoritos",
+              "ver contactos favoritos"
+            ],
+            "steps": [
+              {
+                "action": "contacts/stars",
+                "id": "stars",
+                "explain": "Pulsa «Favoritos» para ver los contactos con estrella.",
+                "optional": false
+              }
+            ],
+            "result": "Estás viendo tus favoritos. Vuelve a «Todos» para quitar el filtro.",
+            "goal": "Ver favoritos."
+          },
+          {
+            "id": "customers",
+            "area": "Contactos",
+            "title": "Filtrar por clientes",
+            "aliases": [
+              "clientes",
+              "ver clientes",
+              "filtrar clientes"
+            ],
+            "steps": [
+              {
+                "action": "contacts/customers",
+                "id": "customers",
+                "explain": "Pulsa «Clientes» en la barra de filtros.",
+                "optional": false
+              }
+            ],
+            "result": "Solo aparecen contactos de tipo cliente.",
+            "goal": "Filtrar por clientes."
+          }
+        ]
+      }
+    },
+    {
+      "surface": {
+        "schemaVersion": 1,
+        "appId": "contacts",
+        "sourceRevision": "contacts-live-1",
+        "views": [
+          {
+            "name": "contacts",
+            "routes": [
+              "/live/"
+            ],
+            "loads": {
+              "calls": [],
+              "opens": [],
+              "navigates": [],
+              "messages": []
+            },
+            "shownIn": [],
+            "file": "Client/App.nwui",
+            "line": 22
+          },
+          {
+            "name": "contacts.form",
+            "routes": [],
+            "loads": {
+              "calls": [],
+              "opens": [],
+              "navigates": [],
+              "messages": []
+            },
+            "shownIn": [
+              "contacts"
+            ],
+            "file": "Client/App.nwui",
+            "line": 74
+          }
+        ],
+        "actions": [
+          {
+            "id": "contacts/create",
+            "view": "contacts",
+            "kind": "click",
+            "element": "button",
+            "event": "click",
+            "label": "New contact",
+            "path": [],
+            "required": false,
+            "repeatedOver": [],
+            "conditions": [],
+            "effects": {
+              "calls": [],
+              "opens": [
+                "contacts.form"
+              ],
+              "navigates": [],
+              "messages": []
+            },
+            "file": "Client/App.nwui",
+            "line": 26
+          },
+          {
+            "id": "contacts.form/name",
+            "view": "contacts.form",
+            "kind": "input",
+            "element": "input",
+            "event": "input",
+            "label": "Full name",
+            "path": [],
+            "required": true,
+            "repeatedOver": [],
+            "conditions": [],
+            "effects": {
+              "calls": [],
+              "opens": [],
+              "navigates": [],
+              "messages": []
+            },
+            "file": "Client/App.nwui",
+            "line": 76
+          },
+          {
+            "id": "contacts.form/email",
+            "view": "contacts.form",
+            "kind": "input",
+            "element": "input",
+            "event": "input",
+            "label": "Email address",
+            "path": [],
+            "required": true,
+            "repeatedOver": [],
+            "conditions": [],
+            "effects": {
+              "calls": [],
+              "opens": [],
+              "navigates": [],
+              "messages": []
+            },
+            "file": "Client/App.nwui",
+            "line": 77
+          },
+          {
+            "id": "contacts.form/save",
+            "view": "contacts.form",
+            "kind": "click",
+            "element": "button",
+            "event": "click",
+            "label": "Save contact",
+            "path": [],
+            "required": false,
+            "repeatedOver": [],
+            "conditions": [],
+            "effects": {
+              "calls": [],
+              "opens": [],
+              "navigates": [],
+              "messages": []
+            },
+            "file": "Client/App.nwui",
+            "line": 87
+          },
+          {
+            "id": "contacts/all",
+            "view": "contacts",
+            "kind": "click",
+            "element": "button",
+            "event": "click",
+            "label": "All",
+            "path": [],
+            "required": false,
+            "repeatedOver": [],
+            "conditions": [],
+            "effects": {
+              "calls": [],
+              "opens": [],
+              "navigates": [],
+              "messages": []
+            },
+            "file": "Client/App.nwui",
+            "line": 43
+          },
+          {
+            "id": "contacts/search",
+            "view": "contacts",
+            "kind": "input",
+            "element": "input",
+            "event": "input",
+            "label": "Search name, email or company",
+            "path": [],
+            "required": false,
+            "repeatedOver": [],
+            "conditions": [],
+            "effects": {
+              "calls": [],
+              "opens": [],
+              "navigates": [],
+              "messages": []
+            },
+            "file": "Client/App.nwui",
+            "line": 37
+          },
+          {
+            "id": "contacts/stars",
+            "view": "contacts",
+            "kind": "click",
+            "element": "button",
+            "event": "click",
+            "label": "Favorites",
+            "path": [],
+            "required": false,
+            "repeatedOver": [],
+            "conditions": [],
+            "effects": {
+              "calls": [],
+              "opens": [],
+              "navigates": [],
+              "messages": []
+            },
+            "file": "Client/App.nwui",
+            "line": 46
+          },
+          {
+            "id": "contacts/customers",
+            "view": "contacts",
+            "kind": "click",
+            "element": "button",
+            "event": "click",
+            "label": "Customers",
+            "path": [],
+            "required": false,
+            "repeatedOver": [],
+            "conditions": [],
+            "effects": {
+              "calls": [],
+              "opens": [],
+              "navigates": [],
+              "messages": []
+            },
+            "file": "Client/App.nwui",
+            "line": 44
+          }
+        ],
+        "endpoints": [],
+        "jobs": [],
+        "gaps": [],
+        "links": {},
+        "fingerprint": "8748dd36bda5b8744afd195a6d7562054a7bd41f0c9101c2c106b94dcba55442"
+      },
+      "guide": {
+        "schemaVersion": 1,
+        "appId": "contacts",
+        "locale": "en-US",
+        "views": [
+          "contacts",
+          "contacts.form"
+        ],
+        "tasks": [
+          {
+            "id": "create",
+            "area": "Contacts",
+            "title": "Create a contact",
+            "aliases": [
+              "new contact",
+              "add contact",
+              "how do I create a contact"
+            ],
+            "steps": [
+              {
+                "action": "contacts/create",
+                "id": "create",
+                "explain": "Click “New contact” to open the form.",
+                "optional": false
+              },
+              {
+                "action": "contacts.form/name",
+                "id": "name",
+                "explain": "Enter a fictional name like Julia Vega, then press Tab.",
+                "optional": false
+              },
+              {
+                "action": "contacts.form/email",
+                "id": "email",
+                "explain": "Enter a test address like julia@example.com, then press Tab.",
+                "optional": false
+              },
+              {
+                "action": "contacts.form/save",
+                "id": "save",
+                "explain": "Click “Save contact”. Company is optional.",
+                "optional": false
+              }
+            ],
+            "result": "Contact saved. You'll see it at the top of the list.",
+            "goal": "Create a contact."
+          },
+          {
+            "id": "search",
+            "area": "Contacts",
+            "title": "Find a contact",
+            "aliases": [
+              "search for a contact",
+              "search",
+              "find someone"
+            ],
+            "steps": [
+              {
+                "action": "contacts/all",
+                "id": "all",
+                "explain": "Select “All” to search the entire directory.",
+                "optional": false
+              },
+              {
+                "action": "contacts/search",
+                "id": "search",
+                "explain": "Type a name or company in the search box and press Enter.",
+                "optional": false
+              }
+            ],
+            "result": "The list shows matching contacts. Clear the search to see everyone again.",
+            "goal": "Find a contact."
+          },
+          {
+            "id": "favorites",
+            "area": "Contacts",
+            "title": "View favorites",
+            "aliases": [
+              "show favorites",
+              "favorites",
+              "starred contacts"
+            ],
+            "steps": [
+              {
+                "action": "contacts/stars",
+                "id": "stars",
+                "explain": "Click “Favorites” to see starred contacts.",
+                "optional": false
+              }
+            ],
+            "result": "You're viewing favorites. Choose “All” to clear the filter.",
+            "goal": "View favorites."
+          },
+          {
+            "id": "customers",
+            "area": "Contacts",
+            "title": "Filter by customer",
+            "aliases": [
+              "view customers",
+              "customers",
+              "show customers"
+            ],
+            "steps": [
+              {
+                "action": "contacts/customers",
+                "id": "customers",
+                "explain": "Click “Customers” in the filter bar.",
+                "optional": false
+              }
+            ],
+            "result": "Only customers are shown.",
+            "goal": "Filter by customer."
+          }
+        ]
+      }
+    }
+  ]
+}

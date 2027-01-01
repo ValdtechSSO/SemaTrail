@@ -1,5 +1,9 @@
 # SemaTrail 0.7.0 · Borrador
 
+[Probar en vivo](https://sematrail.com/live/?lang=es) · [Integrar en mi app](https://sematrail.com/es/implementations) · [Editar con Studio](https://sematrail.com/es/implementations#studio) · [Contribuir](https://sematrail.com/es/community)
+
+[Código de Contactos](https://github.com/ValdtechSSO/SemaTrail/blob/main/website/contacts/README.es.md) · [Kit NetWasm 0.1.0-preview.3](https://github.com/ValdtechSSO/DnetInteractiveAssistance.SDK/releases/download/v0.1.0-preview.3/SemaTrail.NetWasm-0.1.0-preview.3.zip) · [Studio 0.1.0-preview.1](https://github.com/ValdtechSSO/SemaTrail.Studio/releases/download/v0.1.0-preview.1/SemaTrail.Studio-portable-0.1.0-preview.1.zip)
+
 [Demo interactiva](https://sematrail.com/es/flow) · [Código de la web](https://github.com/ValdtechSSO/SemaTrail/tree/main/website)
 
 La rama `main` contiene el borrador 0.7.0. Consulta la [documentación](https://sematrail.com/es/docs) y la demo de la misma versión. Los paquetes de prueba se generan en local.

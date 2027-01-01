@@ -1,3 +1,48 @@
+## Ejecuta Contactos
+
+[Probar el panel personalizado](/live/?lang=es) · [Probar el widget del SDK](/live/?lang=es&widget=1) · [Descargar el ejemplo](/downloads/SemaTrail.Contacts.zip) · [SHA-256](/downloads/SemaTrail.Contacts.zip.sha256)
+
+SemaTrail 0.7.0 (borrador) · [SDK NetWasm 0.1.0-preview.3](https://github.com/ValdtechSSO/DnetInteractiveAssistance.SDK/releases/download/v0.1.0-preview.3/SemaTrail.NetWasm-0.1.0-preview.3.zip) · NetWasm.Sdk 0.18.1 · NetWasm.UI 0.25.0 · DnetNetWasmUI `9483396`.
+
+Usa un directorio nuevo, Bash, Git, curl, unzip, shasum, .NET SDK 11.0.1xx y ASP.NET Core Runtime 10. Ejecuta estos comandos desde el ejemplo descomprimido. La primera compilación descarga dependencias públicas desde GitHub y NuGet.org. Los controles Dnet se compilan por separado bajo su propia licencia.
+
+```bash
+curl -fL 'https://github.com/ValdtechSSO/DnetInteractiveAssistance.SDK/releases/download/v0.1.0-preview.3/SemaTrail.NetWasm-0.1.0-preview.3.zip' -o kit.zip
+echo 'f81c35c698a6b7deb384fa1e1daf88bd4bd5be8b645e3a5f92500679d87b94b0  kit.zip' | shasum -a 256 -c -
+unzip -q kit.zip -d kit
+(cd kit && shasum -a 256 -c SHA256SUMS && bash get-controls.sh)
+bash build-reference.sh "$PWD/kit"
+ASPNETCORE_URLS=http://127.0.0.1:5469 dotnet artifacts/reference/Reference.dll
+```
+
+Abre `http://127.0.0.1:5469/live/?lang=es&widget=1`. Abre la ayuda y pregunta «¿Cómo creo un contacto?». Debería señalarse el botón. Púlsalo, escribe un nombre y un correo ficticios, pulsa Tab tras cada campo y guarda. Añade `&role=reader` a la URL y comprueba que ya no puedes crear contactos. El ejemplo local usa solo texto. Al recargar se restablecen los contactos.
+
+## Del clic al código
+
+[Conectar](https://github.com/ValdtechSSO/SemaTrail/blob/main/website/contacts/Client/Program.cs) · [WebSocket y permisos](https://github.com/ValdtechSSO/SemaTrail/blob/main/website/contacts/Public/LiveDemo.cs) · [Selección de la guía](https://github.com/ValdtechSSO/SemaTrail/blob/main/website/contacts/StudioBridge/StudioBridge.cs) · [Nuevo contacto](https://github.com/ValdtechSSO/SemaTrail/blob/main/website/contacts/Client/App.nwui#L26) · [Nombre](https://github.com/ValdtechSSO/SemaTrail/blob/main/website/contacts/Client/App.nwui#L76) · [Correo](https://github.com/ValdtechSSO/SemaTrail/blob/main/website/contacts/Client/App.nwui#L77) · [Guardar](https://github.com/ValdtechSSO/SemaTrail/blob/main/website/contacts/Client/App.cs#L104) · [Búsqueda y filtros](https://github.com/ValdtechSSO/SemaTrail/blob/main/website/contacts/Client/App.nwui#L35) · [Favoritos](https://github.com/ValdtechSSO/SemaTrail/blob/main/website/contacts/Client/App.nwui#L46)
+
+:::exchange
+
+Para tu aplicación, parte de `integrate.patch` en el kit. En el cliente registra la guía después de `AddDnet` y monta un único widget en el layout. En el servidor registra la ruta después de autenticar. `resolveSession` representa tu función que comprueba identidad, organización y permisos. Usa la misma aplicación, versión e idioma en ambos extremos. El ejemplo del kit está en español.
+
+```csharp
+// Client
+services.AddLocalGuide(origin, "desk", "1", "es-ES");
+// Layout
+var outlet = new DnetAssistanceOutlet();
+// Server
+app.MapLocalGuide(origin, "guide", "desk", "1", "es-ES",
+    "contacts.create", resolveSession);
+```
+
+## Studio
+
+[Studio portable 0.1.0-preview.1](https://github.com/ValdtechSSO/SemaTrail.Studio/releases/download/v0.1.0-preview.1/SemaTrail.Studio-portable-0.1.0-preview.1.zip) · [Descargar guía editable](/downloads/contacts.json) · [Seleccionar y recuperar una edición](https://github.com/ValdtechSSO/SemaTrail/blob/main/website/contacts/README.es.md)
+
+Descomprime el editor portable, ejecuta `bash start.sh --empty` desde esa carpeta con ASP.NET Core 11 y entra como `editor` con la contraseña temporal de la terminal. Importa `contacts.json`, edita la primera instrucción en ambos idiomas y mueve el correo antes del nombre. Valida, simula y elige solo texto. Para probar el cambio en tu propio host sigue los pasos de selección y recuperación del ejemplo.
+
+**Comprobaciones de despliegue**. Recorrido de texto verificado en Chromium y WebKit. El módulo Live.wasm pesa unos 2,6 MiB sin compresión. La voz depende del dispositivo. Usa HTTPS y conserva el cambio a WebSocket en `/live/assistance` por WSS. Sustituye el rol ficticio por permisos de servidor. Para edición compartida consulta la sección de publicación desde Studio. Compara los bytes transferidos por Live.wasm y el modelo opcional en Red. Consulta las desconexiones en Diagnóstico de la prueba antes de reintentar.
+
 ## Elige la arquitectura
 
 Empieza con una tarea pequeña. En Contactos, la persona pregunta «¿Cómo creo un contacto?». La guía debe encontrar el botón correcto, esperar a que la persona lo pulse y reconocer que se abrió el editor. **Ese es el primer resultado verificable.** Guardar el contacto pertenece a otro paso y exige los permisos del producto.
@@ -69,18 +114,18 @@ Console.WriteLine(json);
 
 ### Solución base con NetWasm
 
-El [SDK de Interactive Assistance](https://github.com/ValdtechSSO/DnetInteractiveAssistance.SDK) es público. Esta guía usa la [versión preliminar v0.1.0-preview.2](https://github.com/ValdtechSSO/DnetInteractiveAssistance.SDK/releases/tag/v0.1.0-preview.2), que incluye el código fuente, un manifiesto y las sumas SHA-256. Los paquetes se compilan en local. Studio es un editor privado opcional.
+El [SDK de Interactive Assistance](https://github.com/ValdtechSSO/DnetInteractiveAssistance.SDK) es público. Esta guía usa la [versión preliminar v0.1.0-preview.3](https://github.com/ValdtechSSO/DnetInteractiveAssistance.SDK/releases/tag/v0.1.0-preview.3), que incluye el código fuente, un manifiesto y las sumas SHA-256. El kit incluye los paquetes. Para compilar desde fuentes, sigue estos pasos.
 
 Abre una terminal en una carpeta vacía con Git, Bash, el SDK de .NET 11.0.1xx y el runtime de .NET 10. El primer bloque descarga la revisión compatible de SemaTrail y prueba el núcleo y el protocolo.
 
 ```sh
-git clone --branch v0.1.0-preview.2 --depth 1 https://github.com/ValdtechSSO/DnetInteractiveAssistance.SDK.git
+git clone --branch v0.1.0-preview.3 --depth 1 https://github.com/ValdtechSSO/DnetInteractiveAssistance.SDK.git
 cd DnetInteractiveAssistance.SDK
 deps="$(mktemp -d)"
 tools/bootstrap.sh core "$deps"
 ```
 
-Para incluir la interfaz, revisa los [requisitos y licencias de NetWasm y Dnet](https://github.com/ValdtechSSO/DnetInteractiveAssistance.SDK/blob/v0.1.0-preview.2/README.es.md#ejecutar-la-aplicación). En la misma terminal, descarga la revisión compatible de Dnet, compila los paquetes y abre el ejemplo.
+Para incluir la interfaz, revisa los [requisitos y licencias de NetWasm y Dnet](https://github.com/ValdtechSSO/DnetInteractiveAssistance.SDK/blob/v0.1.0-preview.3/README.es.md#ejecutar-la-aplicación). En la misma terminal, descarga la revisión compatible de Dnet, compila los paquetes y abre el ejemplo.
 
 ```sh
 tools/bootstrap.sh full "$deps"
@@ -246,12 +291,13 @@ Alterna la captura inicial y selecciona una flecha para leer el mensaje que viaj
 
 ## Publica desde Studio
 
-Puedes distribuir archivos versionados con el host o, si tienes acceso, usar `DnetInteractiveAssistance.Studio` para revisar y publicar una edición compartida. En el segundo caso, conserva los datos de negocio en el producto y concede al host acceso de lectura al catálogo publicado.
+Puedes distribuir archivos versionados con el host o usar [SemaTrail Studio](https://github.com/ValdtechSSO/SemaTrail.Studio) para revisar y publicar una edición compartida. En el segundo caso, conserva los datos de negocio en el producto y concede al host acceso de lectura al catálogo publicado.
 
-1. Configura `ConnectionStrings:Studio` y `FunctionalMapTenant` en el servidor de Studio. Compila con `tools/build.sh` y arranca con `tools/studio.sh` desde ese proyecto. Mantén la configuración privada fuera del repositorio.
-2. Registra el mapa y las fuentes de la misma revisión. Configura `FunctionalMapBindings__0` con la ruta del `binding.json` del producto. El contrato fija aplicación, versión, idioma, revisión, huellas y permisos de las funciones. Reinicia Studio tras cambiar el contrato.
-3. Importa el mapa, revisa las diferencias y edita los textos y la secuencia. Crea un candidato, comprueba el mapa con los controles instalados y publica cuando la verificación termine. Conserva la edición anterior para revertir.
-4. En el adaptador de referencia usa `Map:Mode=Published` y `ConnectionStrings:FunctionalMap`. Selecciona la edición al iniciar cada sesión. Fija su mapa y su edición de audio por separado. Los audios pueden cambiar aunque el mapa conserve su identificador.
+### Contactos con edición compartida
+
+1. Ejecuta `dotnet Studio.Server.dll` desde la carpeta portable, con `Samples=false`, una base PostgreSQL exclusiva en `ConnectionStrings__Studio` y usuarios de prueba. El lanzador `start.sh` aísla la configuración local. No carga esa conexión.
+2. Antes de iniciar Studio, genera con `dotnet artifacts/reference/Reference.dll contract` las tres entradas de configuración de la aplicación. Define la misma organización en el host y la terminal de gestión con `TRAIL_TENANT`. Importa el proyecto y prepara y selecciona la edición en un host de prueba.
+3. Comprueba los dos idiomas. Con una cuenta limitada de tipo `adapter` ejecuta `bridge verify "$ID"` y activa la edición en Studio. Arranca el host compartido con `TRAIL_SHARED=1`, el mismo estado privado y la cuenta adaptadora. Conserva la edición anterior para revertir. Sigue el [recorrido completo](https://github.com/ValdtechSSO/SemaTrail/blob/main/website/contacts/STUDIO.md).
 
 ### Registra el producto
 

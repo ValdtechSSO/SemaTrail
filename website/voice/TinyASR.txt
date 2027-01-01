@@ -1,0 +1,10 @@
+SemaTrail demo · On-device dictation
+
+TinyASR WebAssembly engine and language models
+https://github.com/dkaraush/tinyasr
+https://huggingface.co/TelegramMessenger/TinyASR
+Apache License 2.0 (see ../LICENSE.txt)
+
+Silero VAD
+https://github.com/snakers4/silero-vad
+MIT License (see Silero-VAD.txt)

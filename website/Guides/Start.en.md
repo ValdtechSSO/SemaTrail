@@ -50,4 +50,4 @@ On the [application channel](/runtime), the UI and controller agree on session c
 
 Build the [Node.js SDK and .NET contracts](/packages) from source. Packages for this draft are not yet published on npm or NuGet.
 
-To add guidance to your app, start with the [Interactive Assistance SDK](https://github.com/ValdtechSSO/DnetInteractiveAssistance.SDK) and its [source preview v0.1.0-preview.2](https://github.com/ValdtechSSO/DnetInteractiveAssistance.SDK/releases/tag/v0.1.0-preview.2). The [implementation guide](/implementations) connects the widget, host and task map.
+To add guidance to your app, start with the [Interactive Assistance SDK](https://github.com/ValdtechSSO/DnetInteractiveAssistance.SDK) and its [source preview v0.1.0-preview.3](https://github.com/ValdtechSSO/DnetInteractiveAssistance.SDK/releases/tag/v0.1.0-preview.3). The [implementation guide](/implementations) connects the widget, host and task map.

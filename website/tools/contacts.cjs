@@ -1,0 +1,65 @@
+// Usage: node tools/contacts.cjs <combined site or standalone host> [--standalone]
+const { chromium, webkit } = require(process.env.PLAYWRIGHT_PATH || "playwright");
+const assert = require("node:assert/strict");
+const origin = new URL(process.argv[2]).origin;
+const standalone = process.argv.includes("--standalone");
+
+async function run(engine) {
+  const browser = await engine.launch();
+  try {
+    for (const lang of ["es", "en"]) {
+      const prefix = lang === "es" ? "/es/" : "/";
+      const page = await browser.newPage({ reducedMotion:"reduce" });
+      page.setDefaultTimeout(12000);
+      const errors = [];
+      page.on("pageerror", e => errors.push(e.message));
+      page.on("request", r => {
+        if (new URL(r.url()).origin !== origin || r.url().includes("/tinyasr/")) errors.push(r.url());
+      });
+      const fits = async () => assert.ok(await page.evaluate(() =>
+        document.documentElement.scrollWidth <= innerWidth + 1), page.url());
+      if (!standalone) {
+        for (const route of ["", "implementations"]) {
+          await page.goto(origin + prefix + route);
+          await page.waitForSelector("[data-ready]");
+          for (const width of [360, 1280]) {
+            await page.setViewportSize({width,height:820});
+            await fits();
+            if (process.env.SCREEN && !route && lang === "es")
+              await page.screenshot({path:process.env.SCREEN + "/home" + width + ".png"});
+          }
+          if (!route) assert.equal(await page.locator(".journeys a:visible").count(),4);
+        }
+      }
+      for (const widget of [false,true]) {
+        await page.goto(origin + "/live/?lang=" + lang + (widget ? "&widget=1" : ""));
+        await page.waitForSelector("#connection.ready");
+        for (const width of [375,1280]) {
+          await page.setViewportSize({width,height:820});
+          await fits();
+        }
+        assert.equal(await page.locator(".ia-toggle:visible").count(),Number(widget));
+        assert.equal(await page.locator("#question").count(),Number(!widget));
+        if (widget) await page.click(".ia-toggle");
+        await page.fill(widget ? ".ia-input" : "#question",lang === "es" ?
+          "¿Cómo creo un contacto?" : "How do I create a contact?");
+        await page.click(widget ? ".ia-send" : "#send");
+        await page.waitForSelector("#create[data-ia-target]");
+        if (widget && process.env.SCREEN) await page.screenshot({path:process.env.SCREEN + "/widget.png"});
+        await page.click("#create");
+        await page.waitForSelector("#name[data-ia-target]");
+        await page.goto(origin + "/live/?lang=" + lang + "&role=reader" + (widget ? "&widget=1" : ""));
+        await page.waitForSelector("#connection.ready");
+        assert.equal(await page.locator("#create").count(),0);
+      }
+      assert.deepEqual(errors,[]);
+      console.log(engine.name(),lang,"panel + widget, editor + reader OK");
+      await page.close();
+    }
+  } finally { await browser.close(); }
+}
+
+(async () => {
+  await run(chromium);
+  if (process.env.WEBKIT === "1") await run(webkit);
+})().catch(error => { console.error(error); process.exitCode = 1; });

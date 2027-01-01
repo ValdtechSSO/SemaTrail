@@ -1,0 +1,7 @@
+<Project>
+  <ItemGroup>
+    <EmbeddedResource Include="../StudioBridge/projects/*.json" LogicalName="%(Filename)%(Extension)" />
+    <Compile Include="../StudioBridge/*.cs" />
+    <PackageReference Include="InteractiveAssistance.FunctionalMap.Contracts" Version="$(AssistanceVersion)" />
+  </ItemGroup>
+</Project>

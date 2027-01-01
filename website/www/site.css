@@ -149,3 +149,8 @@ aside strong{color:var(--ink)}
   .bar .brand{gap:7px}.profile-grid a{padding-block:16px}.one{left:7%}.two{top:37%}.three{left:81%}
 }
 @media(max-width:370px){.actions a{font-size:.82rem;padding-inline:10px}.brand{font-size:1.2rem}}
+.intro .journeys{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px;max-width:29rem;margin-bottom:12px}
+.journeys a{display:flex;padding-inline:6px;text-align:center}
+.journeys a:nth-child(n+3){min-height:44px;text-decoration:underline;text-underline-offset:5px;text-decoration-color:#9caca0}
+.journeys a:nth-child(n+3):hover{background:#e8ede7}
+@media(max-width:430px){.intro .journeys{grid-template-columns:1fr}.journeys a{min-height:44px}}

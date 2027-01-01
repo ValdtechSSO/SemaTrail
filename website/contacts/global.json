@@ -1,0 +1,4 @@
+{
+  "sdk": { "version": "11.0.100", "rollForward": "latestPatch", "allowPrerelease": false },
+  "msbuild-sdks": { "NetWasm.Sdk": "0.18.1" }
+}

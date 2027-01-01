@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
-cd "$(dirname "$0")"
+# Keep the MSBuild project graph on one physical path, including macOS /var aliases.
+cd -P "$(dirname "$0")"
 rm -rf -- out/web out/site
 dotnet publish Client -c Release -o "$PWD/out/web"
 dotnet publish Server -c Release -p:UseAppHost=false -p:DebugType=None -o "$PWD/out/site"
@@ -20,3 +21,4 @@ cp -R Reference/schemas/0.3.0 out/site/wwwroot/schemas/
 cp LICENSE.txt out/site/wwwroot/
 cp -R LICENSES out/site/wwwroot/
 cp THIRD_PARTY.md out/site/wwwroot/THIRD_PARTY.txt
+python3 tools/contacts.py

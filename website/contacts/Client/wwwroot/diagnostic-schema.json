@@ -1,0 +1,28 @@
+{
+  "events": [
+    "test.start", "test.end", "page.open", "page.ready", "page.leave", "page.role", "page.language", "page.reset",
+    "app.startFailed", "app.error", "app.rejection", "channel.connecting", "channel.closed", "channel.failed",
+    "channel.stopped", "channel.offline", "channel.interrupted", "channel.openFailed", "channel.protocolError",
+    "channel.clientEnd", "channel.hostEnd", "channel.retry", "channel.recovered", "channel.exhausted", "network.offline",
+    "form.created", "form.updated", "form.invalid", "question.invalid", "question.failed",
+    "ui.create", "ui.edit", "ui.save", "ui.cancel", "ui.star", "ui.filter", "ui.change",
+    "ui.suggestion", "ui.stop", "ui.tasks", "ui.answer",
+    "voice.on", "voice.off", "voice.unavailable", "voice.request", "voice.start", "voice.end", "voice.cancel", "voice.error",
+    "mic.request", "mic.start", "mic.stop", "mic.denied", "mic.error", "mic.limit",
+    "dictation.prepare", "dictation.download", "dictation.ready", "dictation.unavailable",
+    "dictation.request", "dictation.draft", "dictation.empty", "dictation.cancel", "dictation.error",
+    "sessionStart", "sessionReady", "sessionEnd", "userMessage", "uiSnapshot", "stateChanged", "agentCommand",
+    "commandResult", "commandAcknowledged", "userIntervention", "pause", "resume", "cancel", "protocolError", "resyncRequired", "event"
+  ],
+  "actions": [
+    "getUiState", "getAvailableActions", "navigate", "highlight", "moveCursor", "explain", "executeSequence",
+    "waitForUser", "activate", "fillField", "invokeAction", "stop"
+  ],
+  "targets": ["create", "name", "email", "company", "save", "search", "all", "customers", "leads", "stars", "client", "lead"],
+  "statuses": ["Succeeded", "Rejected", "Failed", "TimedOut", "Cancelled", "OutcomeUnknown"],
+  "errors": [
+    "TargetNotFound", "TargetAmbiguous", "TargetDisabled", "TargetNotVisible", "StaleState", "ActionNotRegistered",
+    "UnsupportedMode", "NotAuthorized", "Timeout", "UserInterrupted", "SessionExpired", "VersionMismatch",
+    "ConnectionLost", "OutcomeUnknown", "InvalidMessage", "SequenceConflict", "ActionFailed", "Unknown"
+  ]
+}

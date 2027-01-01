@@ -1,0 +1,57 @@
+using System.Runtime.InteropServices.JavaScript;
+using Dnet.NetWasm;
+using Dnet.NetWasm.Assistance;
+using InteractiveAssistance.Browser.NetWasm;
+using NetWasm.UI;
+using NetWasm.UI.Browser;
+
+namespace Live;
+
+public sealed record Session(bool English, bool Reader, string AppId, bool Widget);
+
+public static partial class Program
+{
+    public static void Main() { }
+
+    // One instance per NetWasm page. Reuse the SDK service and its in-flight opening.
+    internal static DnetAssistanceService? Guide { get; set; }
+
+    [JSExport("reconnect")]
+    public static void Reconnect()
+    {
+        if (Guide is { IsActive: false } guide) _ = OpenAsync(guide);
+    }
+
+    private static async Task OpenAsync(DnetAssistanceService guide)
+    {
+        try { await guide.ConnectAsync(); }
+        catch (Exception) { ObservedChannel.Activity("channel.failed"); }
+    }
+
+    [JSExport("start")]
+    public static void Start(string endpoint, string locale, bool reader, bool projects, bool widget)
+    {
+        var appId = projects ? "projects" : "contacts";
+        var services = new Services().AddDnet(locale).Add(new Session(locale == "en-US", reader, appId, widget));
+        services.AddDnetAssistance(options =>
+        {
+            options.AppId = appId;
+            options.AppVersion = "1";
+            options.Locale = locale;
+            options.Connect = async ct =>
+            {
+                ObservedChannel.Activity("channel.connecting");
+                try
+                {
+                    return new ObservedChannel(await BrowserWebSocketChannel.ConnectAsync(new Uri(endpoint), ct));
+                }
+                catch
+                {
+                    ObservedChannel.Activity(ct.IsCancellationRequested ? "channel.closed" : "channel.failed");
+                    throw;
+                }
+            };
+        });
+        BrowserApp.Start(new App(), services, "#app");
+    }
+}
