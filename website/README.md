@@ -1,6 +1,6 @@
 # SemaTrail website
 
-The **Live demo** menu opens the [Contacts sandbox](https://sematrail.com/live/?lang=en) in the selected language. Local documentation builds redirect this link to the hosted sandbox. The existing [protocol walkthrough](https://sematrail.com/flow) runs independently.
+The **Live demo** menu opens the [business demo](https://sematrail.com/live/?lang=en) in the selected language. Local documentation builds redirect this link to the hosted sandbox. The existing [protocol walkthrough](https://sematrail.com/flow) runs independently.
 
 To run Contacts independently, follow [English](contacts/README.md) or [Español](contacts/README.es.md). To serve both the website and Contacts locally, prepare the kit with controls as described there. From this directory use Python 3.9+, Bash and the same .NET tools.
 
@@ -9,7 +9,7 @@ bash build-contacts.sh /absolute/path/to/kit
 (cd out/site && dotnet Server.dll --urls http://127.0.0.1:8080)
 ```
 
-Open [the panel](http://127.0.0.1:8080/live/?lang=en) or [the SDK widget](http://127.0.0.1:8080/live/?lang=es&widget=1). Both use text by default. To enable local speech on the custom panel, pass a second argument pointing to the four model and engine files listed with checksums in [build-contacts.sh](build-contacts.sh). Review [third-party notices](THIRD_PARTY.md) before distribution. No speech models enter the source ZIP. Run [the CI walkthrough](tools/verify-contacts.sh) in a fresh checkout with Playwright available. The website build only bundles files listed in [the source manifest](tools/contacts.txt).
+Open [the demo](http://127.0.0.1:8080/live/?lang=en). The official SDK widget is the default. Choose **Use custom panel** to switch in place. To enable optional local speech in both views, pass a second argument pointing to the four model and engine files listed with checksums in [build-contacts.sh](build-contacts.sh). Review [third-party notices](THIRD_PARTY.md) before distribution. No speech models enter the source ZIP. Run [the CI walkthrough](tools/verify-contacts.sh) in a fresh checkout with Playwright available. The website build only bundles files listed in [the source manifest](tools/contacts.txt).
 
 The build sets `SEMATRAIL_LIVE_PROJECT` to an absolute project path providing `LiveDemo.Map(WebApplication)`, runs the website build and installs the published client under `out/site/wwwroot/live/`. Use the combined package on sematrail.com. The documentation-only build does not contain the live application.
 

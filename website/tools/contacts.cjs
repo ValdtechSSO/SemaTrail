@@ -32,7 +32,7 @@ async function run(engine) {
         }
       }
       for (const widget of [false,true]) {
-        await page.goto(origin + "/live/?lang=" + lang + (widget ? "&widget=1" : ""));
+        await page.goto(origin + "/live/?lang=" + lang + (widget ? "" : "&widget=0"));
         await page.waitForSelector("#connection.ready");
         for (const width of [375,1280]) {
           await page.setViewportSize({width,height:820});
@@ -47,10 +47,23 @@ async function run(engine) {
         await page.waitForSelector("#create[data-ia-target]");
         if (widget && process.env.SCREEN) await page.screenshot({path:process.env.SCREEN + "/widget.png"});
         await page.click("#create");
-        await page.waitForSelector("#name[data-ia-target]");
-        await page.goto(origin + "/live/?lang=" + lang + "&role=reader" + (widget ? "&widget=1" : ""));
+        await page.waitForSelector(".record-pane #name[data-ia-target]");
+        await page.fill("#name", "Demo Vega");
+        await page.press("#name", "Tab");
+        await page.waitForSelector("#email[data-ia-target]");
+        await page.fill("#email", "demo@example.com");
+        await page.press("#email", "Tab");
+        await page.waitForSelector("#save[data-ia-target]");
+        await page.click("#save");
+        await page.waitForSelector(".record-pane", {state:"detached"});
+        await page.waitForSelector(".grid-host .blg-arcadia-theme .identity strong:text-is('Demo Vega')");
+        if (widget) await page.click(".ia-close");
+        await page.click("#mode");
+        await page.waitForSelector(widget ? "#question" : ".ia-toggle");
+        assert.equal(await page.locator(".identity strong").first().innerText(),"Demo Vega");
+        await page.goto(origin + "/live/?lang=" + lang + "&role=reader" + (widget ? "" : "&widget=0"));
         await page.waitForSelector("#connection.ready");
-        assert.equal(await page.locator("#create").count(),0);
+        assert.equal(await page.locator("#create, [id^=edit-]").count(),0);
       }
       assert.deepEqual(errors,[]);
       console.log(engine.name(),lang,"panel + widget, editor + reader OK");

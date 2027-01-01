@@ -42,7 +42,7 @@ An external consumer offers `sematrail.consumer.v1` during the WebSocket handsha
 
 ## 5. Guide someone inside an application
 
-On the [application channel](/runtime), the UI and controller agree on session capabilities. Use the [interactive demo](/flow) to compare a first question with and without UI state.
+On the [application channel](/runtime), the UI and controller agree on session capabilities. Use the [protocol walkthrough](/flow) to compare a first question with and without UI state.
 
 1. If the controller advertises `stateOnQuestion`, the UI can include a complete, current snapshot in the first `userMessage`. If it is absent or stale and the controller needs an observation, it requests `getUiState`.
 2. When the UI offers `sequences` and the controller accepts `executeSequence` in guided mode, one command groups `moveCursor`, `highlight`, `explain` and `waitForUser`. The explanation can appear while the cursor moves. The person decides whether to click.

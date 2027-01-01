@@ -75,7 +75,7 @@ for (const prefix of ["/", "/es/"]) {
   for (const href of ["/live/?lang=" + lang, prefix + "implementations", prefix + "implementations#studio", prefix + "community"])
     assert.ok(journeys.includes('href="' + href + '"'), prefix + href);
   for (const token of [download, download + ".sha256", "/downloads/contacts.json", 'class="exchange"',
-    'id="studio"', 'widget=1', "SemaTrail.NetWasm-0.1.0-preview.4.zip", "SemaTrail.Studio-portable-0.1.0-preview.1.zip"])
+     'id="studio"', 'href="/live/?lang=' + lang + '"', 'BlgGrid', 'DnetFloatingPanel', "SemaTrail.NetWasm-0.1.0-preview.4.zip", "SemaTrail.Studio-portable-0.1.0-preview.1.zip"])
     assert.ok(guide.includes(token), prefix + token);
   for (const [,file,line] of guide.matchAll(/SemaTrail\/blob\/main\/website\/contacts\/([\w./-]+)(?:#L(\d+))?/g)) {
     const body = source("website/contacts/" + file);

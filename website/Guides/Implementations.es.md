@@ -1,6 +1,16 @@
 ## Ejecuta Contactos
 
-[Probar el panel personalizado](/live/?lang=es) · [Probar el widget del SDK](/live/?lang=es&widget=1) · [Descargar el ejemplo](/downloads/SemaTrail.Contacts.zip) · [SHA-256](/downloads/SemaTrail.Contacts.zip.sha256)
+| Aplicación | SDK | Estado |
+| --- | --- | --- |
+| [Demo de gestión](/live/?lang=es) | 0.1.0-preview.4 | En producción |
+
+La demo abre Contactos con el widget oficial. Pulsa el icono naranja de ayuda y pregunta «¿Cómo creo un empleado?». La guía te mostrará el menú y los campos de la ficha. También puedes crear clientes y artículos, ordenar columnas, buscar y editar. Usa datos ficticios. Al recargar se recuperan los registros originales.
+
+Elige **Usar panel personalizado** para cambiar la presentación sin perder los registros de la pestaña. **Usar widget oficial** vuelve a la vista inicial. En la web, la voz empieza apagada. El altavoz usa una voz local disponible. Para dictar, pulsa el micrófono y confirma la descarga de TinyASR. Revisa el borrador antes de enviarlo. La guía recibe la pregunta enviada y el audio permanece en el dispositivo.
+
+La aplicación usa el tema Modern de DnetNetWasmUI con los colores de SemaTrail. El grid y el panel lateral (`Client/DirectoryGrid.cs`) usan `BlgGrid` y `DnetFloatingPanel` dentro de `DesktopLayout`. La descarga independiente funciona en modo texto y obtiene el tema durante la compilación.
+
+[Descargar el ejemplo](/downloads/SemaTrail.Contacts.zip) · [SHA-256](/downloads/SemaTrail.Contacts.zip.sha256)
 
 SemaTrail 0.7.0 (borrador) · [SDK NetWasm 0.1.0-preview.4](https://github.com/ValdtechSSO/DnetInteractiveAssistance.SDK/releases/download/v0.1.0-preview.4/SemaTrail.NetWasm-0.1.0-preview.4.zip) · NetWasm.Sdk 0.18.1 · NetWasm.UI 0.25.0 · DnetNetWasmUI `9483396`.
 
@@ -15,11 +25,11 @@ bash build-reference.sh "$PWD/kit"
 ASPNETCORE_URLS=http://127.0.0.1:5469 dotnet artifacts/reference/Reference.dll
 ```
 
-Abre `http://127.0.0.1:5469/live/?lang=es&widget=1`. Abre la ayuda y pregunta «¿Cómo creo un contacto?». Debería señalarse el botón. Púlsalo, escribe un nombre y un correo ficticios, pulsa Tab tras cada campo y guarda. Añade `&role=reader` a la URL y comprueba que ya no puedes crear contactos. El ejemplo local usa solo texto. Al recargar se restablecen los contactos.
+Abre `http://127.0.0.1:5469/live/?lang=es`. Abre la ayuda y pregunta «¿Cómo creo un contacto?». Debería señalarse el botón. Púlsalo, escribe un nombre y un correo ficticios, pulsa Tab tras cada campo y guarda. Añade `&role=reader` a la URL y comprueba que ya no puedes crear contactos. El ejemplo local usa solo texto. Al recargar se restablecen los contactos.
 
 ## Del clic al código
 
-[Conectar](https://github.com/ValdtechSSO/SemaTrail/blob/main/website/contacts/Client/Program.cs) · [WebSocket y permisos](https://github.com/ValdtechSSO/SemaTrail/blob/main/website/contacts/Public/LiveDemo.cs) · [Selección de la guía](https://github.com/ValdtechSSO/SemaTrail/blob/main/website/contacts/StudioBridge/StudioBridge.cs) · [Nuevo contacto](https://github.com/ValdtechSSO/SemaTrail/blob/main/website/contacts/Client/App.nwui#L26) · [Nombre](https://github.com/ValdtechSSO/SemaTrail/blob/main/website/contacts/Client/App.nwui#L76) · [Correo](https://github.com/ValdtechSSO/SemaTrail/blob/main/website/contacts/Client/App.nwui#L77) · [Guardar](https://github.com/ValdtechSSO/SemaTrail/blob/main/website/contacts/Client/App.cs#L104) · [Búsqueda y filtros](https://github.com/ValdtechSSO/SemaTrail/blob/main/website/contacts/Client/App.nwui#L35) · [Favoritos](https://github.com/ValdtechSSO/SemaTrail/blob/main/website/contacts/Client/App.nwui#L46)
+[Conectar](https://github.com/ValdtechSSO/SemaTrail/blob/main/website/contacts/Client/Program.cs) · [WebSocket y permisos](https://github.com/ValdtechSSO/SemaTrail/blob/main/website/contacts/Public/LiveDemo.cs) · [Selección de la guía](https://github.com/ValdtechSSO/SemaTrail/blob/main/website/contacts/StudioBridge/StudioBridge.cs) · [Nuevo contacto](https://github.com/ValdtechSSO/SemaTrail/blob/main/website/contacts/Client/App.nwui#L58) · [Nombre](https://github.com/ValdtechSSO/SemaTrail/blob/main/website/contacts/Client/App.nwui#L172) · [Correo](https://github.com/ValdtechSSO/SemaTrail/blob/main/website/contacts/Client/App.nwui#L173) · [Guardar](https://github.com/ValdtechSSO/SemaTrail/blob/main/website/contacts/Client/App.cs#L193) · [Búsqueda y filtros](https://github.com/ValdtechSSO/SemaTrail/blob/main/website/contacts/Client/App.nwui#L64) · [Favoritos](https://github.com/ValdtechSSO/SemaTrail/blob/main/website/contacts/Client/App.nwui#L76)
 
 :::exchange
 

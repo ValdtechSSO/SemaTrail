@@ -37,7 +37,7 @@ LiveDemo.Map(app);
 app.MapGet("/live/", (HttpRequest request) =>
     request.Host.Host.Equals("sematrail.com", StringComparison.OrdinalIgnoreCase)
         ? Results.StatusCode(503)
-        : Results.Redirect("https://sematrail.com/live/?lang=" + (request.Query["lang"] == "es" ? "es" : "en") + (request.Query["widget"] == "1" ? "&widget=1" : "")));
+        : Results.Redirect("https://sematrail.com/live/?lang=" + (request.Query["lang"] == "es" ? "es" : "en") + (request.Query["widget"] == "0" ? "&widget=0" : "")));
 #endif
 var mime = new FileExtensionContentTypeProvider();
 mime.Mappings[".sha256"]="text/plain";

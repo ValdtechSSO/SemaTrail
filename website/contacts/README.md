@@ -17,9 +17,15 @@ bash build-reference.sh "$PWD/kit"
 ASPNETCORE_URLS=http://127.0.0.1:5469 dotnet artifacts/reference/Reference.dll
 ```
 
-Open `http://127.0.0.1:5469/live/?lang=en&widget=1`. Open help and ask “How do I create a contact?”. The button should light up. Click it, enter a fictional name and email, press Tab after each and save. Reload with `role=reader` appended with `&` and check that creation is unavailable. The local example uses text only. Reloading resets contacts.
+Open `http://127.0.0.1:5469/live/?lang=en`. Open help and ask “How do I create a contact?”. The button should light up. Click it, enter a fictional name and email, press Tab after each and save. Reload with `role=reader` appended with `&` and check that creation is unavailable. The local example uses text only. Reloading resets contacts.
 
-[Connect](Client/Program.cs) · [WebSocket and permissions](Public/LiveDemo.cs) · [Guide selection](StudioBridge/StudioBridge.cs) · [New contact](Client/App.nwui#L26) · [Name](Client/App.nwui#L76) · [Email](Client/App.nwui#L77) · [Save](Client/App.cs#L104) · [Search and filters](Client/App.nwui#L35) · [Favorites](Client/App.nwui#L46)
+[Connect](Client/Program.cs) · [WebSocket and permissions](Public/LiveDemo.cs) · [Guide selection](StudioBridge/StudioBridge.cs) · [New contact](Client/App.nwui#L58) · [Name](Client/App.nwui#L172) · [Email](Client/App.nwui#L173) · [Save](Client/App.cs#L193) · [Search and filters](Client/App.nwui#L64) · [Favorites](Client/App.nwui#L76)
+
+The demo opens Contacts with the official widget. Select the orange help icon and ask “How do I create an employee?” The guide points to the menu and the fields in the side panel. You can also add customers and items, sort columns, search and edit. Use sample data. Reloading restores the original records.
+
+Choose **Use custom panel** to switch views without losing the records in this tab. Choose **Use official widget** to switch back. On the site, narration starts off. The speaker uses an available local voice. To dictate, select the microphone and confirm the TinyASR download. Review the draft before sending it. The guide receives the submitted question and audio stays on the device.
+
+The app uses the DnetNetWasmUI Modern theme in SemaTrail colors. [The grid and side panel](Client/DirectoryGrid.cs) use `BlgGrid` and `DnetFloatingPanel` within `DesktopLayout`. The standalone download runs in text mode and fetches the theme at build time.
 
 ## Studio
 

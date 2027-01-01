@@ -2,13 +2,13 @@
   "schema": 1,
   "app": "contacts",
   "build": "1",
-  "revision": "contacts-live-1",
+  "revision": "contacts-live-2",
   "languages": [
     {
       "surface": {
         "schemaVersion": 1,
         "appId": "contacts",
-        "sourceRevision": "contacts-live-1",
+        "sourceRevision": "contacts-live-2",
         "views": [
           {
             "name": "contacts",
@@ -23,7 +23,7 @@
             },
             "shownIn": [],
             "file": "Client/App.nwui",
-            "line": 22
+            "line": 54
           },
           {
             "name": "contacts.form",
@@ -38,7 +38,7 @@
               "contacts"
             ],
             "file": "Client/App.nwui",
-            "line": 74
+            "line": 168
           }
         ],
         "actions": [
@@ -62,7 +62,7 @@
               "messages": []
             },
             "file": "Client/App.nwui",
-            "line": 26
+            "line": 58
           },
           {
             "id": "contacts.form/name",
@@ -82,7 +82,7 @@
               "messages": []
             },
             "file": "Client/App.nwui",
-            "line": 76
+            "line": 172
           },
           {
             "id": "contacts.form/email",
@@ -102,7 +102,7 @@
               "messages": []
             },
             "file": "Client/App.nwui",
-            "line": 77
+            "line": 173
           },
           {
             "id": "contacts.form/save",
@@ -122,7 +122,7 @@
               "messages": []
             },
             "file": "Client/App.nwui",
-            "line": 87
+            "line": 185
           },
           {
             "id": "contacts/all",
@@ -142,7 +142,7 @@
               "messages": []
             },
             "file": "Client/App.nwui",
-            "line": 43
+            "line": 73
           },
           {
             "id": "contacts/search",
@@ -150,7 +150,7 @@
             "kind": "input",
             "element": "input",
             "event": "input",
-            "label": "Buscar por nombre, correo o empresa",
+            "label": "Buscar en contactos",
             "path": [],
             "required": false,
             "repeatedOver": [],
@@ -162,7 +162,7 @@
               "messages": []
             },
             "file": "Client/App.nwui",
-            "line": 37
+            "line": 67
           },
           {
             "id": "contacts/stars",
@@ -182,7 +182,7 @@
               "messages": []
             },
             "file": "Client/App.nwui",
-            "line": 46
+            "line": 76
           },
           {
             "id": "contacts/customers",
@@ -202,14 +202,180 @@
               "messages": []
             },
             "file": "Client/App.nwui",
-            "line": 44
+            "line": 74
+          },
+          {
+            "id": "contacts/nav-contacts",
+            "view": "contacts",
+            "kind": "click",
+            "element": "button",
+            "event": "click",
+            "label": "Abrir Contactos",
+            "path": [],
+            "required": false,
+            "repeatedOver": [],
+            "conditions": [],
+            "effects": {
+              "calls": [],
+              "opens": [],
+              "navigates": [],
+              "messages": []
+            },
+            "file": "Client/App.nwui",
+            "line": 32
+          },
+          {
+            "id": "contacts/nav-customers",
+            "view": "contacts",
+            "kind": "click",
+            "element": "button",
+            "event": "click",
+            "label": "Abrir Clientes",
+            "path": [],
+            "required": false,
+            "repeatedOver": [],
+            "conditions": [],
+            "effects": {
+              "calls": [],
+              "opens": [],
+              "navigates": [],
+              "messages": []
+            },
+            "file": "Client/App.nwui",
+            "line": 33
+          },
+          {
+            "id": "contacts/create-customers",
+            "view": "contacts",
+            "kind": "click",
+            "element": "button",
+            "event": "click",
+            "label": "Nuevo cliente",
+            "path": [],
+            "required": false,
+            "repeatedOver": [],
+            "conditions": [],
+            "effects": {
+              "calls": [],
+              "opens": [
+                "contacts.form"
+              ],
+              "navigates": [],
+              "messages": []
+            },
+            "file": "Client/App.nwui",
+            "line": 58
+          },
+          {
+            "id": "contacts/nav-employees",
+            "view": "contacts",
+            "kind": "click",
+            "element": "button",
+            "event": "click",
+            "label": "Abrir Empleados",
+            "path": [],
+            "required": false,
+            "repeatedOver": [],
+            "conditions": [],
+            "effects": {
+              "calls": [],
+              "opens": [],
+              "navigates": [],
+              "messages": []
+            },
+            "file": "Client/App.nwui",
+            "line": 34
+          },
+          {
+            "id": "contacts/create-employees",
+            "view": "contacts",
+            "kind": "click",
+            "element": "button",
+            "event": "click",
+            "label": "Nuevo empleado",
+            "path": [],
+            "required": false,
+            "repeatedOver": [],
+            "conditions": [],
+            "effects": {
+              "calls": [],
+              "opens": [
+                "contacts.form"
+              ],
+              "navigates": [],
+              "messages": []
+            },
+            "file": "Client/App.nwui",
+            "line": 58
+          },
+          {
+            "id": "contacts/nav-items",
+            "view": "contacts",
+            "kind": "click",
+            "element": "button",
+            "event": "click",
+            "label": "Abrir Artículos",
+            "path": [],
+            "required": false,
+            "repeatedOver": [],
+            "conditions": [],
+            "effects": {
+              "calls": [],
+              "opens": [],
+              "navigates": [],
+              "messages": []
+            },
+            "file": "Client/App.nwui",
+            "line": 35
+          },
+          {
+            "id": "contacts/create-items",
+            "view": "contacts",
+            "kind": "click",
+            "element": "button",
+            "event": "click",
+            "label": "Nuevo artículo",
+            "path": [],
+            "required": false,
+            "repeatedOver": [],
+            "conditions": [],
+            "effects": {
+              "calls": [],
+              "opens": [
+                "contacts.form"
+              ],
+              "navigates": [],
+              "messages": []
+            },
+            "file": "Client/App.nwui",
+            "line": 58
+          },
+          {
+            "id": "contacts.form/phone",
+            "view": "contacts.form",
+            "kind": "input",
+            "element": "input",
+            "event": "input",
+            "label": "Precio (€)",
+            "path": [],
+            "required": true,
+            "repeatedOver": [],
+            "conditions": [],
+            "effects": {
+              "calls": [],
+              "opens": [],
+              "navigates": [],
+              "messages": []
+            },
+            "file": "Client/App.nwui",
+            "line": 175
           }
         ],
         "endpoints": [],
         "jobs": [],
         "gaps": [],
         "links": {},
-        "fingerprint": "4f09c98ef422cc4f9e62f7795ec489a580f3a8b1045a9dd985685ec3374ea0e0"
+        "fingerprint": "30084a7d18690978f81cd1ee2824be590734eb9bff3ba369c40c7772e4179ff5"
       },
       "guide": {
         "schemaVersion": 1,
@@ -228,8 +394,7 @@
               "nuevo contacto",
               "añadir contacto",
               "alta de contacto",
-              "cómo creo un contacto",
-              "crear cliente"
+              "cómo creo un contacto"
             ],
             "steps": [
               {
@@ -326,6 +491,129 @@
             ],
             "result": "Solo aparecen contactos de tipo cliente.",
             "goal": "Filtrar por clientes."
+          },
+          {
+            "id": "create-customers",
+            "area": "Clientes",
+            "title": "Crear un cliente",
+            "aliases": [
+              "nuevo cliente",
+              "cómo creo un cliente",
+              "crear cliente",
+              "añadir cliente"
+            ],
+            "steps": [
+              {
+                "action": "contacts/create-customers",
+                "id": "create",
+                "explain": "Pulsa «Nuevo cliente» para abrir la ficha.",
+                "optional": false
+              },
+              {
+                "action": "contacts.form/name",
+                "id": "name",
+                "explain": "Escribe un nombre de ejemplo y pulsa Tab.",
+                "optional": false
+              },
+              {
+                "action": "contacts.form/email",
+                "id": "email",
+                "explain": "Escribe un correo de prueba, como julia@example.com, y pulsa Tab.",
+                "optional": false
+              },
+              {
+                "action": "contacts.form/save",
+                "id": "save",
+                "explain": "Pulsa «Guardar cliente».",
+                "optional": false
+              }
+            ],
+            "result": "Clientes · Registro guardado.",
+            "goal": "Crear un cliente."
+          },
+          {
+            "id": "create-employees",
+            "area": "Empleados",
+            "title": "Crear un empleado",
+            "aliases": [
+              "nuevo empleado",
+              "cómo creo un empleado",
+              "crear empleado",
+              "añadir empleado"
+            ],
+            "steps": [
+              {
+                "action": "contacts/create-employees",
+                "id": "create",
+                "explain": "Pulsa «Nuevo empleado» para abrir la ficha.",
+                "optional": false
+              },
+              {
+                "action": "contacts.form/name",
+                "id": "name",
+                "explain": "Escribe un nombre de ejemplo y pulsa Tab.",
+                "optional": false
+              },
+              {
+                "action": "contacts.form/email",
+                "id": "email",
+                "explain": "Escribe un correo de prueba, como julia@example.com, y pulsa Tab.",
+                "optional": false
+              },
+              {
+                "action": "contacts.form/save",
+                "id": "save",
+                "explain": "Pulsa «Guardar empleado».",
+                "optional": false
+              }
+            ],
+            "result": "Empleados · Registro guardado.",
+            "goal": "Crear un empleado."
+          },
+          {
+            "id": "create-items",
+            "area": "Artículos",
+            "title": "Crear un artículo",
+            "aliases": [
+              "nuevo artículo",
+              "cómo creo un artículo",
+              "crear artículo",
+              "añadir artículo"
+            ],
+            "steps": [
+              {
+                "action": "contacts/create-items",
+                "id": "create",
+                "explain": "Pulsa «Nuevo artículo» para abrir la ficha.",
+                "optional": false
+              },
+              {
+                "action": "contacts.form/name",
+                "id": "name",
+                "explain": "Escribe un nombre de ejemplo y pulsa Tab.",
+                "optional": false
+              },
+              {
+                "action": "contacts.form/email",
+                "id": "email",
+                "explain": "Escribe una referencia única, como ATL-300, y pulsa Tab.",
+                "optional": false
+              },
+              {
+                "id": "price",
+                "action": "contacts.form/phone",
+                "explain": "Indica el precio en euros y pulsa Tab.",
+                "optional": false
+              },
+              {
+                "action": "contacts.form/save",
+                "id": "save",
+                "explain": "Pulsa «Guardar artículo».",
+                "optional": false
+              }
+            ],
+            "result": "Artículos · Registro guardado.",
+            "goal": "Crear un artículo."
           }
         ]
       }
@@ -334,7 +622,7 @@
       "surface": {
         "schemaVersion": 1,
         "appId": "contacts",
-        "sourceRevision": "contacts-live-1",
+        "sourceRevision": "contacts-live-2",
         "views": [
           {
             "name": "contacts",
@@ -349,7 +637,7 @@
             },
             "shownIn": [],
             "file": "Client/App.nwui",
-            "line": 22
+            "line": 54
           },
           {
             "name": "contacts.form",
@@ -364,7 +652,7 @@
               "contacts"
             ],
             "file": "Client/App.nwui",
-            "line": 74
+            "line": 168
           }
         ],
         "actions": [
@@ -388,7 +676,7 @@
               "messages": []
             },
             "file": "Client/App.nwui",
-            "line": 26
+            "line": 58
           },
           {
             "id": "contacts.form/name",
@@ -408,7 +696,7 @@
               "messages": []
             },
             "file": "Client/App.nwui",
-            "line": 76
+            "line": 172
           },
           {
             "id": "contacts.form/email",
@@ -428,7 +716,7 @@
               "messages": []
             },
             "file": "Client/App.nwui",
-            "line": 77
+            "line": 173
           },
           {
             "id": "contacts.form/save",
@@ -448,7 +736,7 @@
               "messages": []
             },
             "file": "Client/App.nwui",
-            "line": 87
+            "line": 185
           },
           {
             "id": "contacts/all",
@@ -468,7 +756,7 @@
               "messages": []
             },
             "file": "Client/App.nwui",
-            "line": 43
+            "line": 73
           },
           {
             "id": "contacts/search",
@@ -476,7 +764,7 @@
             "kind": "input",
             "element": "input",
             "event": "input",
-            "label": "Search name, email or company",
+            "label": "Search contacts",
             "path": [],
             "required": false,
             "repeatedOver": [],
@@ -488,7 +776,7 @@
               "messages": []
             },
             "file": "Client/App.nwui",
-            "line": 37
+            "line": 67
           },
           {
             "id": "contacts/stars",
@@ -508,7 +796,7 @@
               "messages": []
             },
             "file": "Client/App.nwui",
-            "line": 46
+            "line": 76
           },
           {
             "id": "contacts/customers",
@@ -528,14 +816,180 @@
               "messages": []
             },
             "file": "Client/App.nwui",
-            "line": 44
+            "line": 74
+          },
+          {
+            "id": "contacts/nav-contacts",
+            "view": "contacts",
+            "kind": "click",
+            "element": "button",
+            "event": "click",
+            "label": "Open Contacts",
+            "path": [],
+            "required": false,
+            "repeatedOver": [],
+            "conditions": [],
+            "effects": {
+              "calls": [],
+              "opens": [],
+              "navigates": [],
+              "messages": []
+            },
+            "file": "Client/App.nwui",
+            "line": 32
+          },
+          {
+            "id": "contacts/nav-customers",
+            "view": "contacts",
+            "kind": "click",
+            "element": "button",
+            "event": "click",
+            "label": "Open Customers",
+            "path": [],
+            "required": false,
+            "repeatedOver": [],
+            "conditions": [],
+            "effects": {
+              "calls": [],
+              "opens": [],
+              "navigates": [],
+              "messages": []
+            },
+            "file": "Client/App.nwui",
+            "line": 33
+          },
+          {
+            "id": "contacts/create-customers",
+            "view": "contacts",
+            "kind": "click",
+            "element": "button",
+            "event": "click",
+            "label": "New customer",
+            "path": [],
+            "required": false,
+            "repeatedOver": [],
+            "conditions": [],
+            "effects": {
+              "calls": [],
+              "opens": [
+                "contacts.form"
+              ],
+              "navigates": [],
+              "messages": []
+            },
+            "file": "Client/App.nwui",
+            "line": 58
+          },
+          {
+            "id": "contacts/nav-employees",
+            "view": "contacts",
+            "kind": "click",
+            "element": "button",
+            "event": "click",
+            "label": "Open Employees",
+            "path": [],
+            "required": false,
+            "repeatedOver": [],
+            "conditions": [],
+            "effects": {
+              "calls": [],
+              "opens": [],
+              "navigates": [],
+              "messages": []
+            },
+            "file": "Client/App.nwui",
+            "line": 34
+          },
+          {
+            "id": "contacts/create-employees",
+            "view": "contacts",
+            "kind": "click",
+            "element": "button",
+            "event": "click",
+            "label": "New employee",
+            "path": [],
+            "required": false,
+            "repeatedOver": [],
+            "conditions": [],
+            "effects": {
+              "calls": [],
+              "opens": [
+                "contacts.form"
+              ],
+              "navigates": [],
+              "messages": []
+            },
+            "file": "Client/App.nwui",
+            "line": 58
+          },
+          {
+            "id": "contacts/nav-items",
+            "view": "contacts",
+            "kind": "click",
+            "element": "button",
+            "event": "click",
+            "label": "Open Items",
+            "path": [],
+            "required": false,
+            "repeatedOver": [],
+            "conditions": [],
+            "effects": {
+              "calls": [],
+              "opens": [],
+              "navigates": [],
+              "messages": []
+            },
+            "file": "Client/App.nwui",
+            "line": 35
+          },
+          {
+            "id": "contacts/create-items",
+            "view": "contacts",
+            "kind": "click",
+            "element": "button",
+            "event": "click",
+            "label": "New item",
+            "path": [],
+            "required": false,
+            "repeatedOver": [],
+            "conditions": [],
+            "effects": {
+              "calls": [],
+              "opens": [
+                "contacts.form"
+              ],
+              "navigates": [],
+              "messages": []
+            },
+            "file": "Client/App.nwui",
+            "line": 58
+          },
+          {
+            "id": "contacts.form/phone",
+            "view": "contacts.form",
+            "kind": "input",
+            "element": "input",
+            "event": "input",
+            "label": "Price (€)",
+            "path": [],
+            "required": true,
+            "repeatedOver": [],
+            "conditions": [],
+            "effects": {
+              "calls": [],
+              "opens": [],
+              "navigates": [],
+              "messages": []
+            },
+            "file": "Client/App.nwui",
+            "line": 175
           }
         ],
         "endpoints": [],
         "jobs": [],
         "gaps": [],
         "links": {},
-        "fingerprint": "8748dd36bda5b8744afd195a6d7562054a7bd41f0c9101c2c106b94dcba55442"
+        "fingerprint": "206ed556adb7e21ec0d42442f88da481c2ec932552c175fd9198b5aa7190edfc"
       },
       "guide": {
         "schemaVersion": 1,
@@ -649,6 +1103,126 @@
             ],
             "result": "Only customers are shown.",
             "goal": "Filter by customer."
+          },
+          {
+            "id": "create-customers",
+            "area": "Customers",
+            "title": "Create a customer",
+            "aliases": [
+              "new customer",
+              "how do I create a customer",
+              "add customer"
+            ],
+            "steps": [
+              {
+                "action": "contacts/create-customers",
+                "id": "create",
+                "explain": "Select “New customer” to open the form.",
+                "optional": false
+              },
+              {
+                "action": "contacts.form/name",
+                "id": "name",
+                "explain": "Enter a sample name and press Tab.",
+                "optional": false
+              },
+              {
+                "action": "contacts.form/email",
+                "id": "email",
+                "explain": "Enter a test address like julia@example.com, then press Tab.",
+                "optional": false
+              },
+              {
+                "action": "contacts.form/save",
+                "id": "save",
+                "explain": "Select “Save customer”.",
+                "optional": false
+              }
+            ],
+            "result": "Customers · Record saved.",
+            "goal": "Create a customer."
+          },
+          {
+            "id": "create-employees",
+            "area": "Employees",
+            "title": "Create an employee",
+            "aliases": [
+              "new employee",
+              "how do I create an employee",
+              "add employee"
+            ],
+            "steps": [
+              {
+                "action": "contacts/create-employees",
+                "id": "create",
+                "explain": "Select “New employee” to open the form.",
+                "optional": false
+              },
+              {
+                "action": "contacts.form/name",
+                "id": "name",
+                "explain": "Enter a sample name and press Tab.",
+                "optional": false
+              },
+              {
+                "action": "contacts.form/email",
+                "id": "email",
+                "explain": "Enter a test address like julia@example.com, then press Tab.",
+                "optional": false
+              },
+              {
+                "action": "contacts.form/save",
+                "id": "save",
+                "explain": "Select “Save employee”.",
+                "optional": false
+              }
+            ],
+            "result": "Employees · Record saved.",
+            "goal": "Create an employee."
+          },
+          {
+            "id": "create-items",
+            "area": "Items",
+            "title": "Create an item",
+            "aliases": [
+              "new item",
+              "how do I create an item",
+              "add item"
+            ],
+            "steps": [
+              {
+                "action": "contacts/create-items",
+                "id": "create",
+                "explain": "Select “New item” to open the form.",
+                "optional": false
+              },
+              {
+                "action": "contacts.form/name",
+                "id": "name",
+                "explain": "Enter a sample name and press Tab.",
+                "optional": false
+              },
+              {
+                "action": "contacts.form/email",
+                "id": "email",
+                "explain": "Enter a unique SKU such as ATL-300 and press Tab.",
+                "optional": false
+              },
+              {
+                "id": "price",
+                "action": "contacts.form/phone",
+                "explain": "Enter the price in euros and press Tab.",
+                "optional": false
+              },
+              {
+                "action": "contacts.form/save",
+                "id": "save",
+                "explain": "Select “Save item”.",
+                "optional": false
+              }
+            ],
+            "result": "Items · Record saved.",
+            "goal": "Create an item."
           }
         ]
       }

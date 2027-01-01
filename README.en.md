@@ -4,7 +4,7 @@
 
 [Contacts source](https://github.com/ValdtechSSO/SemaTrail/blob/main/website/contacts/README.md) · [NetWasm kit 0.1.0-preview.4](https://github.com/ValdtechSSO/DnetInteractiveAssistance.SDK/releases/download/v0.1.0-preview.4/SemaTrail.NetWasm-0.1.0-preview.4.zip) · [Studio 0.1.0-preview.1](https://github.com/ValdtechSSO/SemaTrail.Studio/releases/download/v0.1.0-preview.1/SemaTrail.Studio-portable-0.1.0-preview.1.zip)
 
-[Interactive demo](https://sematrail.com/flow) · [Website source](https://github.com/ValdtechSSO/SemaTrail/tree/main/website)
+[Protocol walkthrough](https://sematrail.com/flow) · [Website source](https://github.com/ValdtechSSO/SemaTrail/tree/main/website)
 
 The `main` branch contains the 0.7.0 draft. The [documentation](https://sematrail.com/docs) and demo cover the same draft. Preview packages are built locally.
 

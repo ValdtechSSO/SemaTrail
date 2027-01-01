@@ -32,7 +32,7 @@ internal sealed class Catalog
             var guide = GuideSerializer.Read(language.GetProperty("guide").GetRawText());
             var compiled = GuideCompiler.Compile(guide, surface);
             Require(surface.AppId == App && guide.AppId == App && surface.SourceRevision == Revision &&
-                Locales.Contains(guide.Locale) && compiled.Unreachable.Count == 0, "surface");
+                Locales.Contains(guide.Locale) && compiled.Unreachable.Count == 0, "surface " + string.Join(",", compiled.Unreachable));
             Surfaces.Add(guide.Locale, Hash(SurfaceSerializer.Write(surface)));
             fingerprints.Add(guide.Locale, surface.Fingerprint);
             Controls.Add(guide.Locale, Hash(compiled.WriteTargets()));
@@ -73,6 +73,7 @@ internal sealed class Catalog
             if (original.Id == "create" && ids.Length == 4 && ids[1] == order[2])
                 (order[1], order[2]) = (order[2], order[1]);
             Require(ids.SequenceEqual(order), "order");
+            var creates = original.Id == "create" || original.Id.StartsWith("create-", StringComparison.Ordinal);
             var steps = edit.Steps.Select((s, i) =>
             {
                 var known = original.Steps.Single(x => x.Id == s.Id);
@@ -81,23 +82,45 @@ internal sealed class Catalog
                 return new ProcedureStep
                 {
                     Id = s.Id, Target = known.Target, Explanation = s.Explanation, Status = EvidenceStatus.Declared,
-                    Completion = (original.Id, i) switch
+                    Completion = (creates, i) switch
                     {
-                        ("create", 0) => new() { ScopeActive = App + ".form" },
-                        ("create", 2) => new() { Visible = new Target(App + ".form", "save") },
+                        (true, 0) => new() { ScopeActive = App + ".form" },
+                        (true, var index) when index == edit.Steps.Count - 2 => new() { Visible = new Target(App + ".form", "save") },
                         _ => new() { Activated = known.Target }
                     }
                 };
             }).ToArray();
+            // The product owns routing, even when Studio changes the instructions.
+            // A section that is already active skips the menu step.
+            if (App == "contacts")
+            {
+                var section = original.Id switch
+                {
+                    "create-customers" => ("customers", "Clientes", "Customers"),
+                    "create-employees" => ("employees", "Empleados", "Employees"),
+                    "create-items" => ("items", "Artículos", "Items"),
+                    _ => ("contacts", "Contactos", "Contacts")
+                };
+                steps = [new ProcedureStep
+                {
+                    Id = "navigate", Target = new Target(App, "nav-" + section.Item1),
+                    Explanation = locale == "es-ES" ? $"Abre «{section.Item2}» en el menú." : $"Open {section.Item3} in the menu.",
+                    Status = EvidenceStatus.Declared, Completion = new() { ScopeActive = "contacts.list-" + section.Item1 }
+                }, .. steps];
+            }
             tasks.Add(new ProductFeature
             {
                 Id = original.Id, Title = edit.Title, Aliases = edit.Aliases, Closing = edit.Closing,
-                RequiredCapability = original.Id == "create" ? "write" : null, Steps = steps
+                RequiredCapability = creates ? "write" : null, Steps = steps
             });
         }
         var knowledge = new InMemoryKnowledge(App, Build, tasks);
+        var scopes = new Dictionary<string, string?> { [App] = null, [App + ".form"] = "write" };
+        if (App == "contacts")
+            foreach (var section in new[] { "contacts", "customers", "employees", "items" })
+                scopes.Add("contacts.list-" + section, null);
         var policy = new AllowlistPolicy(new Dictionary<string, HostAction>(),
-            new Dictionary<Target, string>(), new Dictionary<string, string?> { [App] = null, [App + ".form"] = "write" });
+            new Dictionary<Target, string>(), scopes);
         return new AssistanceHost(new ProcedureAgent(), knowledge, new LexicalInterpreter(knowledge),
             policy, new HostLimits(), TimeProvider.System);
     }

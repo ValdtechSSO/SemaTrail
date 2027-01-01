@@ -42,7 +42,7 @@ El consumidor externo ofrece `sematrail.consumer.v1` al abrir el WebSocket. Ese 
 
 ## 5. Guía desde la aplicación
 
-En el [canal de aplicación](/es/runtime), la interfaz y el controlador acuerdan las capacidades de la sesión. La [demo interactiva](/es/flow) permite comparar la primera pregunta con estado y sin él.
+En el [canal de aplicación](/es/runtime), la interfaz y el controlador acuerdan las capacidades de la sesión. La [vista paso a paso del protocolo](/es/flow) permite comparar la primera pregunta con estado y sin él.
 
 1. Si el controlador anuncia `stateOnQuestion`, la interfaz puede enviar un estado completo y vigente en el primer `userMessage`. Si falta o caduca y el controlador necesita observar la pantalla, solicita `getUiState`.
 2. Si la interfaz ofrece `sequences` y el controlador admite `executeSequence` en modo guiado, una sola orden reúne `moveCursor`, `highlight`, `explain` y `waitForUser`. El texto puede aparecer mientras se mueve el cursor. La persona decide si pulsa el botón.

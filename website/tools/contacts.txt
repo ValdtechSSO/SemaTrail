@@ -1,5 +1,7 @@
 Client/App.cs
 Client/App.nwui
+Client/AudioTools.nwui
+Client/DirectoryGrid.cs
 Client/Live.csproj
 Client/ObservedChannel.cs
 Client/Program.cs

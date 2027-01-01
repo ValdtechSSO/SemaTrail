@@ -18,7 +18,7 @@ internal static class Flow
         <main class="wrap demo" id="main">
           <div class="headline">
             <div>
-              <p class="kicker"><span class="dot"></span>{T("Interactive demo", "Demo interactiva")} · 0.7.0</p>
+              <p class="kicker"><span class="dot"></span>{T("Protocol walkthrough", "Recorrido del protocolo")} · 0.7.0</p>
               <h1>SemaTrail <em>{T("in motion", "en acción")}</em></h1>
             </div>
             <label class="scenario">{T("First question", "Primera pregunta")}
@@ -85,7 +85,7 @@ internal static class Flow
             <button type="button" class="copy" data-copy="records">{T("Copy JSONL","Copiar JSONL")}</button>
             <pre tabindex="0" id="records" aria-label="JSONL"></pre>
           </details>
-          <noscript>{T("Enable JavaScript to play the interactive demo.","Activa JavaScript para reproducir la demostración interactiva.")}</noscript>
+          <noscript>{T("Enable JavaScript to play the protocol walkthrough.","Activa JavaScript para reproducir la demostración interactiva.")}</noscript>
           <p class="note">{T("This simulation uses fictional contacts and an integrated assistant. External assistants receive only the information the controller allows. Read the specification for", "La simulación usa contactos ficticios y un asistente integrado. Los asistentes externos solo reciben la información que autoriza el controlador. Consulta la especificación de")} <a href="{(spanish ? "/es/spec" : "/spec")}">SemaTrail 0.7.0</a>.</p>
         </main>
         """;

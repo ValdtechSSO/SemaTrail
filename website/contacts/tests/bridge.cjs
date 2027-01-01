@@ -98,7 +98,7 @@ async function open(site,lang="es",reader=false) {
   page.setDefaultTimeout(7500);
   page.on("pageerror",e=>console.error(e.message));
   page.on("console",m=>{ if(m.type()==="error") console.error(m.text().slice(0,200)); });
-  await page.goto(site.origin+"/live/?lang="+lang+(reader?"&role=reader":""));
+  await page.goto(site.origin+"/live/?widget=0&lang="+lang+(reader?"&role=reader":""));
   await page.waitForSelector("#connection.ready");
   assert.equal(await page.locator("#mic, #voice").count(),0);
   return {page,lang,app:site.app};

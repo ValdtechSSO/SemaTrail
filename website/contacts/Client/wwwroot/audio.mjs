@@ -11,9 +11,12 @@ async function pcm(recording) {
   return bytes.buffer;
 }
 
-export function installAudio(locale, t, record) {
-  const $ = selector => document.querySelector(selector);
-  const voice = $("#voice"), mic = $("#mic"), input = $("#question");
+export function installAudio(locale, t, record, panel) {
+  const lifetime = new AbortController();
+  const options = {signal:lifetime.signal};
+  const $ = selector => panel.querySelector(selector);
+  const send = $("#send, .ia-send");
+  const voice = $("#voice"), mic = $("#mic"), input = $("#question, .ia-input");
   const actions = $(".record-actions"), finish = $("#finish"), download = $("#download-model");
   const status = text => $("#audio-status").textContent = text;
   const synth = window.speechSynthesis;
@@ -63,7 +66,7 @@ export function installAudio(locale, t, record) {
     catch { complete("voice.error"); }
   }
   voice.setAttribute("aria-pressed", "false");
-  synth?.addEventListener("voiceschanged", () => speak(pendingSpeech));
+  synth?.addEventListener("voiceschanged", () => speak(pendingSpeech), options);
   voice.addEventListener("click", () => {
     enabled = !enabled;
     record(enabled ? "voice.on" : "voice.off");
@@ -76,12 +79,13 @@ export function installAudio(locale, t, record) {
       stopSpeech();
       return;
     }
-    speak($(".agent:last-child")?.textContent ?? $(".welcome p")?.textContent);
+    speak($(".agent:last-child, .ia-agent:last-child")?.textContent ?? $(".welcome p")?.textContent);
   });
-  new MutationObserver(records => {
+  const observer = new MutationObserver(records => {
     for (const change of records) for (const item of change.addedNodes)
-      if (item.classList?.contains("agent")) speak(item.textContent);
-  }).observe($(".messages"), {childList:true, subtree:true});
+      if (item.matches?.(".agent, .ia-agent")) speak(item.textContent);
+  });
+  observer.observe($(".messages, .ia-lines"), {childList:true, subtree:true});
 
   function release(session) {
     clearTimeout(session.timer);
@@ -96,7 +100,7 @@ export function installAudio(locale, t, record) {
     capture = null;
     release(session);
     session.controller.abort();
-    mic.disabled = voice.disabled = $("#send").disabled = input.disabled = false;
+    mic.disabled = voice.disabled = send.disabled = input.disabled = false;
     mic.classList.remove("recording");
     actions.hidden = true;
     mic.focus({preventScroll:true});
@@ -199,7 +203,7 @@ export function installAudio(locale, t, record) {
     if (capture) return;
     const session = capture = { controller: new AbortController() };
     if (enabled) stopSpeech();
-    mic.disabled = voice.disabled = $("#send").disabled = input.disabled = true;
+    mic.disabled = voice.disabled = send.disabled = input.disabled = true;
     download.hidden = finish.hidden = finish.disabled = true;
     actions.hidden = false;
     $("#discard").focus();
@@ -250,14 +254,20 @@ export function installAudio(locale, t, record) {
   });
   finish.addEventListener("click", () => { if (capture && !finish.disabled) submit(capture); });
   $("#discard").addEventListener("click", discard);
-  document.addEventListener("keydown", e => { if (e.key === "Escape") discard(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") discard(); }, options);
   document.addEventListener("click", e => {
-    if (e.target.closest("#send, #pause, #stop")) {
+    if (e.target.closest("#send, #pause, #stop, .ia-send, .ia-pause, .ia-stop")) {
       if (enabled) stopSpeech();
       if (!capture) status("");
     }
-  });
-  document.addEventListener("live:closed", discard);
-  document.addEventListener("visibilitychange", () => { if (document.hidden) discard(); });
-  window.addEventListener("pagehide", () => { discard(); if (enabled) stopSpeech(); }, {capture:true});
+  }, options);
+  document.addEventListener("live:closed", discard, options);
+  document.addEventListener("visibilitychange", () => { if (document.hidden) discard(); }, options);
+  window.addEventListener("pagehide", () => { discard(); if (enabled) stopSpeech(); }, {capture:true, ...options});
+  return () => {
+    lifetime.abort();
+    observer.disconnect();
+    discard();
+    if (enabled) stopSpeech();
+  };
 }

@@ -5,7 +5,7 @@ import { installAudio } from "./audio.mjs";
 
 const params = new URLSearchParams(location.search);
 const en = params.get("lang") === "en";
-const widget = params.get("widget") === "1";
+const widget = params.get("widget") !== "0";
 document.documentElement.toggleAttribute("data-widget", widget);
 const reader = params.get("role") === "reader";
 const locale = en ? "en-US" : "es-ES";
@@ -28,6 +28,11 @@ try {
   const app = await open();
   monitorConnection(() => app.reconnect(), trace.record, t);
   app.start(endpoint.href, locale, reader, document.documentElement.dataset.app === "projects", widget);
+  const book = $(".directory");
+  if (book) new ResizeObserver(([entry]) => {
+    const width = entry.contentRect.width;
+    app.gridSize(width >= 760 ? 3 : width >= 585 ? 2 : width >= 445 ? 1 : 0);
+  }).observe(book);
   $("#loading").remove();
   trace.record("page.ready", {ms:performance.now()});
   trace.updateStatus();
@@ -37,34 +42,22 @@ try {
   throw error;
 }
 
-$("#role").value = reader ? "reader" : "editor";
+
 const textOnly = document.documentElement.hasAttribute("data-text-only");
-if (!standalone && !textOnly) {
-  const logo = $(".wordmark");
-  const home = document.createElement("a");
-  home.href = en ? "/" : "/es/";
-  home.setAttribute("aria-label", t("Volver a SemaTrail", "Back to SemaTrail"));
-  logo.before(home);
-  home.append(logo);
-  const note = document.createElement("small");
-  note.className = "privacy";
-  note.textContent = t("Usa datos ficticios. La guía recibe tu pregunta al enviarla. El audio se queda en tu dispositivo.",
-    "Use sample data. The guide receives your question when you send it. Audio stays on your device.");
-  $(".composer")?.append(note);
-}
+if (standalone || textOnly) $(".wordmark").removeAttribute("href");
 $("#language").title = t("Cambiar a inglés", "Switch to Spanish");
 $("#language").setAttribute("aria-label", $("#language").title);
 function restart(key, value) {
   if (!confirm(t("Se reiniciará la demo y se perderán los cambios de esta pestaña. ¿Continuar?",
     "This will reset the demo and discard changes in this tab. Continue?"))) {
-    $("#role").value = reader ? "reader" : "editor";
-    return;
+    return false;
   }
   trace.record(key === "role" ? "page.role" : key === "lang" ? "page.language" : "page.reset");
   if (key) params.set(key, value);
   location.search = params.toString();
+  return true;
 }
-$("#role").onchange = e => restart("role", e.target.value);
+document.addEventListener("live:role", e => { if (!restart("role", e.detail)) e.preventDefault(); });
 $("#language").addEventListener("click", () => restart("lang", en ? "es" : "en"));
 $("#reset").addEventListener("click", () => restart());
 $("#close").ariaLabel = t("Cerrar", "Close");
@@ -74,23 +67,73 @@ document.addEventListener("keydown", e => {
   if (e.target.id === "question") $("#send").click();
   if (["search", "name", "email", "code"].includes(e.target.id)) e.target.blur();
 });
-const stream = $(".stream");
-if (stream) new MutationObserver(records => {
-  for (const change of records) for (const node of change.addedNodes)
-    if (node.classList?.contains("agent")) trace.record("ui.answer");
-  stream.scrollTop = stream.scrollHeight;
-}).observe(stream, {childList:true, subtree:true});
-if (widget || textOnly) {
-  $("#voice")?.remove();
-  $("#mic")?.remove();
-} else {
-  installAudio(locale, t, trace.record);
+// The SDK creates the official panel only while it is open. Keep one audio
+// lifetime per mounted composer and stop the microphone on every exit path.
+let current, unmount;
+function sync() {
+  const official = $(".shell").dataset.mode === "widget";
+  document.documentElement.toggleAttribute("data-widget", official);
+  for (const link of document.querySelectorAll(".side nav .nav-item")) {
+    if (link.id === "nav-" + $(".shell").dataset.section) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  }
+  const composer = official ? $(".ia-panel") : $(".guide");
+  if (composer !== current) {
+    unmount?.();
+    current = composer;
+    unmount = undefined;
+    if (composer) {
+      if (textOnly) {
+        composer.querySelector("#voice")?.remove();
+        composer.querySelector("#mic")?.remove();
+      } else {
+        unmount = installAudio(locale, t, trace.record, composer);
+      }
+    }
+  }
+
 }
+new MutationObserver(records => {
+  sync();
+  for (const change of records) for (const node of change.addedNodes) {
+    if (node.matches?.(".agent, .ia-agent[data-ia-entry]")) {
+      trace.record("ui.answer");
+      const stream = $(".stream");
+      if (stream) stream.scrollTop = stream.scrollHeight;
+    }
+  }
+}).observe($("#app"), {childList:true, subtree:true, attributes:true, attributeFilter:["data-mode","data-section"]});
+sync();
+
+document.addEventListener("click", event => {
+  const button = event.target.closest("button");
+  if (button?.id === "mode") {
+    $(".ia-close")?.click();
+    const next = new URL(location.href);
+    const panel = $(".shell").dataset.mode === "widget";
+    if (panel) next.searchParams.set("widget", "0");
+    else next.searchParams.delete("widget");
+    history.replaceState(null, "", next);
+    if (panel) params.set("widget","0"); else params.delete("widget");
+  }
+  if (button?.id === "hint") {
+    if (!$(".ia-panel")) $(".ia-toggle")?.click();
+    requestAnimationFrame(() => {
+      const input = $(".ia-input");
+      if (!input) return;
+      if (!input.value) {
+        input.value = button.textContent.trim();
+        input.dispatchEvent(new Event("input",{bubbles:true}));
+      }
+      input.focus();
+    });
+  }
+}, true);
 
 const links = document.createElement("details");
-links.className = "demo-source frame";
+links.className = "demo-source";
 const title = document.createElement("summary");
-title.textContent = t("Ver código por paso", "View code by step") + " · SDK 0.1.0-preview.4";
+title.textContent = t("Código y SDK", "Source & SDK");
 links.append(title);
 function link(parent, text, href) {
   const a = document.createElement("a");
@@ -100,23 +143,20 @@ function link(parent, text, href) {
   a.rel = "noopener noreferrer";
   parent.append(a);
 }
-const menu = document.createElement("div");
-menu.className = "demo-nav";
-const alternate = new URL(location.href);
-alternate.searchParams.set("widget", widget ? "0" : "1");
-link(menu, widget ? t("Probar el panel", "Try the panel") : t("Probar el widget del SDK", "Try the SDK widget"), alternate);
-menu.append(links);
-$(".mast").after(menu);
+$("#sources").append(links);
+link(links, "SDK 0.1.0-preview.4", "https://github.com/ValdtechSSO/DnetInteractiveAssistance.SDK/releases/tag/v0.1.0-preview.4");
+if (!standalone && !textOnly)
+  link(links, t("Descargar esta demo (ZIP)", "Download this demo (ZIP)"), "/downloads/SemaTrail.Contacts.zip");
 const repo = "https://github.com/ValdtechSSO/SemaTrail/blob/main/website/contacts/";
 for (const [label, file] of [
   [t("Conectar", "Connect"), "Client/Program.cs"],
   [t("Resolver la pregunta", "Resolve the question"), "Public/LiveDemo.cs"],
   [t("Seleccionar la guía", "Select the guide"), "Server/Catalog.cs"],
-  [t("Buscar y filtrar", "Search and filter"), "Client/App.nwui#L35"],
-  [t("Favoritos", "Favorites"), "Client/App.nwui#L46"],
-  [t("Nuevo contacto", "New contact"), "Client/App.nwui#L26"],
-  [t("Nombre", "Name"), "Client/App.nwui#L76"],
-  [t("Correo", "Email"), "Client/App.nwui#L77"],
-  [t("Guardar", "Save"), "Client/App.cs#L104"],
+  [t("Buscar y filtrar", "Search and filter"), "Client/App.nwui#L64"],
+  [t("Favoritos", "Favorites"), "Client/App.nwui#L76"],
+  [t("Nuevo contacto", "New contact"), "Client/App.nwui#L58"],
+  [t("Nombre", "Name"), "Client/App.nwui#L172"],
+  [t("Correo", "Email"), "Client/App.nwui#L173"],
+  [t("Guardar", "Save"), "Client/App.cs#L193"],
   [t("Editar en Studio", "Edit in Studio"), en ? "README.md" : "README.es.md"]
 ]) link(links, label, repo + file);

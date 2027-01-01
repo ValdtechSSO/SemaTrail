@@ -17,9 +17,15 @@ bash build-reference.sh "$PWD/kit"
 ASPNETCORE_URLS=http://127.0.0.1:5469 dotnet artifacts/reference/Reference.dll
 ```
 
-Abre `http://127.0.0.1:5469/live/?lang=es&widget=1`. Abre la ayuda y pregunta «¿Cómo creo un contacto?». Debería señalarse el botón. Púlsalo, escribe un nombre y un correo ficticios, pulsa Tab tras cada campo y guarda. Añade `&role=reader` a la URL y comprueba que ya no puedes crear contactos. El ejemplo local usa solo texto. Al recargar se restablecen los contactos.
+Abre `http://127.0.0.1:5469/live/?lang=es`. Abre la ayuda y pregunta «¿Cómo creo un contacto?». Debería señalarse el botón. Púlsalo, escribe un nombre y un correo ficticios, pulsa Tab tras cada campo y guarda. Añade `&role=reader` a la URL y comprueba que ya no puedes crear contactos. El ejemplo local usa solo texto. Al recargar se restablecen los contactos.
 
-[Conectar](Client/Program.cs) · [WebSocket y permisos](Public/LiveDemo.cs) · [Selección de la guía](StudioBridge/StudioBridge.cs) · [Nuevo contacto](Client/App.nwui#L26) · [Nombre](Client/App.nwui#L76) · [Correo](Client/App.nwui#L77) · [Guardar](Client/App.cs#L104) · [Búsqueda y filtros](Client/App.nwui#L35) · [Favoritos](Client/App.nwui#L46)
+[Conectar](Client/Program.cs) · [WebSocket y permisos](Public/LiveDemo.cs) · [Selección de la guía](StudioBridge/StudioBridge.cs) · [Nuevo contacto](Client/App.nwui#L58) · [Nombre](Client/App.nwui#L172) · [Correo](Client/App.nwui#L173) · [Guardar](Client/App.cs#L193) · [Búsqueda y filtros](Client/App.nwui#L64) · [Favoritos](Client/App.nwui#L76)
+
+La demo abre Contactos con el widget oficial. Pulsa el icono naranja de ayuda y pregunta «¿Cómo creo un empleado?». La guía te mostrará el menú y los campos de la ficha. También puedes crear clientes y artículos, ordenar columnas, buscar y editar. Usa datos ficticios. Al recargar se recuperan los registros originales.
+
+Elige **Usar panel personalizado** para cambiar la presentación sin perder los registros de la pestaña. **Usar widget oficial** vuelve a la vista inicial. En la web, la voz empieza apagada. El altavoz usa una voz local disponible. Para dictar, pulsa el micrófono y confirma la descarga de TinyASR. Revisa el borrador antes de enviarlo. La guía recibe la pregunta enviada y el audio permanece en el dispositivo.
+
+La aplicación usa el tema Modern de DnetNetWasmUI con los colores de SemaTrail. [El grid y el panel lateral](Client/DirectoryGrid.cs) usan `BlgGrid` y `DnetFloatingPanel` dentro de `DesktopLayout`. La descarga independiente funciona en modo texto y obtiene el tema durante la compilación.
 
 ## Studio
 

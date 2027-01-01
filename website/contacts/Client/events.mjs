@@ -26,3 +26,13 @@ export function report(outgoing, type, action, target, status, error, correlatio
     detail:{outgoing, type, action, target, status, error, ms}
   }));
 }
+
+export function cancelCapture() {
+  const button = document.querySelector(".record-actions:not([hidden]) #discard");
+  button?.click();
+  return !!button;
+}
+
+export function selectRole(role) {
+  return document.dispatchEvent(new CustomEvent("live:role", {detail:role, cancelable:true}));
+}

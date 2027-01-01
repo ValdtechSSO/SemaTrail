@@ -1,113 +1,103 @@
 @using InteractiveAssistance.Core
 @using Dnet.NetWasm.Assistance.Components
 @using Dnet.NetWasm.Components.Button
-<div class="shell">
-<header class="mast">
-    <div class="frame bar">
-        <div class="wordmark"><img src="./trail.svg" alt="" width="31" height="31" />SemaTrail</div>
-        <span class="live">@T("Demo en vivo", "Live demo")</span>
+@using Dnet.NetWasm.Components.AdminLayout
+<div class="shell" data-mode="@(widget.Value ? "widget" : "panel")" data-section="@section.Value">
+@render(new Dnet.NetWasm.Components.Overlay.DnetOverlay { BaseZindex = 2100 }.Render())
+<DesktopLayout IsFooterHidden="@(true)" IsRightColumnHidden="@(true)">
+    <DesktopHeader>
+        <div class="bar">
+            <span class="live">@T("Demo en vivo", "Live demo")</span>
+            <span id="connection" role="status">@T("Conectando…", "Connecting…")</span>
         <div class="settings">
-            <label class="role"><i class="person"></i><select id="role" aria-label="@T("Rol de prueba", "Test role")">
-                <option value="editor">Editor</option><option value="reader">@T("Lector", "Reader")</option>
-            </select></label>
+            @if (widget.Value) {
+                @render(Control("mode", T("Usar panel personalizado", "Use custom panel"), () => widget.Value = false, "mode"))
+            } else {
+                @render(Control("mode", T("Usar widget oficial", "Use official widget"), () => widget.Value = true, "mode"))
+            }
+            <div class="role" id="role"><i class="person"></i>@render(RolePicker())</div>
             @render(Control("language", T("EN", "ES"), () => {}, "lang"))
             @render(Control("reset", T("Reiniciar demo", "Reset demo"), () => {}, "icon reset"))
         </div>
-    </div>
-</header>
-<main class="frame workspace">
+
+        </div>
+    </DesktopHeader>
+    <DesktopLeftColumn>
+        <div class="side">
+            <a class="wordmark" href="@(session.English ? "/" : "/es/")"><img src="./trail.svg" alt="" width="31" height="31" />SemaTrail</a>
+            <div class="workspace-name"><b>NS</b><div>Norte Studio<small>@T("Espacio de prueba", "Demo workspace")</small></div></div>
+            @if (session.AppId != "projects") {
+                <nav aria-label="@T("Gestión", "Management")">
+                    <small>@T("Gestión", "Management")</small>
+                    @render(Menu("contacts"))
+                    @render(Menu("customers"))
+                    @render(Menu("employees"))
+                    @render(Menu("items"))
+                </nav>
+            }
+            <div class="side-bottom">
+                <div id="sources"></div>
+                <div class="inspector">
+                    @render(Control("inspect", T("Diagnóstico", "Diagnostics"), () => {}, "terminal"))
+                    <span id="total">0</span>
+                </div>
+            </div>
+        </div>
+    </DesktopLeftColumn>
+    <DesktopContent>
+    <div class="workspace">
     @if (session.AppId == "projects") {
         <ProjectBoard />
     } else {
-    <section class="book">
+    <div class="directory">
+    @foreach (var active in new[] { section.Value }) {
+    <section @key="active" class="book">
         <div class="heading">
-            <h1>@T("Contactos", "Contacts")<span class="count">@contacts.Value.Count.ToString()</span></h1>
-            @if (!session.Reader && editing.Value < 0) {
-                    @render(Control("create", T("Nuevo contacto", "New contact"), () => Edit(null), "primary plus", true))
-            }
-            @if (session.Reader) {
+            <h1>@Label(section.Value)<span class="count">@contacts.Value.Count.ToString()</span>@render(new SectionMarker { Section = active }.Render())</h1>
+            @if (!session.Reader) {
+                @render(Control("create", CreateLabel(), () => Edit(null), "primary plus", true, IsContact ? "create" : "create-" + section.Value))
+            } else {
                 <span class="readonly">@T("Solo lectura", "Read only")</span>
             }
         </div>
-        @if (editing.Value < 0) {
             <div class="list surface">
                 <div class="tools">
                     <div class="searchbox">
                         <i class="find"></i>
-                        @render(Input("search", search, T("Buscar por nombre, correo o empresa", "Search name, email or company"), true))
+                        @render(Input("search", search, T("Buscar en ", "Search ") + Label(section.Value).ToLowerInvariant(), true))
                         @if (search.Value.Length > 0) {
                             @render(Control("clear", T("Borrar búsqueda", "Clear search"), () => search.Value = "", "icon cross"))
                         }
                     </div>
                     <div class="filters" data-filter="@filter.Value">
                         @render(Control("all", T("Todos", "All"), () => Filter("all"), "tab", true))
-                        @render(Control("customers", T("Clientes", "Customers"), () => Filter("customers"), "tab", true))
-                        @render(Control("leads", T("Prospectos", "Leads"), () => Filter("leads"), "tab"))
+                        @render(Control("customers", FilterName(true), () => Filter("customers"), "tab", true))
+                        @render(Control("leads", FilterName(false), () => Filter("leads"), "tab"))
                         @render(Control("stars", T("Favoritos", "Favorites"), () => Filter("stars"), "tab star", true))
                     </div>
                 </div>
-                <div class="grid labels"><span>@T("Contacto", "Contact")</span><span class="company">@T("Empresa", "Company")</span><span>@T("Tipo", "Type")</span></div>
-                @foreach (var row in rows) {
-                    <div @key="row" class="grid row">
-                        <div class="identity">
-                            <span class="@("avatar shade" + (row.Id % 6))">@row.Initials</span>
-                            <div><strong>@row.Name</strong><small>@row.Email</small></div>
-                        </div>
-                        <span class="company">@(row.Company.Length > 0 ? row.Company : "—")</span>
-                        <span class="category"><span class="@(row.Customer ? "client" : "lead")">@Kind(row.Customer)</span></span>
-                        <div class="actions">
-                            @if (!session.Reader) {
-                                <div class="rowbuttons">@render(Control("star-" + row.Id, (row.Star ? T("Quitar de favoritos a ", "Unstar ") : T("Añadir a favoritos a ", "Star ")) + row.Name, () => Star(row.Id), row.Star ? "icon starred" : "icon star"))
-                                @render(Control("edit-" + row.Id, T("Editar ", "Edit ") + row.Name, () => Edit(row), "icon pencil"))</div>
-                            } else {
-                                <span>@if (row.Star) { <i class="starred"></i> }</span>
-                            }
-                        </div>
-                    </div>
+                @foreach (var size in new[] { WidthClass.Value }) {
+                    <div class="grid-host" @key="size">@render(DirectoryGrid(size))</div>
                 }
                 @if (rows.Value.Count == 0) {
                     <div class="empty">@T("No hay coincidencias.", "No matches.")<DnetButton OnClick="@(() => Filter("all"))">@T("Quitar filtros", "Clear filters")</DnetButton></div>
                 }
-                <div class="summary"><span>@(rows.Value.Count + T(" de ", " of ") + contacts.Value.Count + T(" contactos", " contacts"))</span><span role="status">@notice</span></div>
+                <div class="summary"><span>@(rows.Value.Count + T(" de ", " of ") + contacts.Value.Count + " " + Label(section.Value).ToLowerInvariant())</span><span role="status">@notice</span></div>
             </div>
-        } else {
-            <FormScope>
-                <h2>@(editing.Value == 0 ? T("Nuevo contacto", "New contact") : T("Editar contacto", "Edit contact"))</h2>
-                <label>@T("Nombre completo", "Full name")@render(Input("name", name, "Julia Vega", true))</label>
-                <label>@T("Correo electrónico", "Email address")@render(Input("email", email, "julia@example.com", true))</label>
-                <label>@T("Empresa (opcional)", "Company (optional)")@render(Input("company", company, T("Nombre de la empresa", "Company name")))</label>
-                <div class="switch" data-current="@(customer.Value ? "client" : "lead")">
-                    @render(Control("client", Kind(true), () => customer.Value = true, "tab"))
-                    @render(Control("lead", Kind(false), () => customer.Value = false, "tab"))
-                </div>
-                <p>@(Valid() ? "" : T("Indica un nombre y un correo válido para guardar.", "Enter a name and a valid email address to save."))</p>
-                <div class="buttons">
-                    @render(Control("cancel", T("Cancelar", "Cancel"), Cancel, "text"))
-                    @if (Valid()) {
-                        @render(Control("save", T("Guardar contacto", "Save contact"), Save, "primary", true))
-                    } else {
-                        <DnetButton disabled="disabled">@T("Guardar contacto", "Save contact")</DnetButton>
-                    }
-                </div>
-            </FormScope>
+        <p class="hint"><i class="info"></i>@T("Datos ficticios. Los cambios se conservan hasta que recargues la página.", "Sample data. Changes last until you reload this page.")</p>
+        @if (widget.Value && !session.Reader) {
+            @render(Control("hint", T("¿Cómo creo un ", "How do I create ") + (session.English ? (IsItem || section.Value == "employees" ? "an " : "a ") : "") + Entity() + "?", () => {}, "ask-example"))
         }
-        <p class="hint"><i class="info"></i>@T("Datos ficticios. Al reiniciar la demo se restauran los contactos originales.", "Sample data. Reset the demo to restore the original contacts.")</p>
     </section>
     }
+    </div>
+    }
+    @if (!widget.Value) {
     <aside class="guide surface" aria-label="@T("Asistente", "Assistant")">
         <div class="banner">
-            <div class="assistant"><span class="spark"></span><div><h2>@T("Asistente", "Assistant")</h2><span id="connection" role="status">@T("Conectando…", "Connecting…")</span></div></div>
-            @if (!session.Widget) {
+            <div class="assistant"><span class="spark"></span><h2>@T("Asistente", "Assistant")</h2></div>
             @render(Control("voice", T("Activar voz", "Enable voice"), () => {}, "icon mute"))
-            }
         </div>
-        @if (session.Widget) {
-            <section class="widget-intro">
-                <h3>SDK · 0.1.0-preview.4</h3>
-                <p>@T("Pulsa el botón de ayuda flotante y escribe una pregunta. Utiliza datos ficticios.", "Open the floating help button and type a question. Use sample data.")</p>
-                <strong>@(session.AppId == "projects" ? T("¿Cómo creo un proyecto?", "How do I create a project?") : T("¿Cómo creo un contacto?", "How do I create a contact?"))</strong>
-            </section>
-        } else {
         <div class="panel-body">
         <section class="stream">
             <div class="messages" role="log">
@@ -123,10 +113,16 @@
                         <div class="suggestions">@render(Suggest("add", T("Crear un proyecto", "Create a project")))</div>
                     } else {
                         <div class="suggestions">
-                            @render(Suggest("add", T("Crear un contacto", "Create a contact")))
+                            @foreach (var active in new[] { section.Value }) {
+                                <div class="more-tasks" @key="active">@render(Suggest("add", CreateLabel()))</div>
+                            }
+                            @if (IsContact) {
+                            <div class="more-tasks">
                             @render(Suggest("find", T("Buscar un contacto", "Find a contact")))
                             @render(Suggest("star", T("Ver favoritos", "View favorites")))
                             @render(Suggest("funnel", T("Filtrar por clientes", "Filter by customer")))
+                            </div>
+                            }
                         </div>
                     }
                 </div>
@@ -162,12 +158,38 @@
             }
         </div>
         </div>
-        }
-        <div class="inspector">
-            @render(Control("inspect", T("Diagnóstico de la prueba", "Test diagnostics"), () => {}, "terminal"))
-            <span id="total">0</span><i class="chevron"></i>
-        </div>
     </aside>
-</main>
+    }
+    </div>
+    </DesktopContent>
+</DesktopLayout>
+        @if (editing.Value >= 0) {
+            <RecordPanel OnDismiss="@Cancel">
+            <FormScope>
+                <div class="drawer-head"><h2 id="drawer-title">@(editing.Value == 0 ? CreateLabel() : T("Editar ", "Edit ") + Entity())</h2>
+                    @render(Control("dismiss", T("Cerrar", "Close"), Cancel, "icon cross"))
+                </div>
+                <label>@(IsContact || section.Value == "employees" ? T("Nombre completo", "Full name") : T("Nombre", "Name")) *@render(Input("name", name, IsItem ? "Atlas Air" : T("Nombre", "Name"), true))</label>
+                <label>@(IsItem ? T("Referencia", "SKU") : T("Correo electrónico", "Email address")) *@render(Input("email", email, IsItem ? "ATL-300" : "julia@example.com", true))</label>
+                <label>@DetailLabel()@render(Input("company", company, DetailLabel()))</label>
+                <label>@NumberLabel()@(IsItem ? " *" : "")@render(Input("phone", phone, IsItem ? "0,00" : "+34 600 000 000", IsItem))</label>
+                <strong>@(IsContact ? T("Tipo de contacto", "Contact type") : T("Estado", "Status"))</strong>
+                <div class="switch" data-current="@(customer.Value ? "client" : "lead")">
+                    @render(Control("client", Kind(true), () => customer.Value = true, "tab"))
+                    @render(Control("lead", Kind(false), () => customer.Value = false, "tab"))
+                </div>
+                <p>@(Valid() ? "" : IsItem ? T("Indica nombre, referencia única y precio válido.", "Enter a name, unique SKU and valid price.") : T("Indica un nombre y un correo válido para guardar.", "Enter a name and a valid email address to save."))</p>
+                <div class="buttons">
+                    @render(Control("cancel", T("Cancelar", "Cancel"), Cancel, "text"))
+                    @if (Valid()) {
+                        @render(Control("save", T("Guardar ", "Save ") + Entity(), Save, "primary", true))
+                    } else {
+                        <DnetButton disabled="disabled">@(T("Guardar ", "Save ") + Entity())</DnetButton>
+                    }
+                </div>
+            </FormScope>
+            </RecordPanel>
+        }
+
 @render(new DnetAssistanceOutlet().Render())
 </div>
