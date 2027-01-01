@@ -4,7 +4,7 @@ Abre una ficha en Contactos, cambia la instrucción y coloca el correo antes del
 
 ## 1. Preparar una sola vez
 
-Usa .NET SDK 11.0.1xx, ASP.NET Core Runtime 10 y 11, Bash, Git y un navegador. Conserva en tres carpetas independientes este ejemplo, el [kit SemaTrail.NetWasm de preview.3](https://github.com/ValdtechSSO/DnetInteractiveAssistance.SDK/releases/tag/v0.1.0-preview.3) y la [edición portable de Studio preview.1](https://github.com/ValdtechSSO/SemaTrail.Studio/releases/tag/v0.1.0-preview.1). Verifica las huellas de las descargas antes de extraerlas. El ejemplo contiene fuentes, sin credenciales ni paquetes de controles.
+Usa .NET SDK 11.0.1xx, ASP.NET Core Runtime 10 y 11, Bash, Git y un navegador. Conserva en tres carpetas independientes este ejemplo, el [kit SemaTrail.NetWasm de preview.4](https://github.com/ValdtechSSO/DnetInteractiveAssistance.SDK/releases/tag/v0.1.0-preview.4) y la [edición portable de Studio preview.1](https://github.com/ValdtechSSO/SemaTrail.Studio/releases/tag/v0.1.0-preview.1). Verifica las huellas de las descargas antes de extraerlas. El ejemplo contiene fuentes, sin credenciales ni paquetes de controles.
 
 Desde la carpeta del ejemplo, abre una terminal Bash. Si trabajas con el ZIP, comprueba también su inventario con `shasum -a 256 -c SHA256SUMS`.
 

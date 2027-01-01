@@ -2,7 +2,7 @@
 
 [Try it live](https://sematrail.com/live/?lang=en) · [Integrate in my app](https://sematrail.com/implementations) · [Edit with Studio](https://sematrail.com/implementations#studio) · [Contribute](https://sematrail.com/community)
 
-[Contacts source](https://github.com/ValdtechSSO/SemaTrail/blob/main/website/contacts/README.md) · [NetWasm kit 0.1.0-preview.3](https://github.com/ValdtechSSO/DnetInteractiveAssistance.SDK/releases/download/v0.1.0-preview.3/SemaTrail.NetWasm-0.1.0-preview.3.zip) · [Studio 0.1.0-preview.1](https://github.com/ValdtechSSO/SemaTrail.Studio/releases/download/v0.1.0-preview.1/SemaTrail.Studio-portable-0.1.0-preview.1.zip)
+[Contacts source](https://github.com/ValdtechSSO/SemaTrail/blob/main/website/contacts/README.md) · [NetWasm kit 0.1.0-preview.4](https://github.com/ValdtechSSO/DnetInteractiveAssistance.SDK/releases/download/v0.1.0-preview.4/SemaTrail.NetWasm-0.1.0-preview.4.zip) · [Studio 0.1.0-preview.1](https://github.com/ValdtechSSO/SemaTrail.Studio/releases/download/v0.1.0-preview.1/SemaTrail.Studio-portable-0.1.0-preview.1.zip)
 
 [Interactive demo](https://sematrail.com/flow) · [Website source](https://github.com/ValdtechSSO/SemaTrail/tree/main/website)
 

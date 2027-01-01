@@ -8,7 +8,7 @@ public sealed class Site(string page, string locale) : Component
 {
     const string Repo = "https://github.com/ValdtechSSO/SemaTrail";
     internal const string SdkRepo = "https://github.com/ValdtechSSO/DnetInteractiveAssistance.SDK";
-    internal const string SdkTag = "v0.1.0-preview.3";
+    internal const string SdkTag = "v0.1.0-preview.4";
     internal const string SdkRelease = SdkRepo + "/releases/tag/" + SdkTag;
     readonly Signal<int> selected = new(0);
     readonly Signal<bool> menu = new(false);

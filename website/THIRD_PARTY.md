@@ -11,5 +11,5 @@ These components retain their own licenses. For the protocol draft see the [0.7.
 ## Contacts
 
 See [Contacts dependencies](contacts/THIRD_PARTY.md) and [SDK notices](contacts/NOTICE).
-The optional local dictation modules in voice/ come from the [SDK preview.3](https://github.com/ValdtechSSO/DnetInteractiveAssistance.SDK/tree/v0.1.0-preview.3/src/InteractiveAssistance.Dictation.TinyASR).
+The optional local dictation modules in voice/ come from the [SDK preview.4](https://github.com/ValdtechSSO/DnetInteractiveAssistance.SDK/tree/v0.1.0-preview.4/src/InteractiveAssistance.Dictation.TinyASR).
 Speech-enabled builds also include [TinyASR](voice/TinyASR.txt) and [Silero VAD](voice/Silero-VAD.txt).

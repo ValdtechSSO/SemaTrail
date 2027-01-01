@@ -24,7 +24,7 @@ start() {
   cat "$work/server.log"
   exit 1
 }
-kit_url='https://github.com/ValdtechSSO/DnetInteractiveAssistance.SDK/releases/download/v0.1.0-preview.3/SemaTrail.NetWasm-0.1.0-preview.3.zip'
+kit_url='https://github.com/ValdtechSSO/DnetInteractiveAssistance.SDK/releases/download/v0.1.0-preview.4/SemaTrail.NetWasm-0.1.0-preview.4.zip'
 studio_url='https://github.com/ValdtechSSO/SemaTrail.Studio/releases/download/v0.1.0-preview.1/SemaTrail.Studio-portable-0.1.0-preview.1.zip'
 for guide in Guides/Implementations.{en,es}.md contacts/README{,.es}.md; do
   grep -Fq "$kit_url" "$guide"
@@ -37,7 +37,7 @@ done
 (
   cd "$work"
   curl -fsSL --retry 2 "$kit_url" -o kit.zip
-  echo 'f81c35c698a6b7deb384fa1e1daf88bd4bd5be8b645e3a5f92500679d87b94b0  kit.zip' | shasum -a 256 -c -
+  echo '721f7fee4889cace69ac16944f5695537c12ae41eff04888b6133446e3e1f289  kit.zip' | shasum -a 256 -c -
   unzip -q kit.zip -d kit
   (cd kit && shasum -a 256 -c SHA256SUMS && bash get-controls.sh)
   curl -fsSL --retry 2 "$studio_url" -o studio.zip
@@ -45,8 +45,8 @@ done
   unzip -q studio.zip -d studio
 )
 bash build-contacts.sh "$work/kit"
-grep -q 'InteractiveAssistance.Host/0.1.0-preview.3' out/site/Server.deps.json
-grep -q 'Dnet.NetWasm.Assistance/0.1.0-preview.3' contacts/Client/obj/project.assets.json
+grep -q 'InteractiveAssistance.Host/0.1.0-preview.4' out/site/Server.deps.json
+grep -q 'Dnet.NetWasm.Assistance/0.1.0-preview.4' contacts/Client/obj/project.assets.json
 origin=http://127.0.0.1:58487
 start "$origin" out/site Server.dll
 node tools/check.mjs "$origin"

@@ -2,15 +2,15 @@
 
 [Probar en vivo](https://sematrail.com/live/?lang=es) · [Integrar en mi app](https://sematrail.com/es/implementations) · [Editar con Studio](https://sematrail.com/es/implementations#studio) · [Contribuir](https://sematrail.com/es/community)
 
-[Código de Contactos](https://github.com/ValdtechSSO/SemaTrail/blob/main/website/contacts/README.es.md) · [Kit NetWasm 0.1.0-preview.3](https://github.com/ValdtechSSO/DnetInteractiveAssistance.SDK/releases/download/v0.1.0-preview.3/SemaTrail.NetWasm-0.1.0-preview.3.zip) · [Studio 0.1.0-preview.1](https://github.com/ValdtechSSO/SemaTrail.Studio/releases/download/v0.1.0-preview.1/SemaTrail.Studio-portable-0.1.0-preview.1.zip)
+[Código de Contactos](https://github.com/ValdtechSSO/SemaTrail/blob/main/website/contacts/README.es.md) · [Kit NetWasm 0.1.0-preview.4](https://github.com/ValdtechSSO/DnetInteractiveAssistance.SDK/releases/download/v0.1.0-preview.4/SemaTrail.NetWasm-0.1.0-preview.4.zip) · [Studio 0.1.0-preview.1](https://github.com/ValdtechSSO/SemaTrail.Studio/releases/download/v0.1.0-preview.1/SemaTrail.Studio-portable-0.1.0-preview.1.zip)
 
 [English](README.md)
 
 Usa un directorio nuevo, Bash, Git, curl, unzip, shasum, .NET SDK 11.0.1xx y ASP.NET Core Runtime 10. Ejecuta estos comandos desde el ejemplo descomprimido. La primera compilación descarga dependencias públicas desde GitHub y NuGet.org. Los controles Dnet se compilan por separado bajo su propia licencia. Para el ZIP de fuentes ejecuta `shasum -a 256 -c SHA256SUMS`.
 
 ```bash
-curl -fL 'https://github.com/ValdtechSSO/DnetInteractiveAssistance.SDK/releases/download/v0.1.0-preview.3/SemaTrail.NetWasm-0.1.0-preview.3.zip' -o kit.zip
-echo 'f81c35c698a6b7deb384fa1e1daf88bd4bd5be8b645e3a5f92500679d87b94b0  kit.zip' | shasum -a 256 -c -
+curl -fL 'https://github.com/ValdtechSSO/DnetInteractiveAssistance.SDK/releases/download/v0.1.0-preview.4/SemaTrail.NetWasm-0.1.0-preview.4.zip' -o kit.zip
+echo '721f7fee4889cace69ac16944f5695537c12ae41eff04888b6133446e3e1f289  kit.zip' | shasum -a 256 -c -
 unzip -q kit.zip -d kit
 (cd kit && shasum -a 256 -c SHA256SUMS && bash get-controls.sh)
 bash build-reference.sh "$PWD/kit"

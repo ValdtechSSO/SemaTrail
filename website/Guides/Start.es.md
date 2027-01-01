@@ -50,4 +50,4 @@ En el [canal de aplicación](/es/runtime), la interfaz y el controlador acuerdan
 
 El [SDK de Node.js y los contratos .NET](/es/packages) se compilan desde el repositorio. Los paquetes de esta versión aún no se han publicado en npm ni NuGet.
 
-Para integrar la ayuda en tu aplicación, consulta el [SDK de Interactive Assistance](https://github.com/ValdtechSSO/DnetInteractiveAssistance.SDK) y la [versión preliminar v0.1.0-preview.3](https://github.com/ValdtechSSO/DnetInteractiveAssistance.SDK/releases/tag/v0.1.0-preview.3). La [guía de implementación](/es/implementations) muestra cómo conectar el widget, el host y el mapa de tareas.
+Para integrar la ayuda en tu aplicación, consulta el [SDK de Interactive Assistance](https://github.com/ValdtechSSO/DnetInteractiveAssistance.SDK) y la [versión preliminar v0.1.0-preview.4](https://github.com/ValdtechSSO/DnetInteractiveAssistance.SDK/releases/tag/v0.1.0-preview.4). La [guía de implementación](/es/implementations) muestra cómo conectar el widget, el host y el mapa de tareas.

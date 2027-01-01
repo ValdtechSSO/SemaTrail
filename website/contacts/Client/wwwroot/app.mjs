@@ -90,7 +90,7 @@ if (widget || textOnly) {
 const links = document.createElement("details");
 links.className = "demo-source frame";
 const title = document.createElement("summary");
-title.textContent = t("Ver código por paso", "View code by step") + " · SDK 0.1.0-preview.3";
+title.textContent = t("Ver código por paso", "View code by step") + " · SDK 0.1.0-preview.4";
 links.append(title);
 function link(parent, text, href) {
   const a = document.createElement("a");

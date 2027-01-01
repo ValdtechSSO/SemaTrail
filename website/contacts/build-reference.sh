@@ -7,9 +7,9 @@ cd -P "$(dirname "$0")"
 out="${2:-$PWD/artifacts/reference}"
 [[ "$out" == /* && ! -e "$out" ]] || { echo "Use a new absolute output directory" >&2; exit 1; }
 dnet=0.1.0-preview.1.local.hae34310915
-test -s "$kit/packages/InteractiveAssistance.FunctionalMap.Contracts.0.1.0-preview.3.nupkg"
+test -s "$kit/packages/InteractiveAssistance.FunctionalMap.Contracts.0.1.0-preview.4.nupkg"
 test -s "$kit/packages/Dnet.NetWasm.$dnet.nupkg" || { echo "Run bash get-controls.sh in the kit first" >&2; exit 1; }
-props=(-c Release -m:1 "-p:RestoreConfigFile=$kit/NuGet.config" -p:AssistanceVersion=0.1.0-preview.3 "-p:DnetNetWasmVersion=$dnet")
+props=(-c Release -m:1 "-p:RestoreConfigFile=$kit/NuGet.config" -p:AssistanceVersion=0.1.0-preview.4 "-p:DnetNetWasmVersion=$dnet")
 dotnet publish Reference "${props[@]}" -o "$out"
 test -s "$out/InteractiveAssistance.Host.dll" || { echo "Missing SDK runtime in $out" >&2; exit 1; }
 dotnet publish Client "${props[@]}" -o "$out/wwwroot/live"

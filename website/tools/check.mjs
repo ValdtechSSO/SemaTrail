@@ -5,7 +5,7 @@ import {readFileSync} from "node:fs";
 const source = path => readFileSync(new URL("../../" + path, import.meta.url), "utf8");
 
 const sdk = "https://github.com/ValdtechSSO/DnetInteractiveAssistance.SDK";
-const tag = "v0.1.0-preview.3";
+const tag = "v0.1.0-preview.4";
 function checkSdk(html, path) {
   for (const url of [sdk, sdk + "/releases/tag/" + tag]) {
     assert.ok(html.includes('href="' + url + '"'), path + " " + url);
@@ -75,7 +75,7 @@ for (const prefix of ["/", "/es/"]) {
   for (const href of ["/live/?lang=" + lang, prefix + "implementations", prefix + "implementations#studio", prefix + "community"])
     assert.ok(journeys.includes('href="' + href + '"'), prefix + href);
   for (const token of [download, download + ".sha256", "/downloads/contacts.json", 'class="exchange"',
-    'id="studio"', 'widget=1', "SemaTrail.NetWasm-0.1.0-preview.3.zip", "SemaTrail.Studio-portable-0.1.0-preview.1.zip"])
+    'id="studio"', 'widget=1', "SemaTrail.NetWasm-0.1.0-preview.4.zip", "SemaTrail.Studio-portable-0.1.0-preview.1.zip"])
     assert.ok(guide.includes(token), prefix + token);
   for (const [,file,line] of guide.matchAll(/SemaTrail\/blob\/main\/website\/contacts\/([\w./-]+)(?:#L(\d+))?/g)) {
     const body = source("website/contacts/" + file);

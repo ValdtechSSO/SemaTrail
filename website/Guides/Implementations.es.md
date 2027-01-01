@@ -2,13 +2,13 @@
 
 [Probar el panel personalizado](/live/?lang=es) · [Probar el widget del SDK](/live/?lang=es&widget=1) · [Descargar el ejemplo](/downloads/SemaTrail.Contacts.zip) · [SHA-256](/downloads/SemaTrail.Contacts.zip.sha256)
 
-SemaTrail 0.7.0 (borrador) · [SDK NetWasm 0.1.0-preview.3](https://github.com/ValdtechSSO/DnetInteractiveAssistance.SDK/releases/download/v0.1.0-preview.3/SemaTrail.NetWasm-0.1.0-preview.3.zip) · NetWasm.Sdk 0.18.1 · NetWasm.UI 0.25.0 · DnetNetWasmUI `9483396`.
+SemaTrail 0.7.0 (borrador) · [SDK NetWasm 0.1.0-preview.4](https://github.com/ValdtechSSO/DnetInteractiveAssistance.SDK/releases/download/v0.1.0-preview.4/SemaTrail.NetWasm-0.1.0-preview.4.zip) · NetWasm.Sdk 0.18.1 · NetWasm.UI 0.25.0 · DnetNetWasmUI `9483396`.
 
 Usa un directorio nuevo, Bash, Git, curl, unzip, shasum, .NET SDK 11.0.1xx y ASP.NET Core Runtime 10. Ejecuta estos comandos desde el ejemplo descomprimido. La primera compilación descarga dependencias públicas desde GitHub y NuGet.org. Los controles Dnet se compilan por separado bajo su propia licencia.
 
 ```bash
-curl -fL 'https://github.com/ValdtechSSO/DnetInteractiveAssistance.SDK/releases/download/v0.1.0-preview.3/SemaTrail.NetWasm-0.1.0-preview.3.zip' -o kit.zip
-echo 'f81c35c698a6b7deb384fa1e1daf88bd4bd5be8b645e3a5f92500679d87b94b0  kit.zip' | shasum -a 256 -c -
+curl -fL 'https://github.com/ValdtechSSO/DnetInteractiveAssistance.SDK/releases/download/v0.1.0-preview.4/SemaTrail.NetWasm-0.1.0-preview.4.zip' -o kit.zip
+echo '721f7fee4889cace69ac16944f5695537c12ae41eff04888b6133446e3e1f289  kit.zip' | shasum -a 256 -c -
 unzip -q kit.zip -d kit
 (cd kit && shasum -a 256 -c SHA256SUMS && bash get-controls.sh)
 bash build-reference.sh "$PWD/kit"
@@ -114,18 +114,18 @@ Console.WriteLine(json);
 
 ### Solución base con NetWasm
 
-El [SDK de Interactive Assistance](https://github.com/ValdtechSSO/DnetInteractiveAssistance.SDK) es público. Esta guía usa la [versión preliminar v0.1.0-preview.3](https://github.com/ValdtechSSO/DnetInteractiveAssistance.SDK/releases/tag/v0.1.0-preview.3), que incluye el código fuente, un manifiesto y las sumas SHA-256. El kit incluye los paquetes. Para compilar desde fuentes, sigue estos pasos.
+El [SDK de Interactive Assistance](https://github.com/ValdtechSSO/DnetInteractiveAssistance.SDK) es público. Esta guía usa la [versión preliminar v0.1.0-preview.4](https://github.com/ValdtechSSO/DnetInteractiveAssistance.SDK/releases/tag/v0.1.0-preview.4), que incluye el código fuente, un manifiesto y las sumas SHA-256. El kit incluye los paquetes. Para compilar desde fuentes, sigue estos pasos.
 
 Abre una terminal en una carpeta vacía con Git, Bash, el SDK de .NET 11.0.1xx y el runtime de .NET 10. El primer bloque descarga la revisión compatible de SemaTrail y prueba el núcleo y el protocolo.
 
 ```sh
-git clone --branch v0.1.0-preview.3 --depth 1 https://github.com/ValdtechSSO/DnetInteractiveAssistance.SDK.git
+git clone --branch v0.1.0-preview.4 --depth 1 https://github.com/ValdtechSSO/DnetInteractiveAssistance.SDK.git
 cd DnetInteractiveAssistance.SDK
 deps="$(mktemp -d)"
 tools/bootstrap.sh core "$deps"
 ```
 
-Para incluir la interfaz, revisa los [requisitos y licencias de NetWasm y Dnet](https://github.com/ValdtechSSO/DnetInteractiveAssistance.SDK/blob/v0.1.0-preview.3/README.es.md#ejecutar-la-aplicación). En la misma terminal, descarga la revisión compatible de Dnet, compila los paquetes y abre el ejemplo.
+Para incluir la interfaz, revisa los [requisitos y licencias de NetWasm y Dnet](https://github.com/ValdtechSSO/DnetInteractiveAssistance.SDK/blob/v0.1.0-preview.4/README.es.md#ejecutar-la-aplicación). En la misma terminal, descarga la revisión compatible de Dnet, compila los paquetes y abre el ejemplo.
 
 ```sh
 tools/bootstrap.sh full "$deps"

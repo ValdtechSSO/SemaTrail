@@ -25,7 +25,7 @@ else
   sed 's/<html /<html data-text-only /' "$client/index.html" > "$client/index.tmp"
   mv "$client/index.tmp" "$client/index.html"
 fi
-RestoreConfigFile="$kit/NuGet.config" AssistanceVersion=0.1.0-preview.3 \
+RestoreConfigFile="$kit/NuGet.config" AssistanceVersion=0.1.0-preview.4 \
   SEMATRAIL_LIVE_PROJECT="$PWD/contacts/Public/LiveDemo.csproj" bash build.sh
 test -s out/site/LiveDemo.dll
 test -s "$client/browser/Live.wasm"

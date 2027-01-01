@@ -103,7 +103,7 @@
         </div>
         @if (session.Widget) {
             <section class="widget-intro">
-                <h3>SDK · 0.1.0-preview.3</h3>
+                <h3>SDK · 0.1.0-preview.4</h3>
                 <p>@T("Pulsa el botón de ayuda flotante y escribe una pregunta. Utiliza datos ficticios.", "Open the floating help button and type a question. Use sample data.")</p>
                 <strong>@(session.AppId == "projects" ? T("¿Cómo creo un proyecto?", "How do I create a project?") : T("¿Cómo creo un contacto?", "How do I create a contact?"))</strong>
             </section>
