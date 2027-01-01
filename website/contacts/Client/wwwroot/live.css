@@ -282,15 +282,9 @@ body { color:var(--ink); background:var(--paper); font:15px/1.45 "DM Sans",sans-
 .shell .ia-root .ia-toggle { background:#e54a15; box-shadow:0 5px 18px #77230433; width:56px; height:56px; justify-content:center }
 .shell .ia-panel .ia-header { background:linear-gradient(105deg,#193a30,#265844) }
 .shell .ia-panel .ia-badge { background:#ed5b25 }
-.shell .ia-ask { gap:5px }
-.audio-tools { display:contents }
-.audio-tools #voice,.audio-tools #mic { background:#edf3ef; color:#245d47; border:0; height:34px; width:34px; border-radius:50%; justify-content:center; padding:0 }
-.audio-tools #voice[aria-pressed=true],.audio-tools #mic.recording { color:white; background:var(--orange) }
-.audio-tools #audio-status,.audio-tools .record-actions { order:5; width:100%; flex:1 0 100%; margin:0; line-height:1.45 }
-.audio-tools .record-actions:not([hidden]) { display:flex; gap:6px; justify-content:flex-end; padding:6px 0 }
-.audio-tools .record-actions button { padding:6px 12px; white-space:normal; font-size:13px; height:auto }
-.audio-tools .primary { background:var(--orange); color:white }
-[data-text-only] .audio-tools { display:none }
+/* Sin voz local en el idioma. El texto lo pone voice.mjs. */
+.ia-sound-controls { flex-wrap:wrap }
+.ia-sound-controls::after { content:var(--voice-missing,none); flex:1 0 100%; font-size:12px; color:#8f3b18 }
 @container (max-width:820px) {
   .tools { align-items:stretch; flex-direction:column; padding:14px }
   .tools .searchbox { flex:auto; max-width:none }
@@ -351,15 +345,13 @@ body { color:var(--ink); background:var(--paper); font:15px/1.45 "DM Sans",sans-
   .guide .banner { padding:10px 14px }
   .guide .stream { min-height:0 }
   .guide .composer { padding:10px }
-  .ia-panel .ia-ask { padding:8px 10px }
 }
 /* Reserve the right edge for the form. Keep the assistance layer usable. */
 .shell .ia-root { --ia-canvas:#f3f6f2; --ia-border:#d5dfd8; --ia-muted:#50625b; --ia-surface:white; --ia-text:var(--ink); --ia-on-fill:white }
 .shell .ia-root .ia-toggle { padding:0; gap:0; font-size:0; border-radius:50% }
 .shell .ia-toggle .ia-icon { width:28px; height:28px; flex:none }
-.shell .ia-ask { --ia-gutter:12px }
-.shell .ia-input { padding-inline:10px; font-size:14px }
-.shell .ia-panel .ia-input:focus { border-color:#286149 }
+/* La demo conecta al abrir la página. Pausar y detener aparecen al empezar a conversar. */
+.ia-log:not(:has([data-ia-entry])) ~ .ia-controls { display:none }
 .directory { min-width:0 }
 .shell .side nav { margin:0; padding:0 }
 [hidden] { display:none !important }
@@ -380,13 +372,11 @@ body { color:var(--ink); background:var(--paper); font:15px/1.45 "DM Sans",sans-
   body:has(.drawer) .ia-panel .ia-ask { padding-block:3px }
   body:has(.drawer) .ia-panel .ia-log { min-height:45px }
   body:has(.drawer) .guide .controls { padding:0 }
-  .shell .form input,.shell .ia-panel .ia-input { font-size:16px }
+  .shell .form input,.shell .ia-panel :is(.ia-input,.ia-draft) { font-size:16px }
 }
 @media(max-width:600px) {
  .shell .side { padding-bottom:8px }
  .shell .side nav { min-height:auto }
- .shell .ia-panel { --ia-control:37px }
- .shell .ia-ask { gap:3px }
  .shell .ia-toggle { height:47px; width:47px }
  .shell .side-bottom { gap:2px }
  .shell .side .wordmark { font-size:18px; gap:6px }

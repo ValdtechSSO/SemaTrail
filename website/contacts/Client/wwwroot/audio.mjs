@@ -1,4 +1,6 @@
 import { standalone } from "./environment.mjs";
+import { localVoice } from "./voice.mjs";
+// Controles propios del panel personalizado. El widget oficial usa los del SDK.
 // Todo el audio queda en el dispositivo. El host local recibe PCM solo al confirmar.
 async function pcm(recording) {
   const decoder = new OfflineAudioContext(1, 1, 16000);
@@ -15,8 +17,8 @@ export function installAudio(locale, t, record, panel) {
   const lifetime = new AbortController();
   const options = {signal:lifetime.signal};
   const $ = selector => panel.querySelector(selector);
-  const send = $("#send, .ia-send");
-  const voice = $("#voice"), mic = $("#mic"), input = $("#question, .ia-input");
+  const send = $("#send");
+  const voice = $("#voice"), mic = $("#mic"), input = $("#question");
   const actions = $(".record-actions"), finish = $("#finish"), download = $("#download-model");
   const status = text => $("#audio-status").textContent = text;
   const synth = window.speechSynthesis;
@@ -32,9 +34,7 @@ export function installAudio(locale, t, record, panel) {
   }
   function speak(text) {
     if (!enabled || capture || !text) return;
-    const local = synth?.getVoices().filter(v => v.localService) ?? [];
-    const selected = local.find(v => v.lang === locale && /Mónica|Monica|Samantha/.test(v.name)) ??
-      local.find(v => v.lang === locale) ?? local.find(v => v.lang.startsWith(locale.slice(0, 2)));
+    const selected = localVoice(locale);
     if (!selected) {
       record("voice.unavailable");
       pendingSpeech = text;
@@ -79,13 +79,13 @@ export function installAudio(locale, t, record, panel) {
       stopSpeech();
       return;
     }
-    speak($(".agent:last-child, .ia-agent:last-child")?.textContent ?? $(".welcome p")?.textContent);
+    speak($(".agent:last-child")?.textContent ?? $(".welcome p")?.textContent);
   });
   const observer = new MutationObserver(records => {
     for (const change of records) for (const item of change.addedNodes)
-      if (item.matches?.(".agent, .ia-agent")) speak(item.textContent);
+      if (item.matches?.(".agent")) speak(item.textContent);
   });
-  observer.observe($(".messages, .ia-lines"), {childList:true, subtree:true});
+  observer.observe($(".messages"), {childList:true, subtree:true});
 
   function release(session) {
     clearTimeout(session.timer);
@@ -256,7 +256,7 @@ export function installAudio(locale, t, record, panel) {
   $("#discard").addEventListener("click", discard);
   document.addEventListener("keydown", e => { if (e.key === "Escape") discard(); }, options);
   document.addEventListener("click", e => {
-    if (e.target.closest("#send, #pause, #stop, .ia-send, .ia-pause, .ia-stop")) {
+    if (e.target.closest("#send, #pause, #stop")) {
       if (enabled) stopSpeech();
       if (!capture) status("");
     }

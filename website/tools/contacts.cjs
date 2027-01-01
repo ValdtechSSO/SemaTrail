@@ -40,7 +40,22 @@ async function run(engine) {
         }
         assert.equal(await page.locator(".ia-toggle:visible").count(),Number(widget));
         assert.equal(await page.locator("#question").count(),Number(!widget));
-        if (widget) await page.click(".ia-toggle");
+        if (widget) {
+          await page.click(".ia-toggle");
+          // The widget keeps the SDK controls. Text-only builds offer neither voice nor dictation.
+          const audio = await page.locator("html[data-text-only]").count() === 0;
+          assert.equal(await page.locator(".ia-panel #voice, .ia-panel #mic").count(),0);
+          assert.equal(await page.locator(".ia-speak").count(),Number(audio));
+          if (!audio) assert.equal(await page.locator(".ia-dictate").count(),0);
+          const shared = await page.locator(".ia-dictate").count();
+          assert.equal(await page.locator(".ia-send:visible").count(),1 - shared);
+          if (audio) {
+            await page.click(".ia-speak");
+            await page.waitForSelector(".ia-sound-controls .ia-volume");
+            await page.click(".ia-speak");
+            await page.waitForSelector(".ia-sound-controls", {state:"detached"});
+          }
+        }
         await page.fill(widget ? ".ia-input" : "#question",lang === "es" ?
           "¿Cómo creo un contacto?" : "How do I create a contact?");
         await page.click(widget ? ".ia-send" : "#send");

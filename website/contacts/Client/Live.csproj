@@ -11,7 +11,9 @@
     <PackageReference Include="Dnet.NetWasm" Version="[$(DnetNetWasmVersion)]" />
     <PackageReference Include="Dnet.NetWasm.Assistance" Version="$(AssistanceVersion)" />
     <PackageReference Include="InteractiveAssistance.Browser.NetWasm" Version="$(AssistanceVersion)" />
+    <PackageReference Include="InteractiveAssistance.Dictation.NetWasm" Version="$(AssistanceVersion)" />
     <NetWasmJavaScriptModule Include="events.mjs" Module="live.events" />
+    <NetWasmJavaScriptModule Include="wwwroot/voice.mjs" Module="live.voice" />
     <Content Include="wwwroot/**" CopyToPublishDirectory="PreserveNewest" Link="%(RecursiveDir)%(Filename)%(Extension)" />
   </ItemGroup>
   <Target Name="PublishNotices" AfterTargets="Publish">

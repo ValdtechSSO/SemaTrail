@@ -1,6 +1,6 @@
 Client/App.cs
 Client/App.nwui
-Client/AudioTools.nwui
+Client/BrowserVoice.cs
 Client/DirectoryGrid.cs
 Client/Live.csproj
 Client/ObservedChannel.cs
@@ -13,6 +13,7 @@ Client/wwwroot/audio.mjs
 Client/wwwroot/connection.mjs
 Client/wwwroot/diagnostic-schema.json
 Client/wwwroot/diagnostics.mjs
+Client/wwwroot/dictation.mjs
 Client/wwwroot/environment.mjs
 Client/wwwroot/fonts/OFL.txt
 Client/wwwroot/fonts/dm-sans.woff2
@@ -21,6 +22,7 @@ Client/wwwroot/index.html
 Client/wwwroot/live.css
 Client/wwwroot/terrain.svg
 Client/wwwroot/trail.svg
+Client/wwwroot/voice.mjs
 Directory.Build.props
 Directory.Packages.props
 LICENSE.txt

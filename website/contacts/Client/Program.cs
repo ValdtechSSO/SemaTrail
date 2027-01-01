@@ -9,15 +9,6 @@ namespace Live;
 
 public sealed record Session(bool English, bool Reader, string AppId, bool Widget);
 
-internal sealed partial class LocalTools : IDictationPanel
-{
-    public Slot Content { get; } = new(() => new AudioTools().Render());
-
-    [JSImport("cancelCapture", "live.events")]
-    private static partial bool CancelCapture();
-    public bool Cancel() => CancelCapture();
-}
-
 public static partial class Program
 {
     public static void Main() { }
@@ -47,7 +38,9 @@ public static partial class Program
         var services = new Services().AddDnet(locale).Add(new Session(locale == "en-US", reader, appId, widget));
         services.AddDnetAssistance(options =>
         {
-            options.Dictation = new LocalTools();
+            // The widget shows each control only when this device and page can provide it.
+            options.Dictation = BrowserDictation.TryCreate(appId, "1");
+            options.Narration = BrowserVoice.TryCreate();
             options.Texts = new Dictionary<string, string>
             {
                 ["welcome"] = locale == "en-US"

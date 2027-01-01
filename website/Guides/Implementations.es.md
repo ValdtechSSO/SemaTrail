@@ -6,7 +6,7 @@
 
 La demo abre Contactos con el widget oficial. Pulsa el icono naranja de ayuda y pregunta «¿Cómo creo un empleado?». La guía te mostrará el menú y los campos de la ficha. También puedes crear clientes y artículos, ordenar columnas, buscar y editar. Usa datos ficticios. Al recargar se recuperan los registros originales.
 
-Elige **Usar panel personalizado** para cambiar la presentación sin perder los registros de la pestaña. **Usar widget oficial** vuelve a la vista inicial. En la web, la voz empieza apagada. El altavoz usa una voz local disponible. Para dictar, pulsa el micrófono y confirma la descarga de TinyASR. Revisa el borrador antes de enviarlo. La guía recibe la pregunta enviada y el audio permanece en el dispositivo.
+Elige **Usar panel personalizado** para cambiar la presentación sin perder los registros de la pestaña. **Usar widget oficial** vuelve a la vista inicial. En la web, la voz empieza apagada. El altavoz usa una voz local disponible. El widget oficial usa los controles de voz y dictado del SDK. [Un adaptador](https://github.com/ValdtechSSO/SemaTrail/blob/main/website/contacts/Client/BrowserVoice.cs) los conecta con las voces del dispositivo. Para dictar, pulsa el micrófono y confirma la descarga de TinyASR. Revisa el borrador antes de enviarlo. La guía recibe la pregunta enviada y el audio permanece en el dispositivo.
 
 La aplicación usa el tema Modern de DnetNetWasmUI con los colores de SemaTrail. El grid y el panel lateral (`Client/DirectoryGrid.cs`) usan `BlgGrid` y `DnetFloatingPanel` dentro de `DesktopLayout`. La descarga independiente funciona en modo texto y obtiene el tema durante la compilación.
 
@@ -51,7 +51,7 @@ app.MapLocalGuide(origin, "guide", "desk", "1", "es-ES",
 
 Descomprime el editor portable, ejecuta `bash start.sh --empty` desde esa carpeta con ASP.NET Core 11 y entra como `editor` con la contraseña temporal de la terminal. Importa `contacts.json`, edita la primera instrucción en ambos idiomas y mueve el correo antes del nombre. Valida, simula y elige solo texto. Para probar el cambio en tu propio host sigue los pasos de selección y recuperación del ejemplo.
 
-**Comprobaciones de despliegue**. Recorrido de texto verificado en Chromium y WebKit. El módulo Live.wasm pesa unos 2,6 MiB sin compresión. La voz depende del dispositivo. Usa HTTPS y conserva el cambio a WebSocket en `/live/assistance` por WSS. Sustituye el rol ficticio por permisos de servidor. Para edición compartida consulta la sección de publicación desde Studio. Compara los bytes transferidos por Live.wasm y el modelo opcional en Red. Consulta las desconexiones en Diagnóstico de la prueba antes de reintentar.
+**Comprobaciones de despliegue**. Recorrido de texto verificado en Chromium y WebKit. El módulo Live.wasm pesa unos 4,2 MiB sin compresión. La voz depende del dispositivo. Usa HTTPS y conserva el cambio a WebSocket en `/live/assistance` por WSS. Sustituye el rol ficticio por permisos de servidor. Para edición compartida consulta la sección de publicación desde Studio. Compara los bytes transferidos por Live.wasm y el modelo opcional en Red. Consulta las desconexiones en Diagnóstico de la prueba antes de reintentar.
 
 ## Elige la arquitectura
 

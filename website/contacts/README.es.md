@@ -23,7 +23,7 @@ Abre `http://127.0.0.1:5469/live/?lang=es`. Abre la ayuda y pregunta «¿Cómo c
 
 La demo abre Contactos con el widget oficial. Pulsa el icono naranja de ayuda y pregunta «¿Cómo creo un empleado?». La guía te mostrará el menú y los campos de la ficha. También puedes crear clientes y artículos, ordenar columnas, buscar y editar. Usa datos ficticios. Al recargar se recuperan los registros originales.
 
-Elige **Usar panel personalizado** para cambiar la presentación sin perder los registros de la pestaña. **Usar widget oficial** vuelve a la vista inicial. En la web, la voz empieza apagada. El altavoz usa una voz local disponible. Para dictar, pulsa el micrófono y confirma la descarga de TinyASR. Revisa el borrador antes de enviarlo. La guía recibe la pregunta enviada y el audio permanece en el dispositivo.
+Elige **Usar panel personalizado** para cambiar la presentación sin perder los registros de la pestaña. **Usar widget oficial** vuelve a la vista inicial. En la web, la voz empieza apagada. El altavoz usa una voz local disponible. El widget oficial usa los controles de voz y dictado del SDK. [Un adaptador](Client/BrowserVoice.cs) los conecta con las voces del dispositivo. Para dictar, pulsa el micrófono y confirma la descarga de TinyASR. Revisa el borrador antes de enviarlo. La guía recibe la pregunta enviada y el audio permanece en el dispositivo.
 
 La aplicación usa el tema Modern de DnetNetWasmUI con los colores de SemaTrail. [El grid y el panel lateral](Client/DirectoryGrid.cs) usan `BlgGrid` y `DnetFloatingPanel` dentro de `DesktopLayout`. La descarga independiente funciona en modo texto y obtiene el tema durante la compilación.
 

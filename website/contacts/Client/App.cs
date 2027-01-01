@@ -255,8 +255,3 @@ public sealed partial class App
     private Node Suggest(string icon, string label) =>
         Control("suggest-" + icon, label, () => _ = Ask(label), "option " + icon);
 }
-
-public sealed partial class AudioTools
-{
-    private string T(string es, string en) => Inject<Session>().English ? en : es;
-}

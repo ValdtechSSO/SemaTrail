@@ -2,10 +2,13 @@ import { monitorConnection } from "./connection.mjs";
 import { standalone } from "./environment.mjs";
 import { diagnostics } from "./diagnostics.mjs";
 import { installAudio } from "./audio.mjs";
+import { installDictation } from "./dictation.mjs";
 
-// Pages cached before the Modern theme lack its stylesheets. Replace them once with the current page.
-if (!document.documentElement.dataset.dnetTheme && !sessionStorage.getItem("live.refreshed")) {
-  sessionStorage.setItem("live.refreshed", "1");
+// Pages cached before the Modern theme lack its stylesheets. Browsers keep one copy per address,
+// so each language and role needs its own replacement. Try each address once to avoid a reload loop.
+const refreshed = "live.refreshed" + location.search;
+if (!document.documentElement.dataset.dnetTheme && !sessionStorage.getItem(refreshed)) {
+  sessionStorage.setItem(refreshed, "1");
   await fetch(location.href, {cache: "reload"}).catch(() => {});
   location.reload();
   await new Promise(() => {});
@@ -21,6 +24,9 @@ const $ = selector => document.querySelector(selector);
 document.documentElement.lang = locale;
 document.title = "SemaTrail · " + t("Demo en vivo", "Live demo");
 
+const textOnly = document.documentElement.hasAttribute("data-text-only");
+const projects = document.documentElement.dataset.app === "projects";
+
 const endpoint = new URL("./assistance", import.meta.url);
 endpoint.protocol = location.protocol === "https:" ? "wss:" : "ws:";
 endpoint.searchParams.set("lang", en ? "en" : "es");
@@ -30,11 +36,12 @@ const trace = await diagnostics(locale, reader ? "reader" : "editor", t).catch((
   $("#sync").textContent = t("Diagnóstico no disponible", "Diagnostics unavailable");
   return {record() {}, render() {}, updateStatus() {}};
 });
+if (!textOnly && !standalone) installDictation(projects ? "projects" : "contacts", t, trace.record);
 try {
   const { open } = await import("./browser/Live.mjs");
   const app = await open();
   monitorConnection(() => app.reconnect(), trace.record, t);
-  app.start(endpoint.href, locale, reader, document.documentElement.dataset.app === "projects", widget);
+  app.start(endpoint.href, locale, reader, projects, widget);
   const book = $(".directory");
   if (book) new ResizeObserver(([entry]) => {
     const width = entry.contentRect.width;
@@ -49,8 +56,6 @@ try {
   throw error;
 }
 
-
-const textOnly = document.documentElement.hasAttribute("data-text-only");
 if (standalone || textOnly) $(".wordmark").removeAttribute("href");
 $("#language").title = t("Cambiar a inglés", "Switch to Spanish");
 $("#language").setAttribute("aria-label", $("#language").title);
@@ -74,8 +79,8 @@ document.addEventListener("keydown", e => {
   if (e.target.id === "question") $("#send").click();
   if (["search", "name", "email", "code"].includes(e.target.id)) e.target.blur();
 });
-// The SDK creates the official panel only while it is open. Keep one audio
-// lifetime per mounted composer and stop the microphone on every exit path.
+// The official widget brings its own voice and dictation controls. The custom panel uses audio.mjs.
+// Keep one audio lifetime per mounted panel and stop the microphone on every exit path.
 let current, unmount;
 function sync() {
   const official = $(".shell").dataset.mode === "widget";
@@ -84,7 +89,7 @@ function sync() {
     if (link.id === "nav-" + $(".shell").dataset.section) link.setAttribute("aria-current", "page");
     else link.removeAttribute("aria-current");
   }
-  const composer = official ? $(".ia-panel") : $(".guide");
+  const composer = official ? null : $(".guide");
   if (composer !== current) {
     unmount?.();
     current = composer;

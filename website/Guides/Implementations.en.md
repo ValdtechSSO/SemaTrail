@@ -6,7 +6,7 @@
 
 The demo opens Contacts with the official widget. Select the orange help icon and ask “How do I create an employee?” The guide points to the menu and the fields in the side panel. You can also add customers and items, sort columns, search and edit. Use sample data. Reloading restores the original records.
 
-Choose **Use custom panel** to switch views without losing the records in this tab. Choose **Use official widget** to switch back. On the site, narration starts off. The speaker uses an available local voice. To dictate, select the microphone and confirm the TinyASR download. Review the draft before sending it. The guide receives the submitted question and audio stays on the device.
+Choose **Use custom panel** to switch views without losing the records in this tab. Choose **Use official widget** to switch back. On the site, narration starts off. The speaker uses an available local voice. The official widget uses the SDK voice and dictation controls. [An adapter](https://github.com/ValdtechSSO/SemaTrail/blob/main/website/contacts/Client/BrowserVoice.cs) connects them to the device voices. To dictate, select the microphone and confirm the TinyASR download. Review the draft before sending it. The guide receives the submitted question and audio stays on the device.
 
 The app uses the DnetNetWasmUI Modern theme in SemaTrail colors. The grid and side panel (`Client/DirectoryGrid.cs`) use `BlgGrid` and `DnetFloatingPanel` within `DesktopLayout`. The standalone download runs in text mode and fetches the theme at build time.
 
@@ -51,7 +51,7 @@ app.MapLocalGuide(origin, "guide", "desk", "1", "es-ES",
 
 Unzip the portable editor, run `bash start.sh --empty` in that directory with ASP.NET Core 11 and sign in as `editor` with the temporary password printed locally. Import `contacts.json`, edit the first instruction in both languages and move email above name. Validate, simulate, then choose text only. To try the change in your own host, follow the selection and rollback steps in the example.
 
-**Deployment checks**. Text guidance verified in Chromium and WebKit. Live.wasm is about 2.6 MiB uncompressed. Voice support depends on the device. Use HTTPS and preserve the WebSocket upgrade to `/live/assistance` over WSS. Replace the demo role with server-side permissions. For shared editing see the Studio deployment section below. Compare transferred bytes for Live.wasm and the optional model in Network. Inspect Test diagnostics for disconnections before retrying.
+**Deployment checks**. Text guidance verified in Chromium and WebKit. Live.wasm is about 4.2 MiB uncompressed. Voice support depends on the device. Use HTTPS and preserve the WebSocket upgrade to `/live/assistance` over WSS. Replace the demo role with server-side permissions. For shared editing see the Studio deployment section below. Compare transferred bytes for Live.wasm and the optional model in Network. Inspect Test diagnostics for disconnections before retrying.
 
 ## Choose the architecture
 

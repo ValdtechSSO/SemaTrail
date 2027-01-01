@@ -23,7 +23,7 @@ Open `http://127.0.0.1:5469/live/?lang=en`. Open help and ask “How do I create
 
 The demo opens Contacts with the official widget. Select the orange help icon and ask “How do I create an employee?” The guide points to the menu and the fields in the side panel. You can also add customers and items, sort columns, search and edit. Use sample data. Reloading restores the original records.
 
-Choose **Use custom panel** to switch views without losing the records in this tab. Choose **Use official widget** to switch back. On the site, narration starts off. The speaker uses an available local voice. To dictate, select the microphone and confirm the TinyASR download. Review the draft before sending it. The guide receives the submitted question and audio stays on the device.
+Choose **Use custom panel** to switch views without losing the records in this tab. Choose **Use official widget** to switch back. On the site, narration starts off. The speaker uses an available local voice. The official widget uses the SDK voice and dictation controls. [An adapter](Client/BrowserVoice.cs) connects them to the device voices. To dictate, select the microphone and confirm the TinyASR download. Review the draft before sending it. The guide receives the submitted question and audio stays on the device.
 
 The app uses the DnetNetWasmUI Modern theme in SemaTrail colors. [The grid and side panel](Client/DirectoryGrid.cs) use `BlgGrid` and `DnetFloatingPanel` within `DesktopLayout`. The standalone download runs in text mode and fetches the theme at build time.
 
