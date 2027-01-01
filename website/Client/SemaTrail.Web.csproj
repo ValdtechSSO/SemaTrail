@@ -4,9 +4,9 @@
     <OutputType>JsModule</OutputType>
     <NetWasmJavaScriptHosts>page</NetWasmJavaScriptHosts>
     <NetWasmGarbageCollector>NetWasm</NetWasmGarbageCollector>
-    <NetWasmTypeNames>false</NetWasmTypeNames>
+    <NetWasmTypeNames>ExceptionTypeNamesOnly</NetWasmTypeNames>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="NwUi.Browser" Version="0.23.0" />
+    <PackageReference Include="NwUi.Browser" Version="0.25.0" />
   </ItemGroup>
 </Project>

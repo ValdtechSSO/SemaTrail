@@ -50,7 +50,7 @@ Use a TLS reverse proxy that preserves the original Host header. The canonical h
 
 ## Content
 
-- `UI/` contains shared C# components. NetWasm.UI 0.23.0 renders the initial HTML on the server and hydrates the interactive controls in WebAssembly.
+- `UI/` contains shared C# components. NetWasm.UI 0.25.0 renders the initial HTML on the server and hydrates the interactive controls in WebAssembly.
 - `Guides/` contains introductory material in English and Spanish. The normative reference remains in English.
 - `build.sh` copies the selected reference pages and seven versioned schemas from the protocol checkout. `Reference/` preserves older schema URLs. Check the release inventories and both languages after updating the draft.
 - `tools/terrain.mjs` generates the contour illustration.

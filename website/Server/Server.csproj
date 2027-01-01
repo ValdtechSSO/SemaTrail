@@ -3,7 +3,7 @@
     <TargetFramework>net10.0</TargetFramework>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="NwUi.Server" Version="0.23.0" />
+    <PackageReference Include="NwUi.Server" Version="0.25.0" />
     <PackageReference Include="Markdig" Version="0.44.0" />
   </ItemGroup>
   <PropertyGroup Condition="'$(SEMATRAIL_LIVE_PROJECT)' != ''">

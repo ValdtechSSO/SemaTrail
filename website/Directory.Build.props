@@ -7,4 +7,17 @@
   <ItemGroup>
     <Compile Include="$(MSBuildThisFileDirectory)UI/*.cs" />
   </ItemGroup>
+  <!-- The release build must use the compiler resolved from the official host-tools package. -->
+  <Target Name="CheckNetWasmRelease" AfterTargets="NetWasmSdkResolveBuildEnvironment"
+          Condition="'$(NetWasmRequiresHostTools)' == 'true' and '$(DesignTimeBuild)' != 'true' and '$(Configuration)' != 'Debug'">
+    <Error Condition="'$(NetWasmSdkPackageVersion)' != '0.18.1' or '$(NetWasmCompilerTasksPackageVersion)' != '0.18.1' or '$(NetWasmHostToolsPackageVersion)' != '0.18.1'"
+           Text="Release requires the official NetWasm.Sdk, compiler tasks and host tools 0.18.1." />
+    <Error Condition="'$(_NetWasmResolvedCompilerPath)' == '' or '$(NetWasmCompilerPath)' != '$(_NetWasmResolvedCompilerPath)'"
+           Text="Release cannot use a custom NetWasmCompilerPath." />
+    <Message Importance="High" Text="NetWasm Release $(NetWasmSdkPackageVersion) / $(NetWasmHostToolsPackageId) $(NetWasmHostToolsPackageVersion)" />
+  </Target>
+  <Target Name="IncludeNetWasmRuntimeNotice" AfterTargets="Publish" Condition="'$(NetWasmRequiresHostTools)' == 'true'">
+    <Copy SourceFiles="$(NuGetPackageRoot)/netwasm.runtime.pack/$(NetWasmSdkPackageVersion)/LICENSE.txt"
+          DestinationFiles="$(PublishDir)/browser/NetWasm.Runtime.txt" />
+  </Target>
 </Project>
